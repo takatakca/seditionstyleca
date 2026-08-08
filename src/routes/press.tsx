@@ -1,0 +1,20 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { PageShell } from "@/components/site/PageShell";
+
+export const Route = createFileRoute("/press")({
+  head: () => ({
+    meta: [
+      { title: "Press — SEDITION MUSIC" },
+      { name: "description", content: "Press — official SEDITION MUSIC platform, between Québec and Cuba." },
+      { property: "og:title", content: "Press — SEDITION MUSIC" },
+      { property: "og:description", content: "Press — official SEDITION MUSIC platform, between Québec and Cuba." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Page,
+});
+
+function Page() {
+  return <PageShell eyebrow="SEDITION" title="Press" />;
+}
