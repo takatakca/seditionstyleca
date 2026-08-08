@@ -10,33 +10,687 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DonateRouteImport } from './routes/donate'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as PressRouteImport } from './routes/press'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as StoryRouteImport } from './routes/story'
+import { Route as VideosRouteImport } from './routes/videos'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminDonationsRouteImport } from './routes/admin.donations'
+import { Route as AdminImpactRouteImport } from './routes/admin.impact'
+import { Route as AdminJournalRouteImport } from './routes/admin.journal'
+import { Route as AdminMediaRouteImport } from './routes/admin.media'
+import { Route as AdminMembersRouteImport } from './routes/admin.members'
+import { Route as AdminMusicRouteImport } from './routes/admin.music'
+import { Route as AdminNewsletterRouteImport } from './routes/admin.newsletter'
+import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
+import { Route as AdminPromotionsRouteImport } from './routes/admin.promotions'
+import { Route as AdminSeoRouteImport } from './routes/admin.seo'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminShopRouteImport } from './routes/admin.shop'
+import { Route as AdminSocialRouteImport } from './routes/admin.social'
+import { Route as AdminStreamingRouteImport } from './routes/admin.streaming'
+import { Route as AdminTicketsRouteImport } from './routes/admin.tickets'
+import { Route as AdminTourRouteImport } from './routes/admin.tour'
+import { Route as AdminVideosRouteImport } from './routes/admin.videos'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardDonationsRouteImport } from './routes/dashboard.donations'
+import { Route as DashboardFavoritesRouteImport } from './routes/dashboard.favorites'
+import { Route as DashboardMembershipRouteImport } from './routes/dashboard.membership'
+import { Route as DashboardMusicRouteImport } from './routes/dashboard.music'
+import { Route as DashboardNotificationsRouteImport } from './routes/dashboard.notifications'
+import { Route as DashboardOrdersRouteImport } from './routes/dashboard.orders'
+import { Route as DashboardProfileRouteImport } from './routes/dashboard.profile'
+import { Route as DashboardSecurityRouteImport } from './routes/dashboard.security'
+import { Route as DashboardSupportRouteImport } from './routes/dashboard.support'
+import { Route as DashboardTicketsRouteImport } from './routes/dashboard.tickets'
+import { Route as ImpactSlugRouteImport } from './routes/impact.$slug'
+import { Route as JournalIndexRouteImport } from './routes/journal.index'
+import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
+import { Route as MusicSlugRouteImport } from './routes/music.$slug'
+import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
+import { Route as StaffCheckInRouteImport } from './routes/staff.check-in'
+import { Route as TourSlugRouteImport } from './routes/tour.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateRoute = DonateRouteImport.update({
+  id: '/donate',
+  path: '/donate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembershipRoute = MembershipRouteImport.update({
+  id: '/membership',
+  path: '/membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PressRoute = PressRouteImport.update({
+  id: '/press',
+  path: '/press',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoryRoute = StoryRouteImport.update({
+  id: '/story',
+  path: '/story',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDonationsRoute = AdminDonationsRouteImport.update({
+  id: '/admin/donations',
+  path: '/admin/donations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminImpactRoute = AdminImpactRouteImport.update({
+  id: '/admin/impact',
+  path: '/admin/impact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminJournalRoute = AdminJournalRouteImport.update({
+  id: '/admin/journal',
+  path: '/admin/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMediaRoute = AdminMediaRouteImport.update({
+  id: '/admin/media',
+  path: '/admin/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMembersRoute = AdminMembersRouteImport.update({
+  id: '/admin/members',
+  path: '/admin/members',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMusicRoute = AdminMusicRouteImport.update({
+  id: '/admin/music',
+  path: '/admin/music',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminNewsletterRoute = AdminNewsletterRouteImport.update({
+  id: '/admin/newsletter',
+  path: '/admin/newsletter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/admin/orders',
+  path: '/admin/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPromotionsRoute = AdminPromotionsRouteImport.update({
+  id: '/admin/promotions',
+  path: '/admin/promotions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSeoRoute = AdminSeoRouteImport.update({
+  id: '/admin/seo',
+  path: '/admin/seo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/admin/settings',
+  path: '/admin/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminShopRoute = AdminShopRouteImport.update({
+  id: '/admin/shop',
+  path: '/admin/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSocialRoute = AdminSocialRouteImport.update({
+  id: '/admin/social',
+  path: '/admin/social',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminStreamingRoute = AdminStreamingRouteImport.update({
+  id: '/admin/streaming',
+  path: '/admin/streaming',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTicketsRoute = AdminTicketsRouteImport.update({
+  id: '/admin/tickets',
+  path: '/admin/tickets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTourRoute = AdminTourRouteImport.update({
+  id: '/admin/tour',
+  path: '/admin/tour',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminVideosRoute = AdminVideosRouteImport.update({
+  id: '/admin/videos',
+  path: '/admin/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardDonationsRoute = DashboardDonationsRouteImport.update({
+  id: '/dashboard/donations',
+  path: '/dashboard/donations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardFavoritesRoute = DashboardFavoritesRouteImport.update({
+  id: '/dashboard/favorites',
+  path: '/dashboard/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardMembershipRoute = DashboardMembershipRouteImport.update({
+  id: '/dashboard/membership',
+  path: '/dashboard/membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardMusicRoute = DashboardMusicRouteImport.update({
+  id: '/dashboard/music',
+  path: '/dashboard/music',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardNotificationsRoute = DashboardNotificationsRouteImport.update({
+  id: '/dashboard/notifications',
+  path: '/dashboard/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardOrdersRoute = DashboardOrdersRouteImport.update({
+  id: '/dashboard/orders',
+  path: '/dashboard/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardProfileRoute = DashboardProfileRouteImport.update({
+  id: '/dashboard/profile',
+  path: '/dashboard/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardSecurityRoute = DashboardSecurityRouteImport.update({
+  id: '/dashboard/security',
+  path: '/dashboard/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardSupportRoute = DashboardSupportRouteImport.update({
+  id: '/dashboard/support',
+  path: '/dashboard/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardTicketsRoute = DashboardTicketsRouteImport.update({
+  id: '/dashboard/tickets',
+  path: '/dashboard/tickets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactSlugRoute = ImpactSlugRouteImport.update({
+  id: '/impact/$slug',
+  path: '/impact/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalIndexRoute = JournalIndexRouteImport.update({
+  id: '/journal/',
+  path: '/journal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalSlugRoute = JournalSlugRouteImport.update({
+  id: '/journal/$slug',
+  path: '/journal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MusicSlugRoute = MusicSlugRouteImport.update({
+  id: '/music/$slug',
+  path: '/music/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopSlugRoute = ShopSlugRouteImport.update({
+  id: '/shop/$slug',
+  path: '/shop/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffCheckInRoute = StaffCheckInRouteImport.update({
+  id: '/staff/check-in',
+  path: '/staff/check-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TourSlugRoute = TourSlugRouteImport.update({
+  id: '/tour/$slug',
+  path: '/tour/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/gallery': typeof GalleryRoute
+  '/login': typeof LoginRoute
+  '/membership': typeof MembershipRoute
+  '/press': typeof PressRoute
+  '/search': typeof SearchRoute
+  '/signup': typeof SignupRoute
+  '/story': typeof StoryRoute
+  '/videos': typeof VideosRoute
+  '/admin/donations': typeof AdminDonationsRoute
+  '/admin/impact': typeof AdminImpactRoute
+  '/admin/journal': typeof AdminJournalRoute
+  '/admin/media': typeof AdminMediaRoute
+  '/admin/members': typeof AdminMembersRoute
+  '/admin/music': typeof AdminMusicRoute
+  '/admin/newsletter': typeof AdminNewsletterRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/promotions': typeof AdminPromotionsRoute
+  '/admin/seo': typeof AdminSeoRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/shop': typeof AdminShopRoute
+  '/admin/social': typeof AdminSocialRoute
+  '/admin/streaming': typeof AdminStreamingRoute
+  '/admin/tickets': typeof AdminTicketsRoute
+  '/admin/tour': typeof AdminTourRoute
+  '/admin/videos': typeof AdminVideosRoute
+  '/dashboard/donations': typeof DashboardDonationsRoute
+  '/dashboard/favorites': typeof DashboardFavoritesRoute
+  '/dashboard/membership': typeof DashboardMembershipRoute
+  '/dashboard/music': typeof DashboardMusicRoute
+  '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/orders': typeof DashboardOrdersRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/security': typeof DashboardSecurityRoute
+  '/dashboard/support': typeof DashboardSupportRoute
+  '/dashboard/tickets': typeof DashboardTicketsRoute
+  '/impact/$slug': typeof ImpactSlugRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/music/$slug': typeof MusicSlugRoute
+  '/shop/$slug': typeof ShopSlugRoute
+  '/staff/check-in': typeof StaffCheckInRoute
+  '/tour/$slug': typeof TourSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/gallery': typeof GalleryRoute
+  '/login': typeof LoginRoute
+  '/membership': typeof MembershipRoute
+  '/press': typeof PressRoute
+  '/search': typeof SearchRoute
+  '/signup': typeof SignupRoute
+  '/story': typeof StoryRoute
+  '/videos': typeof VideosRoute
+  '/admin/donations': typeof AdminDonationsRoute
+  '/admin/impact': typeof AdminImpactRoute
+  '/admin/journal': typeof AdminJournalRoute
+  '/admin/media': typeof AdminMediaRoute
+  '/admin/members': typeof AdminMembersRoute
+  '/admin/music': typeof AdminMusicRoute
+  '/admin/newsletter': typeof AdminNewsletterRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/promotions': typeof AdminPromotionsRoute
+  '/admin/seo': typeof AdminSeoRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/shop': typeof AdminShopRoute
+  '/admin/social': typeof AdminSocialRoute
+  '/admin/streaming': typeof AdminStreamingRoute
+  '/admin/tickets': typeof AdminTicketsRoute
+  '/admin/tour': typeof AdminTourRoute
+  '/admin/videos': typeof AdminVideosRoute
+  '/dashboard/donations': typeof DashboardDonationsRoute
+  '/dashboard/favorites': typeof DashboardFavoritesRoute
+  '/dashboard/membership': typeof DashboardMembershipRoute
+  '/dashboard/music': typeof DashboardMusicRoute
+  '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/orders': typeof DashboardOrdersRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/security': typeof DashboardSecurityRoute
+  '/dashboard/support': typeof DashboardSupportRoute
+  '/dashboard/tickets': typeof DashboardTicketsRoute
+  '/impact/$slug': typeof ImpactSlugRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/music/$slug': typeof MusicSlugRoute
+  '/shop/$slug': typeof ShopSlugRoute
+  '/staff/check-in': typeof StaffCheckInRoute
+  '/tour/$slug': typeof TourSlugRoute
+  '/admin': typeof AdminIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/journal': typeof JournalIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
+  '/contact': typeof ContactRoute
+  '/donate': typeof DonateRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/gallery': typeof GalleryRoute
+  '/login': typeof LoginRoute
+  '/membership': typeof MembershipRoute
+  '/press': typeof PressRoute
+  '/search': typeof SearchRoute
+  '/signup': typeof SignupRoute
+  '/story': typeof StoryRoute
+  '/videos': typeof VideosRoute
+  '/admin/donations': typeof AdminDonationsRoute
+  '/admin/impact': typeof AdminImpactRoute
+  '/admin/journal': typeof AdminJournalRoute
+  '/admin/media': typeof AdminMediaRoute
+  '/admin/members': typeof AdminMembersRoute
+  '/admin/music': typeof AdminMusicRoute
+  '/admin/newsletter': typeof AdminNewsletterRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/promotions': typeof AdminPromotionsRoute
+  '/admin/seo': typeof AdminSeoRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/shop': typeof AdminShopRoute
+  '/admin/social': typeof AdminSocialRoute
+  '/admin/streaming': typeof AdminStreamingRoute
+  '/admin/tickets': typeof AdminTicketsRoute
+  '/admin/tour': typeof AdminTourRoute
+  '/admin/videos': typeof AdminVideosRoute
+  '/dashboard/donations': typeof DashboardDonationsRoute
+  '/dashboard/favorites': typeof DashboardFavoritesRoute
+  '/dashboard/membership': typeof DashboardMembershipRoute
+  '/dashboard/music': typeof DashboardMusicRoute
+  '/dashboard/notifications': typeof DashboardNotificationsRoute
+  '/dashboard/orders': typeof DashboardOrdersRoute
+  '/dashboard/profile': typeof DashboardProfileRoute
+  '/dashboard/security': typeof DashboardSecurityRoute
+  '/dashboard/support': typeof DashboardSupportRoute
+  '/dashboard/tickets': typeof DashboardTicketsRoute
+  '/impact/$slug': typeof ImpactSlugRoute
+  '/journal/$slug': typeof JournalSlugRoute
+  '/music/$slug': typeof MusicSlugRoute
+  '/shop/$slug': typeof ShopSlugRoute
+  '/staff/check-in': typeof StaffCheckInRoute
+  '/tour/$slug': typeof TourSlugRoute
+  '/admin/': typeof AdminIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/account'
+    | '/cart'
+    | '/checkout'
+    | '/contact'
+    | '/donate'
+    | '/forgot-password'
+    | '/gallery'
+    | '/login'
+    | '/membership'
+    | '/press'
+    | '/search'
+    | '/signup'
+    | '/story'
+    | '/videos'
+    | '/admin/donations'
+    | '/admin/impact'
+    | '/admin/journal'
+    | '/admin/media'
+    | '/admin/members'
+    | '/admin/music'
+    | '/admin/newsletter'
+    | '/admin/orders'
+    | '/admin/promotions'
+    | '/admin/seo'
+    | '/admin/settings'
+    | '/admin/shop'
+    | '/admin/social'
+    | '/admin/streaming'
+    | '/admin/tickets'
+    | '/admin/tour'
+    | '/admin/videos'
+    | '/dashboard/donations'
+    | '/dashboard/favorites'
+    | '/dashboard/membership'
+    | '/dashboard/music'
+    | '/dashboard/notifications'
+    | '/dashboard/orders'
+    | '/dashboard/profile'
+    | '/dashboard/security'
+    | '/dashboard/support'
+    | '/dashboard/tickets'
+    | '/impact/$slug'
+    | '/journal/$slug'
+    | '/music/$slug'
+    | '/shop/$slug'
+    | '/staff/check-in'
+    | '/tour/$slug'
+    | '/admin/'
+    | '/dashboard/'
+    | '/journal/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/account'
+    | '/cart'
+    | '/checkout'
+    | '/contact'
+    | '/donate'
+    | '/forgot-password'
+    | '/gallery'
+    | '/login'
+    | '/membership'
+    | '/press'
+    | '/search'
+    | '/signup'
+    | '/story'
+    | '/videos'
+    | '/admin/donations'
+    | '/admin/impact'
+    | '/admin/journal'
+    | '/admin/media'
+    | '/admin/members'
+    | '/admin/music'
+    | '/admin/newsletter'
+    | '/admin/orders'
+    | '/admin/promotions'
+    | '/admin/seo'
+    | '/admin/settings'
+    | '/admin/shop'
+    | '/admin/social'
+    | '/admin/streaming'
+    | '/admin/tickets'
+    | '/admin/tour'
+    | '/admin/videos'
+    | '/dashboard/donations'
+    | '/dashboard/favorites'
+    | '/dashboard/membership'
+    | '/dashboard/music'
+    | '/dashboard/notifications'
+    | '/dashboard/orders'
+    | '/dashboard/profile'
+    | '/dashboard/security'
+    | '/dashboard/support'
+    | '/dashboard/tickets'
+    | '/impact/$slug'
+    | '/journal/$slug'
+    | '/music/$slug'
+    | '/shop/$slug'
+    | '/staff/check-in'
+    | '/tour/$slug'
+    | '/admin'
+    | '/dashboard'
+    | '/journal'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/cart'
+    | '/checkout'
+    | '/contact'
+    | '/donate'
+    | '/forgot-password'
+    | '/gallery'
+    | '/login'
+    | '/membership'
+    | '/press'
+    | '/search'
+    | '/signup'
+    | '/story'
+    | '/videos'
+    | '/admin/donations'
+    | '/admin/impact'
+    | '/admin/journal'
+    | '/admin/media'
+    | '/admin/members'
+    | '/admin/music'
+    | '/admin/newsletter'
+    | '/admin/orders'
+    | '/admin/promotions'
+    | '/admin/seo'
+    | '/admin/settings'
+    | '/admin/shop'
+    | '/admin/social'
+    | '/admin/streaming'
+    | '/admin/tickets'
+    | '/admin/tour'
+    | '/admin/videos'
+    | '/dashboard/donations'
+    | '/dashboard/favorites'
+    | '/dashboard/membership'
+    | '/dashboard/music'
+    | '/dashboard/notifications'
+    | '/dashboard/orders'
+    | '/dashboard/profile'
+    | '/dashboard/security'
+    | '/dashboard/support'
+    | '/dashboard/tickets'
+    | '/impact/$slug'
+    | '/journal/$slug'
+    | '/music/$slug'
+    | '/shop/$slug'
+    | '/staff/check-in'
+    | '/tour/$slug'
+    | '/admin/'
+    | '/dashboard/'
+    | '/journal/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
+  CartRoute: typeof CartRoute
+  CheckoutRoute: typeof CheckoutRoute
+  ContactRoute: typeof ContactRoute
+  DonateRoute: typeof DonateRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  GalleryRoute: typeof GalleryRoute
+  LoginRoute: typeof LoginRoute
+  MembershipRoute: typeof MembershipRoute
+  PressRoute: typeof PressRoute
+  SearchRoute: typeof SearchRoute
+  SignupRoute: typeof SignupRoute
+  StoryRoute: typeof StoryRoute
+  VideosRoute: typeof VideosRoute
+  AdminDonationsRoute: typeof AdminDonationsRoute
+  AdminImpactRoute: typeof AdminImpactRoute
+  AdminJournalRoute: typeof AdminJournalRoute
+  AdminMediaRoute: typeof AdminMediaRoute
+  AdminMembersRoute: typeof AdminMembersRoute
+  AdminMusicRoute: typeof AdminMusicRoute
+  AdminNewsletterRoute: typeof AdminNewsletterRoute
+  AdminOrdersRoute: typeof AdminOrdersRoute
+  AdminPromotionsRoute: typeof AdminPromotionsRoute
+  AdminSeoRoute: typeof AdminSeoRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminShopRoute: typeof AdminShopRoute
+  AdminSocialRoute: typeof AdminSocialRoute
+  AdminStreamingRoute: typeof AdminStreamingRoute
+  AdminTicketsRoute: typeof AdminTicketsRoute
+  AdminTourRoute: typeof AdminTourRoute
+  AdminVideosRoute: typeof AdminVideosRoute
+  DashboardDonationsRoute: typeof DashboardDonationsRoute
+  DashboardFavoritesRoute: typeof DashboardFavoritesRoute
+  DashboardMembershipRoute: typeof DashboardMembershipRoute
+  DashboardMusicRoute: typeof DashboardMusicRoute
+  DashboardNotificationsRoute: typeof DashboardNotificationsRoute
+  DashboardOrdersRoute: typeof DashboardOrdersRoute
+  DashboardProfileRoute: typeof DashboardProfileRoute
+  DashboardSecurityRoute: typeof DashboardSecurityRoute
+  DashboardSupportRoute: typeof DashboardSupportRoute
+  DashboardTicketsRoute: typeof DashboardTicketsRoute
+  ImpactSlugRoute: typeof ImpactSlugRoute
+  JournalSlugRoute: typeof JournalSlugRoute
+  MusicSlugRoute: typeof MusicSlugRoute
+  ShopSlugRoute: typeof ShopSlugRoute
+  StaffCheckInRoute: typeof StaffCheckInRoute
+  TourSlugRoute: typeof TourSlugRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  JournalIndexRoute: typeof JournalIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +702,412 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donate': {
+      id: '/donate'
+      path: '/donate'
+      fullPath: '/donate'
+      preLoaderRoute: typeof DonateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership': {
+      id: '/membership'
+      path: '/membership'
+      fullPath: '/membership'
+      preLoaderRoute: typeof MembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/press': {
+      id: '/press'
+      path: '/press'
+      fullPath: '/press'
+      preLoaderRoute: typeof PressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/story': {
+      id: '/story'
+      path: '/story'
+      fullPath: '/story'
+      preLoaderRoute: typeof StoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/donations': {
+      id: '/admin/donations'
+      path: '/admin/donations'
+      fullPath: '/admin/donations'
+      preLoaderRoute: typeof AdminDonationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/impact': {
+      id: '/admin/impact'
+      path: '/admin/impact'
+      fullPath: '/admin/impact'
+      preLoaderRoute: typeof AdminImpactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/journal': {
+      id: '/admin/journal'
+      path: '/admin/journal'
+      fullPath: '/admin/journal'
+      preLoaderRoute: typeof AdminJournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/media': {
+      id: '/admin/media'
+      path: '/admin/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AdminMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/members': {
+      id: '/admin/members'
+      path: '/admin/members'
+      fullPath: '/admin/members'
+      preLoaderRoute: typeof AdminMembersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/music': {
+      id: '/admin/music'
+      path: '/admin/music'
+      fullPath: '/admin/music'
+      preLoaderRoute: typeof AdminMusicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/newsletter': {
+      id: '/admin/newsletter'
+      path: '/admin/newsletter'
+      fullPath: '/admin/newsletter'
+      preLoaderRoute: typeof AdminNewsletterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/admin/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/promotions': {
+      id: '/admin/promotions'
+      path: '/admin/promotions'
+      fullPath: '/admin/promotions'
+      preLoaderRoute: typeof AdminPromotionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/seo': {
+      id: '/admin/seo'
+      path: '/admin/seo'
+      fullPath: '/admin/seo'
+      preLoaderRoute: typeof AdminSeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/admin/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/shop': {
+      id: '/admin/shop'
+      path: '/admin/shop'
+      fullPath: '/admin/shop'
+      preLoaderRoute: typeof AdminShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/social': {
+      id: '/admin/social'
+      path: '/admin/social'
+      fullPath: '/admin/social'
+      preLoaderRoute: typeof AdminSocialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/streaming': {
+      id: '/admin/streaming'
+      path: '/admin/streaming'
+      fullPath: '/admin/streaming'
+      preLoaderRoute: typeof AdminStreamingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/tickets': {
+      id: '/admin/tickets'
+      path: '/admin/tickets'
+      fullPath: '/admin/tickets'
+      preLoaderRoute: typeof AdminTicketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/tour': {
+      id: '/admin/tour'
+      path: '/admin/tour'
+      fullPath: '/admin/tour'
+      preLoaderRoute: typeof AdminTourRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/videos': {
+      id: '/admin/videos'
+      path: '/admin/videos'
+      fullPath: '/admin/videos'
+      preLoaderRoute: typeof AdminVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/donations': {
+      id: '/dashboard/donations'
+      path: '/dashboard/donations'
+      fullPath: '/dashboard/donations'
+      preLoaderRoute: typeof DashboardDonationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/favorites': {
+      id: '/dashboard/favorites'
+      path: '/dashboard/favorites'
+      fullPath: '/dashboard/favorites'
+      preLoaderRoute: typeof DashboardFavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/membership': {
+      id: '/dashboard/membership'
+      path: '/dashboard/membership'
+      fullPath: '/dashboard/membership'
+      preLoaderRoute: typeof DashboardMembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/music': {
+      id: '/dashboard/music'
+      path: '/dashboard/music'
+      fullPath: '/dashboard/music'
+      preLoaderRoute: typeof DashboardMusicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/notifications': {
+      id: '/dashboard/notifications'
+      path: '/dashboard/notifications'
+      fullPath: '/dashboard/notifications'
+      preLoaderRoute: typeof DashboardNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/orders': {
+      id: '/dashboard/orders'
+      path: '/dashboard/orders'
+      fullPath: '/dashboard/orders'
+      preLoaderRoute: typeof DashboardOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/profile': {
+      id: '/dashboard/profile'
+      path: '/dashboard/profile'
+      fullPath: '/dashboard/profile'
+      preLoaderRoute: typeof DashboardProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/security': {
+      id: '/dashboard/security'
+      path: '/dashboard/security'
+      fullPath: '/dashboard/security'
+      preLoaderRoute: typeof DashboardSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/support': {
+      id: '/dashboard/support'
+      path: '/dashboard/support'
+      fullPath: '/dashboard/support'
+      preLoaderRoute: typeof DashboardSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard/tickets': {
+      id: '/dashboard/tickets'
+      path: '/dashboard/tickets'
+      fullPath: '/dashboard/tickets'
+      preLoaderRoute: typeof DashboardTicketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impact/$slug': {
+      id: '/impact/$slug'
+      path: '/impact/$slug'
+      fullPath: '/impact/$slug'
+      preLoaderRoute: typeof ImpactSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/': {
+      id: '/journal/'
+      path: '/journal'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof JournalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/$slug': {
+      id: '/journal/$slug'
+      path: '/journal/$slug'
+      fullPath: '/journal/$slug'
+      preLoaderRoute: typeof JournalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/music/$slug': {
+      id: '/music/$slug'
+      path: '/music/$slug'
+      fullPath: '/music/$slug'
+      preLoaderRoute: typeof MusicSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/$slug': {
+      id: '/shop/$slug'
+      path: '/shop/$slug'
+      fullPath: '/shop/$slug'
+      preLoaderRoute: typeof ShopSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/check-in': {
+      id: '/staff/check-in'
+      path: '/staff/check-in'
+      fullPath: '/staff/check-in'
+      preLoaderRoute: typeof StaffCheckInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tour/$slug': {
+      id: '/tour/$slug'
+      path: '/tour/$slug'
+      fullPath: '/tour/$slug'
+      preLoaderRoute: typeof TourSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
+  CartRoute: CartRoute,
+  CheckoutRoute: CheckoutRoute,
+  ContactRoute: ContactRoute,
+  DonateRoute: DonateRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  GalleryRoute: GalleryRoute,
+  LoginRoute: LoginRoute,
+  MembershipRoute: MembershipRoute,
+  PressRoute: PressRoute,
+  SearchRoute: SearchRoute,
+  SignupRoute: SignupRoute,
+  StoryRoute: StoryRoute,
+  VideosRoute: VideosRoute,
+  AdminDonationsRoute: AdminDonationsRoute,
+  AdminImpactRoute: AdminImpactRoute,
+  AdminJournalRoute: AdminJournalRoute,
+  AdminMediaRoute: AdminMediaRoute,
+  AdminMembersRoute: AdminMembersRoute,
+  AdminMusicRoute: AdminMusicRoute,
+  AdminNewsletterRoute: AdminNewsletterRoute,
+  AdminOrdersRoute: AdminOrdersRoute,
+  AdminPromotionsRoute: AdminPromotionsRoute,
+  AdminSeoRoute: AdminSeoRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminShopRoute: AdminShopRoute,
+  AdminSocialRoute: AdminSocialRoute,
+  AdminStreamingRoute: AdminStreamingRoute,
+  AdminTicketsRoute: AdminTicketsRoute,
+  AdminTourRoute: AdminTourRoute,
+  AdminVideosRoute: AdminVideosRoute,
+  DashboardDonationsRoute: DashboardDonationsRoute,
+  DashboardFavoritesRoute: DashboardFavoritesRoute,
+  DashboardMembershipRoute: DashboardMembershipRoute,
+  DashboardMusicRoute: DashboardMusicRoute,
+  DashboardNotificationsRoute: DashboardNotificationsRoute,
+  DashboardOrdersRoute: DashboardOrdersRoute,
+  DashboardProfileRoute: DashboardProfileRoute,
+  DashboardSecurityRoute: DashboardSecurityRoute,
+  DashboardSupportRoute: DashboardSupportRoute,
+  DashboardTicketsRoute: DashboardTicketsRoute,
+  ImpactSlugRoute: ImpactSlugRoute,
+  JournalSlugRoute: JournalSlugRoute,
+  MusicSlugRoute: MusicSlugRoute,
+  ShopSlugRoute: ShopSlugRoute,
+  StaffCheckInRoute: StaffCheckInRoute,
+  TourSlugRoute: TourSlugRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+  JournalIndexRoute: JournalIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
