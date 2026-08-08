@@ -60,6 +60,7 @@ import { Route as MusicIndexRouteImport } from './routes/music.index'
 import { Route as MusicSlugRouteImport } from './routes/music.$slug'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
 import { Route as StaffCheckInRouteImport } from './routes/staff.check-in'
+import { Route as TourIndexRouteImport } from './routes/tour.index'
 import { Route as TourSlugRouteImport } from './routes/tour.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -317,6 +318,11 @@ const StaffCheckInRoute = StaffCheckInRouteImport.update({
   path: '/staff/check-in',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TourIndexRoute = TourIndexRouteImport.update({
+  id: '/tour/',
+  path: '/tour/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TourSlugRoute = TourSlugRouteImport.update({
   id: '/tour/$slug',
   path: '/tour/$slug',
@@ -376,6 +382,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/': typeof DashboardIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/music/': typeof MusicIndexRoute
+  '/tour/': typeof TourIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -430,6 +437,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardIndexRoute
   '/journal': typeof JournalIndexRoute
   '/music': typeof MusicIndexRoute
+  '/tour': typeof TourIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -485,6 +493,7 @@ export interface FileRoutesById {
   '/dashboard/': typeof DashboardIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/music/': typeof MusicIndexRoute
+  '/tour/': typeof TourIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -541,6 +550,7 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/journal/'
     | '/music/'
+    | '/tour/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -595,6 +605,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/journal'
     | '/music'
+    | '/tour'
   id:
     | '__root__'
     | '/'
@@ -649,6 +660,7 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/journal/'
     | '/music/'
+    | '/tour/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -704,6 +716,7 @@ export interface RootRouteChildren {
   DashboardIndexRoute: typeof DashboardIndexRoute
   JournalIndexRoute: typeof JournalIndexRoute
   MusicIndexRoute: typeof MusicIndexRoute
+  TourIndexRoute: typeof TourIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1065,6 +1078,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffCheckInRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tour/': {
+      id: '/tour/'
+      path: '/tour'
+      fullPath: '/tour/'
+      preLoaderRoute: typeof TourIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tour/$slug': {
       id: '/tour/$slug'
       path: '/tour/$slug'
@@ -1128,6 +1148,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardIndexRoute: DashboardIndexRoute,
   JournalIndexRoute: JournalIndexRoute,
   MusicIndexRoute: MusicIndexRoute,
+  TourIndexRoute: TourIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
