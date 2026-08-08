@@ -84,7 +84,7 @@ function EventPage() {
             <div className="mt-8">
               <p className="eyebrow text-muted-foreground">Line-up</p>
               <ul className="mt-3 flex flex-wrap gap-2">
-                {event.support.map((s) => (
+                {event.support.map((s: string) => (
                   <li key={s} className="border border-border px-3 py-1 text-sm">
                     {s}
                   </li>

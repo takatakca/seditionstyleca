@@ -53,11 +53,13 @@ import { Route as DashboardProfileRouteImport } from './routes/dashboard.profile
 import { Route as DashboardSecurityRouteImport } from './routes/dashboard.security'
 import { Route as DashboardSupportRouteImport } from './routes/dashboard.support'
 import { Route as DashboardTicketsRouteImport } from './routes/dashboard.tickets'
+import { Route as ImpactIndexRouteImport } from './routes/impact.index'
 import { Route as ImpactSlugRouteImport } from './routes/impact.$slug'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as MusicIndexRouteImport } from './routes/music.index'
 import { Route as MusicSlugRouteImport } from './routes/music.$slug'
+import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
 import { Route as StaffCheckInRouteImport } from './routes/staff.check-in'
 import { Route as TourIndexRouteImport } from './routes/tour.index'
@@ -283,6 +285,11 @@ const DashboardTicketsRoute = DashboardTicketsRouteImport.update({
   path: '/dashboard/tickets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImpactIndexRoute = ImpactIndexRouteImport.update({
+  id: '/impact/',
+  path: '/impact/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImpactSlugRoute = ImpactSlugRouteImport.update({
   id: '/impact/$slug',
   path: '/impact/$slug',
@@ -306,6 +313,11 @@ const MusicIndexRoute = MusicIndexRouteImport.update({
 const MusicSlugRoute = MusicSlugRouteImport.update({
   id: '/music/$slug',
   path: '/music/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopIndexRoute = ShopIndexRouteImport.update({
+  id: '/shop/',
+  path: '/shop/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopSlugRoute = ShopSlugRouteImport.update({
@@ -380,8 +392,10 @@ export interface FileRoutesByFullPath {
   '/tour/$slug': typeof TourSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/impact/': typeof ImpactIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/music/': typeof MusicIndexRoute
+  '/shop/': typeof ShopIndexRoute
   '/tour/': typeof TourIndexRoute
 }
 export interface FileRoutesByTo {
@@ -435,8 +449,10 @@ export interface FileRoutesByTo {
   '/tour/$slug': typeof TourSlugRoute
   '/admin': typeof AdminIndexRoute
   '/dashboard': typeof DashboardIndexRoute
+  '/impact': typeof ImpactIndexRoute
   '/journal': typeof JournalIndexRoute
   '/music': typeof MusicIndexRoute
+  '/shop': typeof ShopIndexRoute
   '/tour': typeof TourIndexRoute
 }
 export interface FileRoutesById {
@@ -491,8 +507,10 @@ export interface FileRoutesById {
   '/tour/$slug': typeof TourSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/impact/': typeof ImpactIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/music/': typeof MusicIndexRoute
+  '/shop/': typeof ShopIndexRoute
   '/tour/': typeof TourIndexRoute
 }
 export interface FileRouteTypes {
@@ -548,8 +566,10 @@ export interface FileRouteTypes {
     | '/tour/$slug'
     | '/admin/'
     | '/dashboard/'
+    | '/impact/'
     | '/journal/'
     | '/music/'
+    | '/shop/'
     | '/tour/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -603,8 +623,10 @@ export interface FileRouteTypes {
     | '/tour/$slug'
     | '/admin'
     | '/dashboard'
+    | '/impact'
     | '/journal'
     | '/music'
+    | '/shop'
     | '/tour'
   id:
     | '__root__'
@@ -658,8 +680,10 @@ export interface FileRouteTypes {
     | '/tour/$slug'
     | '/admin/'
     | '/dashboard/'
+    | '/impact/'
     | '/journal/'
     | '/music/'
+    | '/shop/'
     | '/tour/'
   fileRoutesById: FileRoutesById
 }
@@ -714,8 +738,10 @@ export interface RootRouteChildren {
   TourSlugRoute: typeof TourSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
+  ImpactIndexRoute: typeof ImpactIndexRoute
   JournalIndexRoute: typeof JournalIndexRoute
   MusicIndexRoute: typeof MusicIndexRoute
+  ShopIndexRoute: typeof ShopIndexRoute
   TourIndexRoute: typeof TourIndexRoute
 }
 
@@ -1029,6 +1055,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardTicketsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/impact/': {
+      id: '/impact/'
+      path: '/impact'
+      fullPath: '/impact/'
+      preLoaderRoute: typeof ImpactIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/impact/$slug': {
       id: '/impact/$slug'
       path: '/impact/$slug'
@@ -1062,6 +1095,13 @@ declare module '@tanstack/react-router' {
       path: '/music/$slug'
       fullPath: '/music/$slug'
       preLoaderRoute: typeof MusicSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/': {
+      id: '/shop/'
+      path: '/shop'
+      fullPath: '/shop/'
+      preLoaderRoute: typeof ShopIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop/$slug': {
@@ -1146,8 +1186,10 @@ const rootRouteChildren: RootRouteChildren = {
   TourSlugRoute: TourSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
   DashboardIndexRoute: DashboardIndexRoute,
+  ImpactIndexRoute: ImpactIndexRoute,
   JournalIndexRoute: JournalIndexRoute,
   MusicIndexRoute: MusicIndexRoute,
+  ShopIndexRoute: ShopIndexRoute,
   TourIndexRoute: TourIndexRoute,
 }
 export const routeTree = rootRouteImport
