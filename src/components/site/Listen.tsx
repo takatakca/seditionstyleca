@@ -26,7 +26,7 @@ export function Sleeve({ release, className }: { release: Release; className?: s
       aria-label={`${release.title} — placeholder sleeve`}
     >
       <span className="eyebrow text-primary">Sedition</span>
-      <span className="display text-[clamp(1.5rem,5vw,3rem)] text-foreground">{release.title}</span>
+      <span className="display break-words text-[clamp(1.15rem,2.6vw,2.5rem)] text-foreground">{release.title}</span>
       <span className="eyebrow text-muted-foreground">
         {release.featuring ? `feat. ${release.featuring}` : release.genre}
       </span>
