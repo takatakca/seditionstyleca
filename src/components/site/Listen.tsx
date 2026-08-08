@@ -48,10 +48,11 @@ export function ListenButton({
   const links = activeLinks(release);
 
   if (links.length === 0) {
+    // No invented URLs: send fans to the release page instead of nowhere.
     return (
-      <span className={cn("eyebrow inline-flex items-center border border-border px-5 py-3 text-muted-foreground", className)}>
-        {t("no_links")}
-      </span>
+      <a href={`/music/${release.slug}`} className={className} title={t("no_links")}>
+        {label ?? t("listen")}
+      </a>
     );
   }
 
