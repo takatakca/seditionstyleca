@@ -191,7 +191,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.16;
+  opacity: 0.08;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
@@ -241,6 +241,80 @@
   animation: scroll-cue 2.2s ease-in-out infinite;
 }
 
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility animate-marquee-reverse {
+  animation: marquee-reverse 46s linear infinite;
+}
+
+@utility animate-spin-slow {
+  animation: spin-slow 6s linear infinite;
+}
+
+/* Printed poster / paper surface. Used sparingly on physical objects only. */
+@utility paper {
+  position: relative;
+  box-shadow: 0 24px 60px -34px oklch(0 0 0 / 85%);
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: repeating-linear-gradient(
+      92deg,
+      oklch(0 0 0 / 6%) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(2deg, oklch(1 1 1 / 4%) 0 1px, transparent 1px 5px);
+}
+
+/* Physical disc: chrome sheen for CD/vinyl visualisations. */
+@utility disc {
+  border-radius: 9999px;
+  background:
+    conic-gradient(
+      from 210deg,
+      oklch(0.32 0.02 250),
+      oklch(0.72 0.03 220),
+      oklch(0.28 0.02 250),
+      oklch(0.86 0.04 200),
+      oklch(0.3 0.02 250),
+      oklch(0.66 0.03 230),
+      oklch(0.32 0.02 250)
+    );
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Thin editorial rule used instead of card borders. */
+@utility hairline {
+  border-top: 1px solid var(--color-border);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -253,3 +327,4 @@
     transition-duration: 0.001ms !important;
   }
 }
+
