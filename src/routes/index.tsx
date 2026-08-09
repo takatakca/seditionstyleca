@@ -298,7 +298,7 @@ function MusicChapter() {
 
         <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-12">
           {releases.map((r, i) => (
-            <Reveal key={r.id} delay={(i % 3) * 80} className={spans[i % spans.length]}>
+            <Reveal key={r.id} delay={(i % 3) * 80} className={spans[i % spans.length] ?? "lg:col-span-4"}>
               <Link to="/music/$slug" params={{ slug: r.slug }} className="group block">
                 <Tilt max={5}>
                   <Sleeve release={r} />
