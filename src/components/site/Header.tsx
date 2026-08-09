@@ -13,10 +13,9 @@ const primaryNav = [
   { to: "/story", key: "nav_story" },
 ] as const;
 
-const mobileNav = [
-  ...primaryNav,
-  { to: "/gallery", key: "nav_gallery" },
+const secondaryNav = [
   { to: "/journal", key: "nav_journal" },
+  { to: "/gallery", key: "nav_gallery" },
   { to: "/membership", key: "nav_membership" },
   { to: "/account", key: "nav_account" },
   { to: "/contact", key: "nav_contact" },
