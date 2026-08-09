@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { Play, ArrowRight, Bell } from "lucide-react";
-import { useLang } from "@/lib/i18n";
-import { Sleeve, ListenButton } from "@/components/site/Listen";
+import { useRef, useState } from "react";
+import { Play, Volume2 } from "lucide-react";
+import { useLang, type Localized } from "@/lib/i18n";
+import { Sleeve, Disc, ListenButton } from "@/components/site/Listen";
+import { Reveal, Tilt, DragStrip, ChapterRule } from "@/components/site/Motion";
 import {
   featuredRelease,
   releases,
@@ -14,7 +15,10 @@ import {
   storyChapters,
   tiers,
   videos,
+  journalPosts,
   media,
+  YOUTUBE_URL,
+  INSTAGRAM_URL,
 } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
@@ -43,6 +47,7 @@ export const Route = createFileRoute("/")({
           name: "SEDITION MUSIC",
           genre: "Hip-Hop/Rap",
           description: "Québécois / Cuban-connected hip-hop and rap artist.",
+          sameAs: [YOUTUBE_URL, INSTAGRAM_URL],
         }),
       },
     ],
@@ -50,119 +55,199 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-function SectionHeading({
-  eyebrow,
-  title,
-  sub,
-  tone = "default",
-}: {
-  eyebrow?: string;
-  title: string;
-  sub?: string;
-  tone?: "default" | "amber";
-}) {
+const copy = {
+  borders: { fr: "La musique sans frontières.", en: "Music without borders.", es: "Música sin fronteras." },
+  latest: { fr: "Dernière sortie", en: "Latest", es: "Último" },
+  physical: {
+    fr: "Sortie physique et numérique. Les plateformes apparaissent dès qu'elles sont confirmées.",
+    en: "Physical and digital release. Platforms appear as soon as they are confirmed.",
+    es: "Lanzamiento físico y digital. Las plataformas aparecen en cuanto se confirman.",
+  },
+  catalogue: { fr: "Catalogue", en: "Catalogue", es: "Catálogo" },
+  noDates: {
+    fr: "Aucune date confirmée publiquement. Les prochaines annonces atterrissent ici en premier.",
+    en: "No dates publicly confirmed. Next announcements land here first.",
+    es: "No hay fechas confirmadas. Los próximos anuncios llegan aquí primero.",
+  },
+  archive: { fr: "Archives de tournée", en: "Tour archive", es: "Archivo de gira" },
+  watchNote: {
+    fr: "Les vidéos officielles arrivent. En attendant, la chaîne est en ligne.",
+    en: "Official videos are coming. The channel is live in the meantime.",
+    es: "Los vídeos oficiales llegan pronto. Mientras tanto, el canal está en línea.",
+  },
+  watchYt: { fr: "Voir sur YouTube", en: "Watch on YouTube", es: "Ver en YouTube" },
+  dropNote: {
+    fr: "Aucun produit, prix ou stock n'est inventé. Le drop s'ouvre dès la mise en ligne.",
+    en: "No product, price or stock is invented. The drop opens as items go live.",
+    es: "No se inventa ningún producto, precio ni stock. El drop abre al publicarse.",
+  },
+  cubaLead: {
+    fr: "Pas une campagne. Une partie de l'histoire : les quartiers, les familles, les musiciens avec qui nous jouons.",
+    en: "Not a campaign. Part of the story: the neighbourhoods, the families, the musicians we play with.",
+    es: "No es una campaña. Es parte de la historia: los barrios, las familias, los músicos con quienes tocamos.",
+  },
+  crewLead: {
+    fr: "Trois niveaux d'accès. Les tarifs sont confirmés avant l'ouverture des adhésions.",
+    en: "Three levels of access. Pricing is confirmed before memberships open.",
+    es: "Tres niveles de acceso. Los precios se confirman antes de abrir las membresías.",
+  },
+  journalNote: {
+    fr: "Les récits de tournée seront publiés ici.",
+    en: "Tour stories will be published here.",
+    es: "Las crónicas de gira se publicarán aquí.",
+  },
+  free: { fr: "Gratuit", en: "Free", es: "Gratis" },
+  tbc: { fr: "Tarif à confirmer", en: "Pricing to be confirmed", es: "Precio por confirmar" },
+  soundOff: { fr: "Aucune bande-son", en: "No soundtrack yet", es: "Sin banda sonora" },
+} satisfies Record<string, Localized>;
+
+function Home() {
+  const { t, tr } = useLang();
+
   return (
-    <div className="max-w-4xl">
-      {eyebrow && (
-        <p className={`eyebrow ${tone === "amber" ? "text-amber" : "text-primary"}`}>{eyebrow}</p>
-      )}
-      <h2 className="display mt-4 text-[clamp(2.5rem,8vw,7rem)] whitespace-pre-line">{title}</h2>
-      {sub && <p className="mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">{sub}</p>}
+    <div className="overflow-x-clip">
+      <Hero />
+      <Marquee />
+      <LatestRelease />
+      <MusicChapter />
+      <LiveChapter />
+      <RoadChapter />
+      <WatchChapter />
+      <DropChapter />
+      <CubaChapter />
+      <StoryChapter />
+      <CrewChapter />
+      <JournalChapter />
+      <Newsletter />
+      {/* keeps hook usage honest for translators */}
+      <span className="sr-only">{`${t("listen")} · ${tr(copy.borders)}`}</span>
     </div>
   );
 }
 
-function Home() {
-  const { t, tr, lang } = useLang();
+/* ------------------------------ 01 — HERO -------------------------------- */
+
+function Hero() {
+  const { t, tr } = useLang();
+  const ref = useRef<HTMLElement>(null);
+  const [p, setP] = useState({ x: 0, y: 0 });
 
   return (
-    <div className="overflow-x-clip">
-      {/* A — HERO */}
-      <section className="relative flex min-h-[92svh] flex-col justify-end overflow-hidden film-grain">
-        <img
-          src={media.heroCar}
-          alt="SEDITION MUSIC — the artist in a Cuban street in front of a blue classic Ford"
-          className="absolute inset-0 size-full object-cover object-[60%_40%] animate-drift"
-          fetchPriority="high"
-        />
-        <div className="absolute inset-0 scrim" aria-hidden />
-        <div className="absolute inset-0 stage-glow opacity-70" aria-hidden />
+    <section
+      ref={ref}
+      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden"
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse" || !ref.current) return;
+        const r = ref.current.getBoundingClientRect();
+        setP({ x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 });
+      }}
+      onPointerLeave={() => setP({ x: 0, y: 0 })}
+    >
+      <img
+        src={media.heroCar}
+        alt="SEDITION MUSIC standing in a Cuban street in front of a blue classic Ford"
+        className="absolute inset-0 size-full scale-[1.08] object-cover object-[58%_38%] transition-transform duration-[1200ms] ease-out will-change-transform"
+        style={{ transform: `scale(1.08) translate3d(${p.x * -18}px, ${p.y * -12}px, 0)` }}
+        fetchPriority="high"
+      />
+      <div className="absolute inset-0 scrim" aria-hidden />
 
-        <div className="relative mx-auto w-full max-w-[1600px] px-4 pb-16 pt-32 lg:px-8 lg:pb-24">
-          <p className="eyebrow text-primary">{t("new_release")} — {featuredRelease.title}</p>
-          <h1 className="display mt-4 text-[clamp(3.5rem,17vw,15rem)]">
-            Sedition
-            <br />
-            Music
-          </h1>
-          <p className="display mt-4 text-[clamp(1.25rem,4vw,2.5rem)] text-amber">Québec × Cuba</p>
-          <p className="mt-4 max-w-md text-base text-foreground/85">
-            {lang === "fr"
-              ? "La musique sans frontières."
-              : lang === "es"
-                ? "Música sin fronteras."
-                : "Music without borders."}
-          </p>
+      {/* QUÉBEC × CUBA, vertical on desktop */}
+      <p className="eyebrow absolute top-28 left-4 text-foreground/70 lg:top-1/2 lg:left-8 lg:-translate-y-1/2 lg:[writing-mode:vertical-rl]">
+        Québec × Cuba
+      </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <ListenButton
-              release={featuredRelease}
-              label={t("listen_now")}
-              className="eyebrow bg-primary px-7 py-4 text-primary-foreground transition-colors hover:bg-amber"
-            />
-            <Link
-              to="/tour"
-              className="eyebrow border border-foreground/40 px-7 py-4 text-foreground transition-colors hover:border-primary hover:text-primary"
-            >
-              {t("tickets")}
-            </Link>
-            <Link to="/videos" className="eyebrow inline-flex items-center gap-2 px-2 py-4 text-foreground/80 hover:text-primary">
-              <Play className="size-4" /> {t("watch")}
-            </Link>
-          </div>
-        </div>
-
-        <div className="relative mx-auto hidden w-full max-w-[1600px] px-8 pb-8 lg:block" aria-hidden>
-          <div className="h-16 w-px overflow-hidden bg-border">
-            <div className="h-6 w-px bg-primary animate-scroll-cue" />
-          </div>
-        </div>
-      </section>
-
-      {/* Marquee */}
-      <div className="border-y border-border bg-surface py-3">
-        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
-          {Array.from({ length: 2 }).map((_, i) => (
-            <div key={i} className="flex gap-10">
-              {["Muevelo — out now", "Québec × Cuba", "Sedition Crew", "Music without borders", "Matanzas · Montréal"].map(
-                (s) => (
-                  <span key={s} className="eyebrow text-muted-foreground">
-                    {s}
-                  </span>
-                ),
-              )}
-            </div>
-          ))}
-        </div>
+      <div
+        className="relative mx-auto w-full max-w-[1600px] px-4 pb-10 lg:px-8 lg:pb-14"
+        style={{ transform: `translate3d(${p.x * 10}px, ${p.y * 6}px, 0)` }}
+      >
+        <h1 className="display -ml-[0.04em] text-[clamp(4rem,20vw,18rem)] leading-[0.8]">
+          Sedition
+          <span className="block pl-[8vw] text-primary">Music</span>
+        </h1>
       </div>
 
-      {/* B — LATEST DROP */}
-      <section className="stage-glow border-b border-border px-4 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
-          <div className="group relative">
-            <div className="transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:perspective(1200px)_rotateY(-12deg)_rotateX(4deg)]">
-              <Sleeve release={featuredRelease} className="shadow-[var(--shadow-poster)]" />
-            </div>
+      <div className="relative mx-auto flex w-full max-w-[1600px] flex-col gap-6 border-t border-foreground/15 px-4 py-6 sm:flex-row sm:items-end sm:justify-between lg:px-8">
+        <div>
+          <p className="eyebrow text-amber">{tr(copy.latest)} — {featuredRelease.title}</p>
+          <p className="mt-2 max-w-xs text-sm text-foreground/75">{tr(copy.borders)}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          <ListenButton
+            release={featuredRelease}
+            label={t("listen")}
+            className="display text-3xl text-foreground transition-colors hover:text-primary sm:text-4xl"
+          />
+          <Link to="/videos" className="display text-3xl transition-colors hover:text-primary sm:text-4xl">
+            {t("watch")}
+          </Link>
+          <Link to="/tour" className="display text-3xl transition-colors hover:text-primary sm:text-4xl">
+            Tour
+          </Link>
+          {/* No homepage audio source exists — the control stays visibly disabled. */}
+          <button
+            type="button"
+            disabled
+            title={tr(copy.soundOff)}
+            aria-label={tr(copy.soundOff)}
+            className="inline-flex size-11 items-center justify-center border border-foreground/20 text-foreground/30"
+          >
+            <Volume2 className="size-4" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Marquee() {
+  const words = ["Muevelo — out now", "Québec × Cuba", "Nothing stays still", "Matanzas · Montréal", "Sedition Crew"];
+  return (
+    <div className="overflow-hidden border-y border-border py-2">
+      <div className="flex w-max animate-marquee gap-8 whitespace-nowrap">
+        {Array.from({ length: 2 }).map((_, i) => (
+          <div key={i} className="flex gap-8">
+            {words.map((s) => (
+              <span key={s} className="eyebrow text-muted-foreground">
+                {s} <span className="text-primary">/</span>
+              </span>
+            ))}
           </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* --------------------------- 02 — LATEST RELEASE ------------------------- */
+
+function LatestRelease() {
+  const { t, tr } = useLang();
+  return (
+    <section className="px-4 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="02" label={tr(copy.latest)} />
+        <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end">
+          <div className="relative max-w-md">
+            {/* physical media: sleeve with the disc sliding out */}
+            <Disc className="absolute top-0 right-[-14%] w-[58%] translate-x-4 opacity-90 transition-transform duration-700 group-hover:translate-x-8" />
+            <Tilt max={8} glare className="relative">
+              <Sleeve release={featuredRelease} className="shadow-[var(--shadow-poster)]" />
+            </Tilt>
+          </div>
+
           <div>
-            <p className="eyebrow text-primary">{t("new_release")}</p>
-            <h2 className="display mt-4 text-[clamp(3rem,11vw,9rem)]">{featuredRelease.title}</h2>
+            <h2 className="display -ml-[0.03em] text-[clamp(3.5rem,15vw,12rem)] leading-[0.8]">
+              {featuredRelease.title}
+            </h2>
             <p className="mt-3 text-lg text-amber">
               SEDITION{featuredRelease.featuring ? ` feat. ${featuredRelease.featuring}` : ""}
             </p>
-            <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-border pt-6 text-sm sm:grid-cols-3">
+            <p className="mt-6 max-w-lg text-muted-foreground">{tr(featuredRelease.description)}</p>
+            <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-4 border-t border-border pt-5 text-sm">
               <div>
-                <dt className="eyebrow text-muted-foreground">Type</dt>
+                <dt className="eyebrow text-muted-foreground">Format</dt>
                 <dd className="mt-1 capitalize">{featuredRelease.type}</dd>
               </div>
               <div>
@@ -174,376 +259,561 @@ function Home() {
                 <dd className="mt-1">{featuredRelease.release_date ?? "—"}</dd>
               </div>
             </dl>
-            <p className="mt-6 max-w-xl text-muted-foreground">{tr(featuredRelease.description)}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="mt-4 max-w-lg text-xs text-muted-foreground">{tr(copy.physical)}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
               <ListenButton
                 release={featuredRelease}
-                className="eyebrow bg-primary px-7 py-4 text-primary-foreground transition-colors hover:bg-amber"
+                className="eyebrow bg-primary px-7 py-4 text-primary-foreground transition-colors hover:bg-amber hover:text-amber-foreground"
               />
               <Link
                 to="/music/$slug"
                 params={{ slug: featuredRelease.slug }}
-                className="eyebrow border border-border px-7 py-4 transition-colors hover:border-primary hover:text-primary"
+                className="eyebrow border-b border-foreground/30 pb-1 hover:border-primary hover:text-primary"
               >
                 {t("details")}
               </Link>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* C — MUSIC CATALOG */}
-      <section className="border-b border-border px-4 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <SectionHeading eyebrow="Catalogue" title={"The\nMusic"} />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            {releases.map((r) => (
-              <Link
-                key={r.id}
-                to="/music/$slug"
-                params={{ slug: r.slug }}
-                className="group block focus-visible:outline-none"
-              >
-                <div className="overflow-hidden transition-transform duration-500 group-hover:-translate-y-1">
+/* ----------------------------- 03 — THE MUSIC ---------------------------- */
+
+function MusicChapter() {
+  const { t, tr } = useLang();
+  // Editorial rhythm: not every record gets the same box.
+  const spans = ["lg:col-span-5", "lg:col-span-3", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
+
+  return (
+    <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="03" label={tr(copy.catalogue)} />
+        <h2 className="display mt-6 text-[clamp(3rem,12vw,10rem)] leading-[0.82]">
+          The
+          <span className="block pl-[12vw] text-primary">Music</span>
+        </h2>
+
+        <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-12">
+          {releases.map((r, i) => (
+            <Reveal key={r.id} delay={(i % 3) * 80} className={spans[i % spans.length] ?? "lg:col-span-4"}>
+              <Link to="/music/$slug" params={{ slug: r.slug }} className="group block">
+                <Tilt max={5}>
                   <Sleeve release={r} />
+                </Tilt>
+                <div className="mt-4 flex items-baseline justify-between border-t border-border pt-3">
+                  <p className="display text-2xl transition-colors group-hover:text-primary">{r.title}</p>
+                  <p className="eyebrow text-muted-foreground">
+                    {r.release_date ? r.release_date.slice(0, 4) : r.type}
+                  </p>
                 </div>
-                <p className="mt-3 text-sm font-semibold uppercase tracking-wide group-hover:text-primary">{r.title}</p>
-                <p className="text-xs text-muted-foreground">
-                  {r.featuring ? `feat. ${r.featuring}` : r.type}
-                  {r.release_date ? ` · ${r.release_date.slice(0, 4)}` : ""}
-                </p>
+                {r.featuring && <p className="mt-1 text-sm text-muted-foreground">feat. {r.featuring}</p>}
               </Link>
-            ))}
-          </div>
-          <Link
-            to="/music"
-            className="eyebrow mt-12 inline-flex items-center gap-2 text-primary hover:text-amber"
-          >
-            {t("explore_music")} <ArrowRight className="size-4" />
-          </Link>
-        </div>
-      </section>
-
-      {/* D — LIVE / TOUR */}
-      <section className="stage-glow film-grain relative border-b border-border px-4 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <SectionHeading
-            eyebrow="Live"
-            tone="amber"
-            title={"Sedition\nLive"}
-            sub={
-              lang === "fr"
-                ? "De Montréal à La Havane et au-delà."
-                : lang === "es"
-                  ? "De Montreal a La Habana y más allá."
-                  : "From Montréal to Havana and beyond."
-            }
-          />
-
-          <div className="mt-12">
-            {upcomingEvents.length === 0 ? (
-              <div className="flex flex-col items-start gap-6 border border-dashed border-border p-8 sm:flex-row sm:items-center sm:justify-between">
-                <p className="max-w-xl text-muted-foreground">
-                  {lang === "fr"
-                    ? "Aucune date n'est confirmée publiquement pour le moment. Les prochaines annonces seront publiées ici en premier."
-                    : lang === "es"
-                      ? "No hay fechas confirmadas públicamente por ahora. Los próximos anuncios se publicarán aquí primero."
-                      : "No dates are publicly confirmed right now. Next announcements land here first."}
-                </p>
-                <Link
-                  to="/tour"
-                  className="eyebrow inline-flex shrink-0 items-center gap-2 bg-amber px-6 py-4 text-amber-foreground"
-                >
-                  <Bell className="size-4" /> {t("notify_me")}
-                </Link>
-              </div>
-            ) : null}
-
-            <h3 className="eyebrow mt-14 text-muted-foreground">
-              {lang === "fr" ? "Archives" : lang === "es" ? "Archivo" : "Tour archive"}
-            </h3>
-            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {pastEvents.map((e) => (
-                <Link
-                  key={e.id}
-                  to="/tour/$slug"
-                  params={{ slug: e.slug }}
-                  className="group overflow-hidden border border-border bg-card"
-                >
-                  {e.poster_url && (
-                    <img
-                      src={e.poster_url}
-                      alt={`${e.title} poster`}
-                      loading="lazy"
-                      className="aspect-[3/4] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  )}
-                  <div className="p-5">
-                    <p className="display text-2xl">{e.title}</p>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      {e.venue} — {e.city}, {e.country}
-                    </p>
-                    <p className="eyebrow mt-3 text-amber">
-                      {lang === "fr" ? "Archive" : lang === "es" ? "Archivo" : "Archive"}
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <Link to="/tour" className="eyebrow mt-12 inline-flex items-center gap-2 text-primary hover:text-amber">
-            {t("all_dates")} <ArrowRight className="size-4" />
-          </Link>
-        </div>
-      </section>
-
-      {/* E — ON THE ROAD */}
-      <section className="border-b border-border py-20 lg:py-28">
-        <div className="mx-auto max-w-[1600px] px-4 lg:px-8">
-          <SectionHeading eyebrow="Documentary" title={"On the\nRoad"} />
-        </div>
-        <div className="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 lg:px-8">
-          {roadEntries.map((r) => (
-            <figure key={r.id} className="w-[80vw] shrink-0 snap-start sm:w-[46vw] lg:w-[32vw]">
-              {r.image_url && (
-                <img
-                  src={r.image_url}
-                  alt={`${r.city}, ${r.country}`}
-                  loading="lazy"
-                  className="aspect-[4/5] w-full border border-border object-cover"
-                />
-              )}
-              <figcaption className="mt-3">
-                <p className="display text-xl">
-                  {r.city} <span className="text-muted-foreground">/ {r.country}</span>
-                </p>
-                <p className="text-sm text-muted-foreground">{tr(r.label)}</p>
-              </figcaption>
-            </figure>
+            </Reveal>
           ))}
         </div>
-      </section>
 
-      {/* F — WATCH */}
-      <section className="border-b border-border px-4 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <SectionHeading eyebrow="Video" title="Watch" />
-          <div className="mt-12">
-            {videos.length === 0 ? (
-              <div className="relative flex aspect-video w-full items-end overflow-hidden border border-border">
-                <img
-                  src={media.nightlife}
-                  alt="Sedition and collaborators during a show night in Cuba"
-                  loading="lazy"
-                  className="absolute inset-0 size-full object-cover opacity-60"
+        <Link to="/music" className="display mt-14 inline-block text-3xl text-primary hover:text-amber">
+          {t("explore_music")} →
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------- 04 — SEDITION LIVE ------------------------- */
+
+function EventRow({
+  slug,
+  date,
+  city,
+  country,
+  title,
+  venue,
+  poster,
+  cta,
+}: {
+  slug: string;
+  date: string | null;
+  city: string;
+  country: string;
+  title: string;
+  venue: string | null;
+  poster: string | null;
+  cta: string;
+}) {
+  const day = date ? new Date(date).getDate() : null;
+  const month = date ? new Date(date).toLocaleString("en", { month: "short" }).toUpperCase() : null;
+
+  return (
+    <Link
+      to="/tour/$slug"
+      params={{ slug }}
+      className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-6 border-b border-border py-6"
+    >
+      <div className="w-16 shrink-0">
+        <p className="display text-4xl leading-none">{day ?? "—"}</p>
+        <p className="eyebrow mt-1 text-muted-foreground">{month ?? "TBA"}</p>
+      </div>
+      <div className="min-w-0">
+        <p className="display truncate text-[clamp(1.75rem,6vw,4rem)] leading-[0.95] transition-colors group-hover:text-primary">
+          {city}, {country}
+        </p>
+        <p className="mt-1 truncate text-sm text-muted-foreground">
+          {title}
+          {venue ? ` — ${venue}` : ""}
+        </p>
+      </div>
+      <span className="eyebrow shrink-0 text-amber transition-transform group-hover:translate-x-1">{cta} →</span>
+
+      {poster && (
+        <img
+          src={poster}
+          alt=""
+          aria-hidden
+          loading="lazy"
+          className="pointer-events-none absolute top-1/2 right-40 hidden h-40 -translate-y-1/2 rotate-[-3deg] object-cover opacity-0 shadow-[var(--shadow-poster)] transition-all duration-500 group-hover:rotate-0 group-hover:opacity-100 lg:block"
+        />
+      )}
+    </Link>
+  );
+}
+
+function LiveChapter() {
+  const { t, tr } = useLang();
+  return (
+    <section className="relative border-t border-border px-4 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="04" label="Live" />
+        <h2 className="display mt-6 text-[clamp(3rem,12vw,10rem)] leading-[0.82] text-amber">
+          Sedition
+          <span className="block">Live</span>
+        </h2>
+
+        <div className="mt-12">
+          {upcomingEvents.length === 0 ? (
+            <div className="flex flex-col gap-5 border-y border-border py-8 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-xl text-muted-foreground">{tr(copy.noDates)}</p>
+              <Link to="/tour" className="eyebrow shrink-0 bg-amber px-6 py-4 text-amber-foreground">
+                {t("notify_me")}
+              </Link>
+            </div>
+          ) : (
+            <div>
+              {upcomingEvents.map((e) => (
+                <EventRow
+                  key={e.id}
+                  slug={e.slug}
+                  date={e.date}
+                  city={e.city}
+                  country={e.country}
+                  title={e.title}
+                  venue={e.venue}
+                  poster={e.poster_url}
+                  cta={t("tickets")}
                 />
-                <div className="absolute inset-0 scrim" aria-hidden />
-                <div className="relative p-6 lg:p-10">
-                  <p className="eyebrow text-amber">{t("coming_soon")}</p>
-                  <p className="display mt-3 text-[clamp(1.75rem,5vw,4rem)]">
-                    {lang === "fr" ? "Vidéos officielles" : lang === "es" ? "Vídeos oficiales" : "Official videos"}
-                  </p>
-                  <p className="mt-3 max-w-lg text-sm text-muted-foreground">
-                    {lang === "fr"
-                      ? "Les vidéos officielles seront ajoutées depuis l'administration (YouTube, Vimeo ou fichier)."
-                      : lang === "es"
-                        ? "Los vídeos oficiales se añadirán desde el panel (YouTube, Vimeo o archivo)."
-                        : "Official videos will be added from the admin (YouTube, Vimeo or upload)."}
-                  </p>
-                </div>
-              </div>
-            ) : null}
+              ))}
+            </div>
+          )}
+
+          <p className="eyebrow mt-14 text-muted-foreground">{tr(copy.archive)}</p>
+          <div className="mt-2">
+            {pastEvents.map((e) => (
+              <EventRow
+                key={e.id}
+                slug={e.slug}
+                date={e.date}
+                city={e.city}
+                country={e.country}
+                title={e.title}
+                venue={e.venue}
+                poster={e.poster_url}
+                cta="View"
+              />
+            ))}
           </div>
         </div>
-      </section>
 
-      {/* G — MERCH DROP */}
-      <section className="border-b border-border px-4 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <SectionHeading eyebrow="Merch" title={"Sedition\nDrop"} />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {shopCategories.map((c, i) => (
-              <Link
-                key={c.id}
-                to="/shop"
-                className={`group relative flex min-h-44 flex-col justify-between border border-border bg-card p-6 transition-colors hover:border-primary ${
-                  i === 0 ? "sm:col-span-2 sm:min-h-64" : ""
-                } ${i === 4 ? "lg:col-span-2" : ""}`}
-              >
-                <span className="eyebrow text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                <span>
-                  <span className="display block text-3xl group-hover:text-primary">{tr(c.label)}</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{tr(c.note)}</span>
+        <Link to="/tour" className="display mt-12 inline-block text-3xl text-primary hover:text-amber">
+          {t("all_dates")} →
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------- 05 — ON THE ROAD --------------------------- */
+
+function RoadChapter() {
+  const { tr } = useLang();
+  return (
+    <section className="border-t border-border py-16 lg:py-24">
+      <div className="mx-auto max-w-[1600px] px-4 lg:px-8">
+        <ChapterRule index="05" label="Documentary" />
+        <h2 className="display mt-6 text-[clamp(3rem,12vw,10rem)] leading-[0.82]">
+          On
+          <span className="block pl-[18vw]">the Road</span>
+        </h2>
+      </div>
+
+      <DragStrip className="mt-12 cursor-grab px-4 active:cursor-grabbing lg:px-8">
+        {roadEntries.map((r, i) => (
+          <figure
+            key={r.id}
+            className={`w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[34vw] ${i % 2 === 1 ? "lg:mt-16" : ""}`}
+          >
+            {r.image_url && (
+              <img
+                src={r.image_url}
+                alt={`${r.city}, ${r.country}`}
+                loading="lazy"
+                draggable={false}
+                className="aspect-[4/5] w-full object-cover"
+              />
+            )}
+            <figcaption className="mt-4 flex items-baseline gap-4 border-t border-border pt-3">
+              <span className="eyebrow text-primary">{String(i + 1).padStart(2, "0")}</span>
+              <span>
+                <span className="display block text-2xl">{r.city}</span>
+                <span className="text-sm text-muted-foreground">
+                  {r.country} — {tr(r.label)}
                 </span>
-              </Link>
-            ))}
-          </div>
-          <Link to="/shop" className="eyebrow mt-12 inline-flex items-center gap-2 text-primary hover:text-amber">
-            {t("shop_drop")} <ArrowRight className="size-4" />
-          </Link>
-        </div>
-      </section>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </DragStrip>
+    </section>
+  );
+}
 
-      {/* H — IMPACT */}
-      <section className="stage-glow film-grain border-b border-border px-4 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <SectionHeading eyebrow="Sedition gives back" title={"Music.\nPeople.\nCuba."} tone="amber" />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {impactCampaigns.map((c) => (
-              <Link
-                key={c.id}
-                to="/impact/$slug"
-                params={{ slug: c.slug }}
-                className="group overflow-hidden border border-border bg-card"
+/* ------------------------------- 06 — WATCH ------------------------------ */
+
+function WatchChapter() {
+  const { tr } = useLang();
+  const featured = videos[0];
+
+  return (
+    <section className="relative border-t border-border">
+      <div className="relative min-h-[70svh] overflow-hidden">
+        <img
+          src={media.nightlife}
+          alt="Sedition and collaborators during a show night in Cuba"
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover"
+        />
+        <div className="absolute inset-0 scrim" aria-hidden />
+
+        <div className="relative mx-auto flex min-h-[70svh] max-w-[1600px] flex-col justify-between px-4 py-14 lg:px-8 lg:py-20">
+          <ChapterRule index="06" label="Video" />
+          <div>
+            <h2 className="display text-[clamp(3.5rem,15vw,12rem)] leading-[0.8]">
+              Watch
+              <span className="block text-primary">Sedition</span>
+            </h2>
+            <p className="mt-5 max-w-md text-sm text-foreground/80">
+              {featured ? featured.title : tr(copy.watchNote)}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="eyebrow inline-flex items-center gap-3 bg-primary px-7 py-4 text-primary-foreground hover:bg-amber hover:text-amber-foreground"
               >
-                {c.image_url && (
-                  <img
-                    src={c.image_url}
-                    alt={tr(c.title)}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                )}
-                <div className="p-6">
-                  <p className="display text-2xl group-hover:text-primary">{tr(c.title)}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">{tr(c.summary)}</p>
-                </div>
+                <Play className="size-4" /> {tr(copy.watchYt)}
+              </a>
+              <Link to="/videos" className="eyebrow border-b border-foreground/30 pb-1 hover:border-primary">
+                Archive
               </Link>
-            ))}
+            </div>
           </div>
-          <div className="mt-10 flex flex-wrap gap-3">
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------- 07 — SEDITION DROP ------------------------- */
+
+function DropChapter() {
+  const { t, tr } = useLang();
+  return (
+    <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="07" label="Merch" />
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="display text-[clamp(3rem,12vw,10rem)] leading-[0.82]">
+            Sedition
+            <span className="block">Drop</span>
+          </h2>
+          <p className="display text-[clamp(2rem,6vw,5rem)] leading-none text-muted-foreground/40">001</p>
+        </div>
+
+        <ul className="mt-12 divide-y divide-border border-y border-border">
+          {shopCategories.map((c, i) => (
+            <li key={c.id}>
+              <Link to="/shop" className="group flex items-baseline justify-between gap-6 py-5">
+                <span className="flex items-baseline gap-5">
+                  <span className="eyebrow text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="display text-[clamp(1.5rem,5vw,3rem)] transition-colors group-hover:text-primary">
+                    {tr(c.label)}
+                  </span>
+                </span>
+                <span className="hidden text-sm text-muted-foreground sm:block">{tr(c.note)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-6 max-w-xl text-xs text-muted-foreground">{tr(copy.dropNote)}</p>
+        <Link to="/shop" className="display mt-8 inline-block text-3xl text-primary hover:text-amber">
+          {t("shop_drop")} →
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------- 08 — CUBA ------------------------------- */
+
+function CubaChapter() {
+  const { t, tr } = useLang();
+  return (
+    <section className="relative border-t border-border">
+      <div className="relative min-h-[80svh] overflow-hidden">
+        <img
+          src={media.heroCar}
+          alt="Street scene in Cuba"
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover object-[40%_50%]"
+        />
+        <div className="absolute inset-0 scrim" aria-hidden />
+        <div className="relative mx-auto flex min-h-[80svh] max-w-[1600px] items-end px-4 py-14 lg:px-8 lg:py-20">
+          <h2 className="display text-[clamp(3rem,13vw,11rem)] leading-[0.8]">
+            Cuba
+            <span className="block">is not</span>
+            <span className="block text-cuban">a campaign.</span>
+          </h2>
+        </div>
+      </div>
+
+      <div className="mx-auto grid max-w-[1600px] gap-10 px-4 py-14 lg:grid-cols-[1fr_1.1fr] lg:px-8 lg:py-20">
+        <div>
+          <ChapterRule index="08" label="Impact" />
+          <p className="display mt-6 text-[clamp(1.75rem,5vw,3.5rem)] leading-[0.95] text-amber">
+            It's part
+            <br />
+            of the story.
+          </p>
+        </div>
+        <div>
+          <p className="max-w-xl text-muted-foreground">{tr(copy.cubaLead)}</p>
+          <ul className="mt-10 divide-y divide-border border-y border-border">
+            {impactCampaigns.map((c, i) => (
+              <li key={c.id}>
+                <Link
+                  to="/impact/$slug"
+                  params={{ slug: c.slug }}
+                  className="group flex items-center gap-5 py-4"
+                >
+                  <span className="eyebrow w-8 text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                  {c.image_url && (
+                    <img
+                      src={c.image_url}
+                      alt=""
+                      aria-hidden
+                      loading="lazy"
+                      className="size-16 shrink-0 object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+                    />
+                  )}
+                  <span className="min-w-0">
+                    <span className="display block text-xl transition-colors group-hover:text-primary">
+                      {tr(c.title)}
+                    </span>
+                    <span className="block truncate text-sm text-muted-foreground">{tr(c.summary)}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
             <Link to="/donate" className="eyebrow bg-cuban px-7 py-4 text-cuban-foreground hover:bg-amber hover:text-amber-foreground">
               {t("donate")}
             </Link>
-            <Link to="/impact" className="eyebrow border border-border px-7 py-4 hover:border-primary hover:text-primary">
+            <Link to="/impact" className="eyebrow border-b border-foreground/30 pb-1 hover:border-primary hover:text-primary">
               {t("see_impact")}
             </Link>
-            <Link to="/contact" className="eyebrow border border-border px-7 py-4 hover:border-primary hover:text-primary">
-              {t("volunteer")}
-            </Link>
           </div>
         </div>
-      </section>
-
-      {/* I — STORY */}
-      <section className="border-b border-border px-4 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto grid max-w-[1600px] gap-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <SectionHeading eyebrow="Story" title={"Between\nQuébec\nand Cuba"} />
-            <div className="mt-10 space-y-6">
-              {storyChapters.map((c) => (
-                <div key={c.id} className="border-l border-border pl-5">
-                  <p className="display text-xl text-amber">{tr(c.title)}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">{tr(c.body)}</p>
-                </div>
-              ))}
-            </div>
-            <Link to="/story" className="eyebrow mt-10 inline-flex items-center gap-2 text-primary hover:text-amber">
-              {t("the_story")} <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <img
-            src={media.heroCar}
-            alt="Sedition in a Cuban street"
-            loading="lazy"
-            className="aspect-[4/5] w-full border border-border object-cover"
-          />
-        </div>
-      </section>
-
-      {/* J — MEMBERSHIP */}
-      <section className="border-b border-border px-4 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <SectionHeading eyebrow="Sedition Crew" title="Go backstage." />
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {tiers.map((tier) => (
-              <div
-                key={tier.id}
-                className={`flex flex-col border p-8 ${
-                  tier.highlight ? "border-primary bg-card shadow-[var(--shadow-stage)]" : "border-border bg-card"
-                }`}
-              >
-                <p className="display text-3xl">{tier.name}</p>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {tier.price === 0
-                    ? lang === "fr"
-                      ? "Gratuit"
-                      : lang === "es"
-                        ? "Gratis"
-                        : "Free"
-                    : lang === "fr"
-                      ? "Tarif à confirmer"
-                      : lang === "es"
-                        ? "Precio por confirmar"
-                        : "Pricing to be confirmed"}
-                </p>
-                <ul className="mt-6 flex-1 space-y-2 text-sm">
-                  {tier.benefits.map((b) => (
-                    <li key={b.en} className="flex gap-2 text-foreground/85">
-                      <span aria-hidden className="text-primary">
-                        —
-                      </span>
-                      {tr(b)}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to="/membership"
-                  className={`eyebrow mt-8 px-6 py-4 text-center ${
-                    tier.highlight
-                      ? "bg-primary text-primary-foreground hover:bg-amber"
-                      : "border border-border hover:border-primary hover:text-primary"
-                  }`}
-                >
-                  {t("join_crew")}
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* K — JOURNAL */}
-      <section className="border-b border-border px-4 py-20 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <SectionHeading eyebrow="Journal" title="From the road" />
-          <div className="mt-10 border border-dashed border-border p-8">
-            <p className="text-sm text-muted-foreground">
-              {lang === "fr"
-                ? "Les récits de tournée seront publiés depuis l'administration."
-                : lang === "es"
-                  ? "Las crónicas de gira se publicarán desde el panel."
-                  : "Tour stories will be published from the admin."}
-            </p>
-            <Link to="/journal" className="eyebrow mt-5 inline-flex items-center gap-2 text-primary">
-              {t("nav_journal")} <ArrowRight className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* L — NEWSLETTER */}
-      <Newsletter />
-    </div>
+      </div>
+    </section>
   );
 }
+
+/* ------------------------------- 09 — STORY ------------------------------ */
+
+function StoryChapter() {
+  const { t, tr } = useLang();
+  return (
+    <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="09" label="Story" />
+        <h2 className="display mt-6 text-[clamp(2.5rem,10vw,8rem)] leading-[0.85]">
+          Between Québec
+          <span className="block pl-[20vw] text-primary">and Cuba</span>
+        </h2>
+        <div className="mt-14 grid gap-x-12 gap-y-10 md:grid-cols-3">
+          {storyChapters.map((c, i) => (
+            <Reveal key={c.id} delay={i * 90}>
+              <p className="display text-[clamp(2.5rem,6vw,4rem)] leading-none text-muted-foreground/30">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <p className="display mt-3 text-2xl text-amber">{tr(c.title)}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{tr(c.body)}</p>
+            </Reveal>
+          ))}
+        </div>
+        <Link to="/story" className="display mt-12 inline-block text-3xl text-primary hover:text-amber">
+          {t("the_story")} →
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------- 10 — CREW ------------------------------- */
+
+function CrewChapter() {
+  const { t, tr } = useLang();
+  const [active, setActive] = useState(tiers.findIndex((x) => x.highlight) || 0);
+
+  return (
+    <section className="relative border-t border-border px-4 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="10" label="Sedition Crew" />
+        <div className="mt-6 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <h2 className="display text-[clamp(3rem,11vw,9rem)] leading-[0.82]">
+              Sedition
+              <span className="block text-primary">Crew</span>
+            </h2>
+            <p className="display mt-6 text-[clamp(1.5rem,4vw,2.75rem)] leading-[0.95] text-amber">
+              Access
+              <br />
+              beyond
+              <br />
+              the stage.
+            </p>
+            <p className="mt-6 max-w-sm text-sm text-muted-foreground">{tr(copy.crewLead)}</p>
+          </div>
+
+          <div className="border-t border-border">
+            {tiers.map((tier, i) => {
+              const open = active === i;
+              return (
+                <div key={tier.id} className="border-b border-border">
+                  <button
+                    type="button"
+                    onClick={() => setActive(i)}
+                    aria-expanded={open}
+                    className="flex w-full items-baseline justify-between gap-6 py-6 text-left"
+                  >
+                    <span className="display text-[clamp(2rem,7vw,4.5rem)] leading-none">
+                      <span className={open ? "text-primary" : "text-foreground/85"}>{tier.name}</span>
+                    </span>
+                    <span className="eyebrow text-muted-foreground">
+                      {tier.interval === "free" ? tr(copy.free) : tr(copy.tbc)}
+                    </span>
+                  </button>
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-500 ${
+                      open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <ul className="space-y-2 pb-6">
+                        {tier.benefits.map((b) => (
+                          <li key={b.en} className="flex gap-3 text-sm text-foreground/85">
+                            <span aria-hidden className="text-primary">
+                              —
+                            </span>
+                            {tr(b)}
+                          </li>
+                        ))}
+                      </ul>
+                      <Link to="/membership" className="eyebrow mb-6 inline-block bg-primary px-6 py-4 text-primary-foreground hover:bg-amber hover:text-amber-foreground">
+                        {t("join_crew")}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------ 11 — JOURNAL ----------------------------- */
+
+function JournalChapter() {
+  const { t, tr } = useLang();
+  return (
+    <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="11" label="Journal" />
+        <h2 className="display mt-6 text-[clamp(2.5rem,10vw,8rem)] leading-[0.85]">
+          From
+          <span className="block pl-[14vw]">the road</span>
+        </h2>
+
+        {journalPosts.length === 0 ? (
+          <p className="mt-10 max-w-xl border-t border-border pt-6 text-sm text-muted-foreground">
+            {tr(copy.journalNote)}
+          </p>
+        ) : (
+          <div className="mt-12 grid gap-10 md:grid-cols-2">
+            {journalPosts.slice(0, 4).map((p) => (
+              <Link key={p.id} to="/journal/$slug" params={{ slug: p.slug }} className="group block">
+                {p.image_url && (
+                  <img src={p.image_url} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                )}
+                <p className="display mt-4 text-3xl group-hover:text-primary">{tr(p.title)}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{tr(p.excerpt)}</p>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        <Link to="/journal" className="display mt-10 inline-block text-3xl text-primary hover:text-amber">
+          {t("nav_journal")} →
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------- 12 — NEWSLETTER ---------------------------- */
 
 function Newsletter() {
   const { t, lang } = useLang();
   const [done, setDone] = useState(false);
 
   return (
-    <section className="stage-glow film-grain px-4 py-20 lg:px-8 lg:py-28">
+    <section className="film-grain border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <h2 className="display text-[clamp(2.5rem,9vw,7.5rem)]">
-          Stay close.
+        <ChapterRule index="12" label="Newsletter" />
+        <h2 className="display mt-6 text-[clamp(2.5rem,10vw,8rem)] leading-[0.84]">
+          Nothing
           <br />
-          <span className="text-primary">New music.</span>
+          <span className="text-primary">stays</span>
           <br />
-          New shows.
-          <br />
-          <span className="text-amber">Noise from the road.</span>
+          still.
         </h2>
 
         <form
@@ -559,21 +829,21 @@ function Newsletter() {
               <input
                 type="email"
                 required
-                className="mt-2 w-full border border-input bg-transparent px-4 py-3 text-sm outline-none focus:border-primary"
+                className="mt-2 w-full border-b border-input bg-transparent py-3 text-sm outline-none focus:border-primary"
               />
             </label>
             <label className="block">
               <span className="eyebrow text-muted-foreground">{t("mobile")}</span>
               <input
                 type="tel"
-                className="mt-2 w-full border border-input bg-transparent px-4 py-3 text-sm outline-none focus:border-primary"
+                className="mt-2 w-full border-b border-input bg-transparent py-3 text-sm outline-none focus:border-primary"
               />
             </label>
             <label className="block">
               <span className="eyebrow text-muted-foreground">{t("country")}</span>
               <input
                 type="text"
-                className="mt-2 w-full border border-input bg-transparent px-4 py-3 text-sm outline-none focus:border-primary"
+                className="mt-2 w-full border-b border-input bg-transparent py-3 text-sm outline-none focus:border-primary"
               />
             </label>
             <label className="block">
@@ -581,11 +851,11 @@ function Newsletter() {
               <input
                 readOnly
                 value={lang.toUpperCase()}
-                className="mt-2 w-full border border-input bg-transparent px-4 py-3 text-sm text-muted-foreground"
+                className="mt-2 w-full border-b border-input bg-transparent py-3 text-sm text-muted-foreground"
               />
             </label>
           </div>
-          <label className="flex items-start gap-3 text-sm text-muted-foreground">
+          <label className="mt-4 flex items-start gap-3 text-sm text-muted-foreground">
             <input type="checkbox" required className="mt-1 size-4 accent-[oklch(0.82_0.145_195)]" />
             {t("consent_email")}
           </label>
@@ -593,8 +863,8 @@ function Newsletter() {
             <input type="checkbox" className="mt-1 size-4 accent-[oklch(0.82_0.145_195)]" />
             {t("consent_sms")}
           </label>
-          <div className="flex items-center gap-4">
-            <button type="submit" className="eyebrow bg-primary px-8 py-4 text-primary-foreground hover:bg-amber">
+          <div className="mt-2 flex flex-wrap items-center gap-4">
+            <button type="submit" className="eyebrow bg-primary px-8 py-4 text-primary-foreground hover:bg-amber hover:text-amber-foreground">
               {t("join_list")}
             </button>
             {done && (

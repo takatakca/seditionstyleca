@@ -480,5 +480,13 @@ export const journalPosts: JournalPost[] = [];
 
 /* ------------------------------ Social links ----------------------------- */
 
-export const socialLinks: { platform: string; url: string }[] = [];
+/** Verified, artist-supplied destinations only. Never invent a network. */
+export const socialLinks: { platform: string; url: string }[] = [
+  { platform: "Instagram", url: "https://www.instagram.com/sedition_oficial" },
+  { platform: "YouTube", url: "https://www.youtube.com/@seditionmusic" },
+];
+
+export const INSTAGRAM_URL = "https://www.instagram.com/sedition_oficial";
+export const YOUTUBE_URL = "https://www.youtube.com/@seditionmusic";
+
 export const globalStreaming: { platform: StreamingPlatform; url: string }[] = [];

@@ -19,17 +19,36 @@ export function Sleeve({ release, className }: { release: Release; className?: s
   return (
     <div
       className={cn(
-        "stage-glow film-grain relative flex aspect-square w-full flex-col justify-between overflow-hidden border border-border bg-surface p-5",
+        "relative flex aspect-square w-full flex-col justify-between overflow-hidden bg-surface p-5",
         className,
       )}
       role="img"
-      aria-label={`${release.title} — placeholder sleeve`}
+      aria-label={`${release.title} — typographic sleeve`}
     >
-      <span className="eyebrow text-primary">Sedition</span>
-      <span className="display break-words text-[clamp(1.15rem,2.6vw,2.5rem)] text-foreground">{release.title}</span>
-      <span className="eyebrow text-muted-foreground">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-6 -bottom-10 display text-[9rem] leading-none text-foreground/[0.06]"
+      >
+        SM
+      </span>
+      <span className="eyebrow relative text-primary">Sedition</span>
+      <span className="display relative break-words text-[clamp(1.15rem,2.6vw,2.5rem)] text-foreground">
+        {release.title}
+      </span>
+      <span className="eyebrow relative text-muted-foreground">
         {release.featuring ? `feat. ${release.featuring}` : release.genre}
       </span>
+    </div>
+  );
+}
+
+/** Physical disc visual — a CD edge peeking out from behind a sleeve. */
+export function Disc({ className, spin = false }: { className?: string; spin?: boolean }) {
+  return (
+    <div className={cn("relative aspect-square", className)} aria-hidden>
+      <div className={cn("disc size-full", spin && "animate-spin-slow")} />
+      <div className="absolute inset-[38%] rounded-full bg-background" />
+      <div className="absolute inset-[46%] rounded-full bg-surface" />
     </div>
   );
 }
@@ -63,36 +82,45 @@ export function ListenButton({
       </button>
       {open && (
         <div
-          className="fixed inset-0 z-[70] flex items-end justify-center bg-background/85 p-0 backdrop-blur-xl sm:items-center sm:p-6"
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-background/92 sm:items-center"
           role="dialog"
           aria-modal="true"
           aria-label={t("listen_on")}
           onClick={() => setOpen(false)}
         >
+          {/* Record-store counter sheet — full-bleed on mobile, no rounded SaaS modal. */}
           <div
-            className="w-full max-w-md border border-border bg-card p-6"
+            className="film-grain relative w-full max-w-xl border-t border-border bg-background px-6 pt-8 pb-10 sm:border"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="eyebrow text-primary">{t("listen_on")}</p>
-                <p className="display mt-2 text-3xl">{release.title}</p>
-              </div>
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="p-2">
-                <X className="size-5" />
-              </button>
-            </div>
-            <ul className="mt-6 space-y-2">
-              {links.map((l) => (
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close"
+              className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground"
+            >
+              <X className="size-5" />
+            </button>
+            <p className="eyebrow text-primary">{t("listen_on")}</p>
+            <p className="display mt-2 text-[clamp(2.5rem,9vw,4.5rem)]">{release.title}</p>
+            <ul className="mt-8">
+              {links.map((l, i) => (
                 <li key={l.platform}>
                   <a
                     href={l.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between border border-border px-4 py-3 text-sm transition-colors hover:border-primary hover:text-primary"
+                    className="group flex items-baseline justify-between border-t border-border py-4 last:border-b"
                   >
-                    {PLATFORM_LABEL[l.platform]}
-                    <span aria-hidden>↗</span>
+                    <span className="flex items-baseline gap-4">
+                      <span className="eyebrow text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="display text-2xl transition-colors group-hover:text-primary">
+                        {PLATFORM_LABEL[l.platform]}
+                      </span>
+                    </span>
+                    <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                      ↗
+                    </span>
                   </a>
                 </li>
               ))}

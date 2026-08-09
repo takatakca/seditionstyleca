@@ -1,48 +1,24 @@
 import { Link } from "@tanstack/react-router";
 import { useLang } from "@/lib/i18n";
-import { socialLinks, globalStreaming, PLATFORM_LABEL } from "@/lib/content";
+import { INSTAGRAM_URL, YOUTUBE_URL, globalStreaming, PLATFORM_LABEL } from "@/lib/content";
 
-const columns = [
-  {
-    heading: { fr: "Musique", en: "Music", es: "Música" },
-    links: [
-      { to: "/music", label: { fr: "Catalogue", en: "Catalogue", es: "Catálogo" } },
-      { to: "/videos", label: { fr: "Vidéos", en: "Videos", es: "Vídeos" } },
-      { to: "/gallery", label: { fr: "Galerie", en: "Gallery", es: "Galería" } },
-    ],
-  },
-  {
-    heading: { fr: "Live", en: "Live", es: "Live" },
-    links: [
-      { to: "/tour", label: { fr: "Dates", en: "Tour dates", es: "Fechas" } },
-      { to: "/membership", label: { fr: "Sedition Crew", en: "Sedition Crew", es: "Sedition Crew" } },
-      { to: "/press", label: { fr: "Presse", en: "Press", es: "Prensa" } },
-    ],
-  },
-  {
-    heading: { fr: "Boutique", en: "Shop", es: "Tienda" },
-    links: [
-      { to: "/shop", label: { fr: "Le drop", en: "The drop", es: "El drop" } },
-      { to: "/cart", label: { fr: "Panier", en: "Cart", es: "Carrito" } },
-      { to: "/account", label: { fr: "Compte", en: "Account", es: "Cuenta" } },
-    ],
-  },
-  {
-    heading: { fr: "Impact", en: "Impact", es: "Impacto" },
-    links: [
-      { to: "/impact", label: { fr: "Projets Cuba", en: "Cuba projects", es: "Proyectos Cuba" } },
-      { to: "/donate", label: { fr: "Faire un don", en: "Donate", es: "Donar" } },
-      { to: "/journal", label: { fr: "Journal", en: "Journal", es: "Diario" } },
-    ],
-  },
-  {
-    heading: { fr: "Support", en: "Support", es: "Soporte" },
-    links: [
-      { to: "/contact", label: { fr: "Contact", en: "Contact", es: "Contacto" } },
-      { to: "/story", label: { fr: "À propos", en: "About", es: "Acerca" } },
-      { to: "/dashboard", label: { fr: "Tableau de bord", en: "Dashboard", es: "Panel" } },
-    ],
-  },
+const bigLinks = [
+  { to: "/music", label: { fr: "Musique", en: "Music", es: "Música" } },
+  { to: "/videos", label: { fr: "Vidéos", en: "Videos", es: "Vídeos" } },
+  { to: "/tour", label: { fr: "Tournée", en: "Tour", es: "Gira" } },
+  { to: "/shop", label: { fr: "Boutique", en: "Shop", es: "Tienda" } },
+  { to: "/impact", label: { fr: "Impact", en: "Impact", es: "Impacto" } },
+  { to: "/story", label: { fr: "Histoire", en: "Story", es: "Historia" } },
+  { to: "/journal", label: { fr: "Journal", en: "Journal", es: "Diario" } },
+  { to: "/membership", label: { fr: "Crew", en: "Crew", es: "Crew" } },
+] as const;
+
+const smallLinks = [
+  { to: "/gallery", label: { fr: "Galerie", en: "Gallery", es: "Galería" } },
+  { to: "/press", label: { fr: "Presse", en: "Press", es: "Prensa" } },
+  { to: "/contact", label: { fr: "Contact", en: "Contact", es: "Contacto" } },
+  { to: "/account", label: { fr: "Compte", en: "Account", es: "Cuenta" } },
+  { to: "/donate", label: { fr: "Faire un don", en: "Donate", es: "Donar" } },
 ] as const;
 
 const legal = [
@@ -50,62 +26,88 @@ const legal = [
   { fr: "Conditions", en: "Terms", es: "Términos" },
   { fr: "Livraison", en: "Shipping", es: "Envíos" },
   { fr: "Retours", en: "Returns", es: "Devoluciones" },
-  { fr: "Conditions billetterie", en: "Ticket terms", es: "Condiciones de entradas" },
   { fr: "Accessibilité", en: "Accessibility", es: "Accesibilidad" },
-  { fr: "Préférences de témoins", en: "Cookie preferences", es: "Preferencias de cookies" },
+  { fr: "Témoins", en: "Cookies", es: "Cookies" },
 ];
 
 export function Footer() {
   const { tr } = useLang();
   return (
     <footer className="border-t border-border bg-background">
-      <div className="mx-auto max-w-[1600px] px-4 py-16 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
-          <div>
-            <p className="display text-[clamp(3rem,9vw,7rem)] leading-[0.8]">
-              Sedition
-              <br />
-              <span className="text-primary">Music</span>
-            </p>
-            <p className="mt-6 max-w-sm text-sm text-muted-foreground">
-              Québec × Cuba. Music without borders.
-            </p>
-          </div>
+      <div className="mx-auto max-w-[1600px] px-4 pt-16 pb-10 lg:px-8">
+        <p className="display text-[clamp(3.5rem,17vw,15rem)] leading-[0.78]">
+          Sedition
+          <br />
+          <span className="text-primary">Music</span>
+        </p>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
-            {columns.map((col) => (
-              <nav key={col.heading.en} aria-label={col.heading.en}>
-                <p className="eyebrow text-muted-foreground">{tr(col.heading)}</p>
-                <ul className="mt-4 space-y-2">
-                  {col.links.map((l) => (
-                    <li key={l.to}>
-                      <Link to={l.to} className="text-sm text-foreground/85 transition-colors hover:text-primary">
-                        {tr(l.label)}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+        <div className="mt-14 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-10 gap-y-3">
+            {bigLinks.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className="display text-2xl text-foreground/85 transition-colors hover:text-primary sm:text-3xl"
+              >
+                {tr(l.label)}
+              </Link>
             ))}
+          </nav>
+
+          <div className="grid gap-10 sm:grid-cols-2">
+            <div>
+              <p className="eyebrow text-muted-foreground">Follow</p>
+              <ul className="mt-4 space-y-2">
+                <li>
+                  <a
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="eyebrow text-foreground/85 hover:text-primary"
+                  >
+                    Instagram ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={YOUTUBE_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="eyebrow text-foreground/85 hover:text-primary"
+                  >
+                    YouTube ↗
+                  </a>
+                </li>
+                {globalStreaming.map((s) => (
+                  <li key={s.platform}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="eyebrow text-foreground/85 hover:text-primary"
+                    >
+                      {PLATFORM_LABEL[s.platform]} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="eyebrow text-muted-foreground">Index</p>
+              <ul className="mt-4 space-y-2">
+                {smallLinks.map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to} className="text-sm text-foreground/75 hover:text-primary">
+                      {tr(l.label)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        {(globalStreaming.length > 0 || socialLinks.length > 0) && (
-          <div className="mt-14 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-8">
-            {globalStreaming.map((s) => (
-              <a key={s.platform} href={s.url} className="eyebrow text-foreground/80 hover:text-primary">
-                {PLATFORM_LABEL[s.platform]}
-              </a>
-            ))}
-            {socialLinks.map((s) => (
-              <a key={s.platform} href={s.url} className="eyebrow text-foreground/80 hover:text-primary">
-                {s.platform}
-              </a>
-            ))}
-          </div>
-        )}
-
-        <div className="mt-10 flex flex-col gap-6 border-t border-border pt-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-14 flex flex-col gap-5 border-t border-border pt-6 lg:flex-row lg:items-center lg:justify-between">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {legal.map((l) => (
               <li key={l.en}>
@@ -113,7 +115,9 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} SEDITION MUSIC</p>
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} SEDITION MUSIC — Québec × Cuba
+          </p>
         </div>
       </div>
     </footer>
