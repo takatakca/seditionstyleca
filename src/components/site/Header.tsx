@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, Search, ShoppingBag, User } from "lucide-react";
 import { useLang, LANGS, type Lang } from "@/lib/i18n";
+import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const primaryNav = [
@@ -142,7 +143,7 @@ export function Header() {
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-[60] flex flex-col bg-background stage-glow film-grain lg:hidden">
+        <div className="fixed inset-0 z-[60] flex flex-col bg-background film-grain lg:hidden">
           <div className="flex items-center justify-between px-4 py-3">
             <Wordmark className="text-lg" />
             <button
@@ -155,19 +156,37 @@ export function Header() {
             </button>
           </div>
           <nav
-            className="flex-1 overflow-y-auto px-4 pb-8"
+            className="flex-1 overflow-y-auto px-4 pb-10"
             aria-label="Mobile"
             onClick={() => setOpen(false)}
           >
-            {mobileNav.map((item) => (
+            {primaryNav.map((item, i) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="display block border-b border-border py-4 text-4xl text-foreground transition-colors hover:text-primary"
+                className="display flex items-baseline gap-4 border-b border-border py-3 text-[clamp(2.5rem,13vw,4.5rem)] leading-[0.9] text-foreground transition-colors hover:text-primary"
               >
+                <span className="eyebrow text-[0.5rem] text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 {t(item.key)}
               </Link>
             ))}
+            <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3">
+              {secondaryNav.map((item) => (
+                <Link key={item.to} to={item.to} className="text-sm text-foreground/70 hover:text-primary">
+                  {t(item.key)}
+                </Link>
+              ))}
+            </div>
+            <div className="mt-10 flex gap-6 border-t border-border pt-6">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="eyebrow text-foreground/85">
+                Instagram ↗
+              </a>
+              <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="eyebrow text-foreground/85">
+                YouTube ↗
+              </a>
+            </div>
           </nav>
           <div className="flex items-center justify-between border-t border-border px-4 py-4">
             <LangSwitch compact />
