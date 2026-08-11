@@ -244,6 +244,44 @@ export type Database = {
           },
         ]
       }
+      collections: {
+        Row: {
+          brand_id: string
+          created_at: string
+          id: string
+          name: string
+          slug: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          brand_id: string
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collections_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       communication_suppressions: {
         Row: {
           channel: string
@@ -392,6 +430,78 @@ export type Database = {
           },
         ]
       }
+      contact_requests: {
+        Row: {
+          brand_id: string
+          category: string
+          city: string | null
+          country: string | null
+          created_at: string
+          email: string
+          estimated_attendance: number | null
+          event_name: string | null
+          id: string
+          master_person_id: string | null
+          message: string
+          name: string
+          phone: string | null
+          proposed_date: string | null
+          status: string
+          venue: string | null
+        }
+        Insert: {
+          brand_id: string
+          category?: string
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          email: string
+          estimated_attendance?: number | null
+          event_name?: string | null
+          id?: string
+          master_person_id?: string | null
+          message: string
+          name: string
+          phone?: string | null
+          proposed_date?: string | null
+          status?: string
+          venue?: string | null
+        }
+        Update: {
+          brand_id?: string
+          category?: string
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          email?: string
+          estimated_attendance?: number | null
+          event_name?: string | null
+          id?: string
+          master_person_id?: string | null
+          message?: string
+          name?: string
+          phone?: string | null
+          proposed_date?: string | null
+          status?: string
+          venue?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_requests_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_requests_master_person_id_fkey"
+            columns: ["master_person_id"]
+            isOneToOne: false
+            referencedRelation: "master_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_activity_events: {
         Row: {
           anonymous_session_id: string | null
@@ -525,6 +635,153 @@ export type Database = {
           },
         ]
       }
+      events: {
+        Row: {
+          brand_id: string
+          city: string | null
+          country: string | null
+          created_at: string
+          description_en: string | null
+          description_es: string | null
+          description_fr: string | null
+          doors_at: string | null
+          external_ticket_url: string | null
+          id: string
+          poster_media_id: string | null
+          poster_url: string | null
+          published_at: string | null
+          region: string | null
+          slug: string
+          starts_at: string | null
+          status: string
+          title: string
+          updated_at: string
+          venue: string | null
+        }
+        Insert: {
+          brand_id: string
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_es?: string | null
+          description_fr?: string | null
+          doors_at?: string | null
+          external_ticket_url?: string | null
+          id?: string
+          poster_media_id?: string | null
+          poster_url?: string | null
+          published_at?: string | null
+          region?: string | null
+          slug: string
+          starts_at?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+          venue?: string | null
+        }
+        Update: {
+          brand_id?: string
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_es?: string | null
+          description_fr?: string | null
+          doors_at?: string | null
+          external_ticket_url?: string | null
+          id?: string
+          poster_media_id?: string | null
+          poster_url?: string | null
+          published_at?: string | null
+          region?: string | null
+          slug?: string
+          starts_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+          venue?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "events_poster_media_id_fkey"
+            columns: ["poster_media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gallery_items: {
+        Row: {
+          brand_id: string
+          caption_en: string | null
+          caption_es: string | null
+          caption_fr: string | null
+          created_at: string
+          credit: string | null
+          id: string
+          image_url: string | null
+          media_id: string | null
+          published_at: string | null
+          sort_order: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          brand_id: string
+          caption_en?: string | null
+          caption_es?: string | null
+          caption_fr?: string | null
+          created_at?: string
+          credit?: string | null
+          id?: string
+          image_url?: string | null
+          media_id?: string | null
+          published_at?: string | null
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          brand_id?: string
+          caption_en?: string | null
+          caption_es?: string | null
+          caption_fr?: string | null
+          created_at?: string
+          credit?: string | null
+          id?: string
+          image_url?: string | null
+          media_id?: string | null
+          published_at?: string | null
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gallery_items_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gallery_items_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       identity_keys: {
         Row: {
           created_at: string
@@ -644,6 +901,153 @@ export type Database = {
         }
         Relationships: []
       }
+      impact_campaigns: {
+        Row: {
+          body_en: string | null
+          body_es: string | null
+          body_fr: string | null
+          brand_id: string
+          campaign_status: string
+          created_at: string
+          hero_media_id: string | null
+          hero_url: string | null
+          id: string
+          published_at: string | null
+          slug: string
+          status: string
+          summary_en: string | null
+          summary_es: string | null
+          summary_fr: string | null
+          title_en: string | null
+          title_es: string | null
+          title_fr: string | null
+          updated_at: string
+        }
+        Insert: {
+          body_en?: string | null
+          body_es?: string | null
+          body_fr?: string | null
+          brand_id: string
+          campaign_status?: string
+          created_at?: string
+          hero_media_id?: string | null
+          hero_url?: string | null
+          id?: string
+          published_at?: string | null
+          slug: string
+          status?: string
+          summary_en?: string | null
+          summary_es?: string | null
+          summary_fr?: string | null
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          updated_at?: string
+        }
+        Update: {
+          body_en?: string | null
+          body_es?: string | null
+          body_fr?: string | null
+          brand_id?: string
+          campaign_status?: string
+          created_at?: string
+          hero_media_id?: string | null
+          hero_url?: string | null
+          id?: string
+          published_at?: string | null
+          slug?: string
+          status?: string
+          summary_en?: string | null
+          summary_es?: string | null
+          summary_fr?: string | null
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "impact_campaigns_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "impact_campaigns_hero_media_id_fkey"
+            columns: ["hero_media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      impact_updates: {
+        Row: {
+          body_en: string | null
+          body_es: string | null
+          body_fr: string | null
+          brand_id: string
+          campaign_id: string
+          created_at: string
+          id: string
+          occurred_on: string | null
+          published_at: string | null
+          status: string
+          title_en: string | null
+          title_es: string | null
+          title_fr: string | null
+          updated_at: string
+        }
+        Insert: {
+          body_en?: string | null
+          body_es?: string | null
+          body_fr?: string | null
+          brand_id: string
+          campaign_id: string
+          created_at?: string
+          id?: string
+          occurred_on?: string | null
+          published_at?: string | null
+          status?: string
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          updated_at?: string
+        }
+        Update: {
+          body_en?: string | null
+          body_es?: string | null
+          body_fr?: string | null
+          brand_id?: string
+          campaign_id?: string
+          created_at?: string
+          id?: string
+          occurred_on?: string | null
+          published_at?: string | null
+          status?: string
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "impact_updates_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "impact_updates_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "impact_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       integration_outbox_events: {
         Row: {
           attempt_count: number
@@ -703,6 +1107,87 @@ export type Database = {
             columns: ["site_id"]
             isOneToOne: false
             referencedRelation: "brand_sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      journal_posts: {
+        Row: {
+          body_en: string | null
+          body_es: string | null
+          body_fr: string | null
+          brand_id: string
+          category: string | null
+          created_at: string
+          excerpt_en: string | null
+          excerpt_es: string | null
+          excerpt_fr: string | null
+          hero_media_id: string | null
+          hero_url: string | null
+          id: string
+          published_at: string | null
+          slug: string
+          status: string
+          title_en: string | null
+          title_es: string | null
+          title_fr: string | null
+          updated_at: string
+        }
+        Insert: {
+          body_en?: string | null
+          body_es?: string | null
+          body_fr?: string | null
+          brand_id: string
+          category?: string | null
+          created_at?: string
+          excerpt_en?: string | null
+          excerpt_es?: string | null
+          excerpt_fr?: string | null
+          hero_media_id?: string | null
+          hero_url?: string | null
+          id?: string
+          published_at?: string | null
+          slug: string
+          status?: string
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          updated_at?: string
+        }
+        Update: {
+          body_en?: string | null
+          body_es?: string | null
+          body_fr?: string | null
+          brand_id?: string
+          category?: string | null
+          created_at?: string
+          excerpt_en?: string | null
+          excerpt_es?: string | null
+          excerpt_fr?: string | null
+          hero_media_id?: string | null
+          hero_url?: string | null
+          id?: string
+          published_at?: string | null
+          slug?: string
+          status?: string
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_posts_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "journal_posts_hero_media_id_fkey"
+            columns: ["hero_media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
             referencedColumns: ["id"]
           },
         ]
@@ -910,6 +1395,110 @@ export type Database = {
         }
         Relationships: []
       }
+      media_assets: {
+        Row: {
+          alt_text: string | null
+          brand_id: string
+          caption: string | null
+          category: string
+          copyright: string | null
+          created_at: string
+          credit: string | null
+          height: number | null
+          id: string
+          orientation: string | null
+          storage_path: string
+          updated_at: string
+          width: number | null
+        }
+        Insert: {
+          alt_text?: string | null
+          brand_id: string
+          caption?: string | null
+          category: string
+          copyright?: string | null
+          created_at?: string
+          credit?: string | null
+          height?: number | null
+          id?: string
+          orientation?: string | null
+          storage_path: string
+          updated_at?: string
+          width?: number | null
+        }
+        Update: {
+          alt_text?: string | null
+          brand_id?: string
+          caption?: string | null
+          category?: string
+          copyright?: string | null
+          created_at?: string
+          credit?: string | null
+          height?: number | null
+          id?: string
+          orientation?: string | null
+          storage_path?: string
+          updated_at?: string
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "media_assets_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      newsletter_subscriptions: {
+        Row: {
+          brand_id: string
+          created_at: string
+          email_normalized: string
+          id: string
+          master_person_id: string | null
+          source: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          brand_id: string
+          created_at?: string
+          email_normalized: string
+          id?: string
+          master_person_id?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          email_normalized?: string
+          id?: string
+          master_person_id?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "newsletter_subscriptions_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "newsletter_subscriptions_master_person_id_fkey"
+            columns: ["master_person_id"]
+            isOneToOne: false
+            referencedRelation: "master_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       person_contact_points: {
         Row: {
           created_at: string
@@ -1001,6 +1590,456 @@ export type Database = {
           },
         ]
       }
+      press_assets: {
+        Row: {
+          asset_type: string
+          body_en: string | null
+          body_es: string | null
+          body_fr: string | null
+          brand_id: string
+          created_at: string
+          file_url: string | null
+          id: string
+          media_id: string | null
+          published_at: string | null
+          status: string
+          title: string | null
+          updated_at: string
+        }
+        Insert: {
+          asset_type: string
+          body_en?: string | null
+          body_es?: string | null
+          body_fr?: string | null
+          brand_id: string
+          created_at?: string
+          file_url?: string | null
+          id?: string
+          media_id?: string | null
+          published_at?: string | null
+          status?: string
+          title?: string | null
+          updated_at?: string
+        }
+        Update: {
+          asset_type?: string
+          body_en?: string | null
+          body_es?: string | null
+          body_fr?: string | null
+          brand_id?: string
+          created_at?: string
+          file_url?: string | null
+          id?: string
+          media_id?: string | null
+          published_at?: string | null
+          status?: string
+          title?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "press_assets_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "press_assets_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_categories: {
+        Row: {
+          brand_id: string
+          created_at: string
+          id: string
+          name: string
+          name_es: string | null
+          name_fr: string | null
+          slug: string
+          sort_order: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          brand_id: string
+          created_at?: string
+          id?: string
+          name: string
+          name_es?: string | null
+          name_fr?: string | null
+          slug: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          id?: string
+          name?: string
+          name_es?: string | null
+          name_fr?: string | null
+          slug?: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_categories_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_category_assignments: {
+        Row: {
+          category_id: string
+          product_id: string
+        }
+        Insert: {
+          category_id: string
+          product_id: string
+        }
+        Update: {
+          category_id?: string
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_category_assignments_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "product_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_category_assignments_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_images: {
+        Row: {
+          alt_text: string | null
+          id: string
+          image_url: string | null
+          media_id: string | null
+          product_id: string
+          sort_order: number
+        }
+        Insert: {
+          alt_text?: string | null
+          id?: string
+          image_url?: string | null
+          media_id?: string | null
+          product_id: string
+          sort_order?: number
+        }
+        Update: {
+          alt_text?: string | null
+          id?: string
+          image_url?: string | null
+          media_id?: string | null
+          product_id?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_images_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_images_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_variants: {
+        Row: {
+          color: string | null
+          compare_at_price: number | null
+          created_at: string
+          id: string
+          inventory_quantity: number
+          price: number | null
+          product_id: string
+          size: string | null
+          sku: string | null
+          sort_order: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          color?: string | null
+          compare_at_price?: number | null
+          created_at?: string
+          id?: string
+          inventory_quantity?: number
+          price?: number | null
+          product_id: string
+          size?: string | null
+          sku?: string | null
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          color?: string | null
+          compare_at_price?: number | null
+          created_at?: string
+          id?: string
+          inventory_quantity?: number
+          price?: number | null
+          product_id?: string
+          size?: string | null
+          sku?: string | null
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_variants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          base_price: number | null
+          brand_id: string
+          collection_id: string | null
+          created_at: string
+          currency: string
+          description_en: string | null
+          description_es: string | null
+          description_fr: string | null
+          id: string
+          materials_en: string | null
+          materials_es: string | null
+          materials_fr: string | null
+          name: string
+          published_at: string | null
+          returns_en: string | null
+          returns_es: string | null
+          returns_fr: string | null
+          shipping_en: string | null
+          shipping_es: string | null
+          shipping_fr: string | null
+          size_info_en: string | null
+          size_info_es: string | null
+          size_info_fr: string | null
+          slug: string
+          sort_order: number
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          base_price?: number | null
+          brand_id: string
+          collection_id?: string | null
+          created_at?: string
+          currency?: string
+          description_en?: string | null
+          description_es?: string | null
+          description_fr?: string | null
+          id?: string
+          materials_en?: string | null
+          materials_es?: string | null
+          materials_fr?: string | null
+          name: string
+          published_at?: string | null
+          returns_en?: string | null
+          returns_es?: string | null
+          returns_fr?: string | null
+          shipping_en?: string | null
+          shipping_es?: string | null
+          shipping_fr?: string | null
+          size_info_en?: string | null
+          size_info_es?: string | null
+          size_info_fr?: string | null
+          slug: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          base_price?: number | null
+          brand_id?: string
+          collection_id?: string | null
+          created_at?: string
+          currency?: string
+          description_en?: string | null
+          description_es?: string | null
+          description_fr?: string | null
+          id?: string
+          materials_en?: string | null
+          materials_es?: string | null
+          materials_fr?: string | null
+          name?: string
+          published_at?: string | null
+          returns_en?: string | null
+          returns_es?: string | null
+          returns_fr?: string | null
+          shipping_en?: string | null
+          shipping_es?: string | null
+          shipping_fr?: string | null
+          size_info_en?: string | null
+          size_info_es?: string | null
+          size_info_fr?: string | null
+          slug?: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      release_artists: {
+        Row: {
+          artist_name: string
+          id: string
+          release_id: string
+          role: string
+          sort_order: number
+        }
+        Insert: {
+          artist_name: string
+          id?: string
+          release_id: string
+          role?: string
+          sort_order?: number
+        }
+        Update: {
+          artist_name?: string
+          id?: string
+          release_id?: string
+          role?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "release_artists_release_id_fkey"
+            columns: ["release_id"]
+            isOneToOne: false
+            referencedRelation: "releases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      releases: {
+        Row: {
+          brand_id: string
+          cover_media_id: string | null
+          cover_url: string | null
+          created_at: string
+          description_en: string | null
+          description_es: string | null
+          description_fr: string | null
+          genre: string | null
+          id: string
+          is_featured: boolean
+          published_at: string | null
+          release_date: string | null
+          release_type: string
+          slug: string
+          sort_order: number
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          brand_id: string
+          cover_media_id?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_es?: string | null
+          description_fr?: string | null
+          genre?: string | null
+          id?: string
+          is_featured?: boolean
+          published_at?: string | null
+          release_date?: string | null
+          release_type?: string
+          slug: string
+          sort_order?: number
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          brand_id?: string
+          cover_media_id?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description_en?: string | null
+          description_es?: string | null
+          description_fr?: string | null
+          genre?: string | null
+          id?: string
+          is_featured?: boolean
+          published_at?: string | null
+          release_date?: string | null
+          release_type?: string
+          slug?: string
+          sort_order?: number
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "releases_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "releases_cover_media_id_fkey"
+            columns: ["cover_media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       role_assignments: {
         Row: {
           created_at: string
@@ -1031,11 +2070,287 @@ export type Database = {
         }
         Relationships: []
       }
+      site_settings: {
+        Row: {
+          brand_id: string
+          created_at: string
+          id: string
+          is_public: boolean
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          brand_id: string
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          key: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          id?: string
+          is_public?: boolean
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "site_settings_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      social_links: {
+        Row: {
+          brand_id: string
+          created_at: string
+          handle: string | null
+          id: string
+          platform: string
+          sort_order: number
+          status: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          brand_id: string
+          created_at?: string
+          handle?: string | null
+          id?: string
+          platform: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          handle?: string | null
+          id?: string
+          platform?: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "social_links_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      story_chapters: {
+        Row: {
+          body_en: string | null
+          body_es: string | null
+          body_fr: string | null
+          brand_id: string
+          chapter_index: number
+          created_at: string
+          id: string
+          image_url: string | null
+          media_id: string | null
+          published_at: string | null
+          status: string
+          title_en: string | null
+          title_es: string | null
+          title_fr: string | null
+          updated_at: string
+        }
+        Insert: {
+          body_en?: string | null
+          body_es?: string | null
+          body_fr?: string | null
+          brand_id: string
+          chapter_index: number
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          media_id?: string | null
+          published_at?: string | null
+          status?: string
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          updated_at?: string
+        }
+        Update: {
+          body_en?: string | null
+          body_es?: string | null
+          body_fr?: string | null
+          brand_id?: string
+          chapter_index?: number
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          media_id?: string | null
+          published_at?: string | null
+          status?: string
+          title_en?: string | null
+          title_es?: string | null
+          title_fr?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "story_chapters_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "story_chapters_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      streaming_links: {
+        Row: {
+          brand_id: string
+          country: string | null
+          created_at: string
+          id: string
+          is_active: boolean
+          platform: string
+          release_id: string | null
+          sort_order: number
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          brand_id: string
+          country?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          platform: string
+          release_id?: string | null
+          sort_order?: number
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          brand_id?: string
+          country?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          platform?: string
+          release_id?: string | null
+          sort_order?: number
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "streaming_links_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "streaming_links_release_id_fkey"
+            columns: ["release_id"]
+            isOneToOne: false
+            referencedRelation: "releases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      videos: {
+        Row: {
+          brand_id: string
+          created_at: string
+          id: string
+          published_at: string | null
+          release_id: string | null
+          slug: string
+          status: string
+          thumbnail_media_id: string | null
+          title: string
+          updated_at: string
+          video_url: string | null
+          youtube_id: string | null
+        }
+        Insert: {
+          brand_id: string
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          release_id?: string | null
+          slug: string
+          status?: string
+          thumbnail_media_id?: string | null
+          title: string
+          updated_at?: string
+          video_url?: string | null
+          youtube_id?: string | null
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          release_id?: string | null
+          slug?: string
+          status?: string
+          thumbnail_media_id?: string | null
+          title?: string
+          updated_at?: string
+          video_url?: string | null
+          youtube_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "videos_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "videos_release_id_fkey"
+            columns: ["release_id"]
+            isOneToOne: false
+            referencedRelation: "releases"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "videos_thumbnail_media_id_fkey"
+            columns: ["thumbnail_media_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      can_edit_brand_content: {
+        Args: { _brand_id: string; _user_id: string }
+        Returns: boolean
+      }
       current_master_person_id: { Args: never; Returns: string }
       has_any_brand_role: {
         Args: {
