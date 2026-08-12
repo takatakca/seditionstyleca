@@ -75,7 +75,17 @@ export const releases: Release[] = [
       en: "Sédition's latest release, recorded with Los Embemas. A direct Québec–Cuba collaboration.",
       es: "El último lanzamiento de Sédition, grabado con Los Embemas. Una colaboración directa Québec–Cuba.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/intl-tr/track/0iYU1poihSQrNhBOBiXrD5", is_active: true },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/us/album/muevelo-feat-los-embemas-single/1894653755",
+        is_active: true,
+      },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=ZFRTSmW68v8", is_active: true },
+      { platform: "deezer", url: "https://www.deezer.com/us/album/964439381", is_active: true },
+      { platform: "amazon_music", url: "https://music.amazon.com/albums/B0GXQ9317S", is_active: true },
+    ],
   },
   {
     id: "rel-fiesta",
@@ -92,7 +102,16 @@ export const releases: Release[] = [
       en: "A festival record from the Sédition catalogue, with Itanga fuego.",
       es: "Un tema de fiesta del catálogo de Sédition, junto a Itanga fuego.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/track/4jbkXF09RSNV0vn3m0vHzH", is_active: true },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/us/album/fiesta-feat-itanga-fuego-single/1797323478",
+        is_active: true,
+      },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=XAaQCu05hQE", is_active: true },
+      { platform: "deezer", url: "https://www.deezer.com/en/album/713977081", is_active: true },
+    ],
   },
   {
     id: "rel-maria",
@@ -109,7 +128,11 @@ export const releases: Release[] = [
       en: "From the official Sédition catalogue.",
       es: "Del catálogo oficial de Sédition.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/intl-tr/track/2SfSh8PyMtDd83qNwiXI8O", is_active: true },
+      { platform: "apple_music", url: "https://music.apple.com/us/album/maria-single/1791412670", is_active: true },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=mSfrfcgUnX8", is_active: true },
+    ],
   },
   {
     id: "rel-ma-belle-menteuse",
@@ -126,7 +149,15 @@ export const releases: Release[] = [
       en: "From the official Sédition catalogue.",
       es: "Del catálogo oficial de Sédition.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/intl-tr/album/7ijx1MuvJGldFHaReSlwoP", is_active: true },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/us/album/ma-belle-menteuse-single/1791378573",
+        is_active: true,
+      },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=vMURqtJfTdg", is_active: true },
+    ],
   },
   {
     id: "rel-c-est-ma-vie",
@@ -143,7 +174,17 @@ export const releases: Release[] = [
       en: "From the official Sédition catalogue.",
       es: "Del catálogo oficial de Sédition.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/track/1zqS1aWHPTAXVu3hx6zuIA", is_active: true },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/us/album/c-est-ma-vie-single/1791382224",
+        is_active: true,
+      },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=U2RrbnmElFM", is_active: true },
+      { platform: "deezer", url: "https://www.deezer.com/sk/album/699160231", is_active: true },
+      { platform: "tidal", url: "https://tidal.com/album/412245601", is_active: true },
+    ],
   },
   {
     id: "rel-ma-senorita",
@@ -160,9 +201,19 @@ export const releases: Release[] = [
       en: "A collaboration with Pat No from the official catalogue.",
       es: "Colaboración con Pat No del catálogo oficial.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/track/4JjtWx4BMLdVaq7chkTxMt", is_active: true },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/ca/album/ma-se%C3%B1orita-feat-pat-no-single/1791416463",
+        is_active: true,
+      },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=2_OSjayFbAY", is_active: true },
+      { platform: "deezer", url: "https://www.deezer.com/en/album/699160081", is_active: true },
+    ],
   },
 ];
+
 
 export const featuredRelease = releases.find((r) => r.featured) ?? releases[0]!;
 
@@ -456,6 +507,8 @@ export const tiers: Tier[] = [
 
 /* --------------------------- Videos / Journal ---------------------------- */
 
+export type VideoCategory = "official" | "live" | "cuba" | "road" | "behind";
+
 export type Video = {
   id: string;
   slug: string;
@@ -463,9 +516,108 @@ export type Video = {
   youtube_id: string | null;
   thumbnail_url: string | null;
   release_slug: string | null;
+  category: VideoCategory;
+  featured: boolean;
 };
 
-export const videos: Video[] = [];
+/** Thumbnail served by YouTube itself — never a generated/fake frame. */
+export function youtubeThumb(id: string, quality: "hq" | "max" = "max") {
+  return `https://i.ytimg.com/vi/${id}/${quality === "max" ? "maxresdefault" : "hqdefault"}.jpg`;
+}
+
+export function youtubeWatch(id: string) {
+  return `https://www.youtube.com/watch?v=${id}`;
+}
+
+/** Verified official uploads from https://www.youtube.com/@seditionmusic */
+export const videos: Video[] = [
+  {
+    id: "vid-muevelo",
+    slug: "muevelo",
+    title: "Sedition ❌ Los Embemas — Muevelo (Clip Officiel)",
+    youtube_id: "ZFRTSmW68v8",
+    thumbnail_url: null,
+    release_slug: "muevelo",
+    category: "official",
+    featured: true,
+  },
+  {
+    id: "vid-no-puedes",
+    slug: "no-puedes",
+    title: "Sédition ❌ F. L. A. — No Puedes",
+    youtube_id: "rZGLX20xQS4",
+    thumbnail_url: null,
+    release_slug: null,
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-caliente",
+    slug: "caliente",
+    title: "Sédition — Caliente",
+    youtube_id: "KZJ1TQsksTo",
+    thumbnail_url: null,
+    release_slug: null,
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-ma-senorita",
+    slug: "ma-senorita",
+    title: "Sédition ❌ Pat No — Ma Señorita",
+    youtube_id: "2_OSjayFbAY",
+    thumbnail_url: null,
+    release_slug: "ma-senorita",
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-fiesta",
+    slug: "fiesta",
+    title: "Sédition ❌ Itanga fuego — Fiesta",
+    youtube_id: "XAaQCu05hQE",
+    thumbnail_url: null,
+    release_slug: "fiesta",
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-c-est-ma-vie",
+    slug: "c-est-ma-vie",
+    title: "Sédition — C'est ma vie",
+    youtube_id: "U2RrbnmElFM",
+    thumbnail_url: null,
+    release_slug: "c-est-ma-vie",
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-maria",
+    slug: "maria",
+    title: "Sédition — Maria",
+    youtube_id: "mSfrfcgUnX8",
+    thumbnail_url: null,
+    release_slug: "maria",
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-ma-belle-menteuse",
+    slug: "ma-belle-menteuse",
+    title: "Sédition — Ma belle menteuse",
+    youtube_id: "vMURqtJfTdg",
+    thumbnail_url: null,
+    release_slug: "ma-belle-menteuse",
+    category: "official",
+    featured: false,
+  },
+];
+
+export const featuredVideo = videos.find((v) => v.featured) ?? videos[0]!;
+
+export function videosForRelease(slug: string) {
+  return videos.filter((v) => v.release_slug === slug);
+}
 
 export type JournalPost = {
   id: string;
@@ -484,9 +636,15 @@ export const journalPosts: JournalPost[] = [];
 export const socialLinks: { platform: string; url: string }[] = [
   { platform: "Instagram", url: "https://www.instagram.com/sedition_oficial" },
   { platform: "YouTube", url: "https://www.youtube.com/@seditionmusic" },
+  { platform: "Facebook", url: "https://www.facebook.com/jf.vezina1" },
 ];
 
 export const INSTAGRAM_URL = "https://www.instagram.com/sedition_oficial";
 export const YOUTUBE_URL = "https://www.youtube.com/@seditionmusic";
+/** Personal profile supplied by the artist — outbound link only, not a Page connection. */
+export const FACEBOOK_URL = "https://www.facebook.com/jf.vezina1";
+/** Cuba documentary video supplied by the artist. */
+export const FACEBOOK_CUBA_VIDEO_URL = "https://www.facebook.com/share/v/1LcqhzxYub/";
 
 export const globalStreaming: { platform: StreamingPlatform; url: string }[] = [];
+
