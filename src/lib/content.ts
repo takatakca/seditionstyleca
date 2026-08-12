@@ -507,6 +507,8 @@ export const tiers: Tier[] = [
 
 /* --------------------------- Videos / Journal ---------------------------- */
 
+export type VideoCategory = "official" | "live" | "cuba" | "road" | "behind";
+
 export type Video = {
   id: string;
   slug: string;
@@ -514,9 +516,108 @@ export type Video = {
   youtube_id: string | null;
   thumbnail_url: string | null;
   release_slug: string | null;
+  category: VideoCategory;
+  featured: boolean;
 };
 
-export const videos: Video[] = [];
+/** Thumbnail served by YouTube itself — never a generated/fake frame. */
+export function youtubeThumb(id: string, quality: "hq" | "max" = "max") {
+  return `https://i.ytimg.com/vi/${id}/${quality === "max" ? "maxresdefault" : "hqdefault"}.jpg`;
+}
+
+export function youtubeWatch(id: string) {
+  return `https://www.youtube.com/watch?v=${id}`;
+}
+
+/** Verified official uploads from https://www.youtube.com/@seditionmusic */
+export const videos: Video[] = [
+  {
+    id: "vid-muevelo",
+    slug: "muevelo",
+    title: "Sedition ❌ Los Embemas — Muevelo (Clip Officiel)",
+    youtube_id: "ZFRTSmW68v8",
+    thumbnail_url: null,
+    release_slug: "muevelo",
+    category: "official",
+    featured: true,
+  },
+  {
+    id: "vid-no-puedes",
+    slug: "no-puedes",
+    title: "Sédition ❌ F. L. A. — No Puedes",
+    youtube_id: "rZGLX20xQS4",
+    thumbnail_url: null,
+    release_slug: null,
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-caliente",
+    slug: "caliente",
+    title: "Sédition — Caliente",
+    youtube_id: "KZJ1TQsksTo",
+    thumbnail_url: null,
+    release_slug: null,
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-ma-senorita",
+    slug: "ma-senorita",
+    title: "Sédition ❌ Pat No — Ma Señorita",
+    youtube_id: "2_OSjayFbAY",
+    thumbnail_url: null,
+    release_slug: "ma-senorita",
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-fiesta",
+    slug: "fiesta",
+    title: "Sédition ❌ Itanga fuego — Fiesta",
+    youtube_id: "XAaQCu05hQE",
+    thumbnail_url: null,
+    release_slug: "fiesta",
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-c-est-ma-vie",
+    slug: "c-est-ma-vie",
+    title: "Sédition — C'est ma vie",
+    youtube_id: "U2RrbnmElFM",
+    thumbnail_url: null,
+    release_slug: "c-est-ma-vie",
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-maria",
+    slug: "maria",
+    title: "Sédition — Maria",
+    youtube_id: "mSfrfcgUnX8",
+    thumbnail_url: null,
+    release_slug: "maria",
+    category: "official",
+    featured: false,
+  },
+  {
+    id: "vid-ma-belle-menteuse",
+    slug: "ma-belle-menteuse",
+    title: "Sédition — Ma belle menteuse",
+    youtube_id: "vMURqtJfTdg",
+    thumbnail_url: null,
+    release_slug: "ma-belle-menteuse",
+    category: "official",
+    featured: false,
+  },
+];
+
+export const featuredVideo = videos.find((v) => v.featured) ?? videos[0]!;
+
+export function videosForRelease(slug: string) {
+  return videos.filter((v) => v.release_slug === slug);
+}
 
 export type JournalPost = {
   id: string;
@@ -535,9 +636,15 @@ export const journalPosts: JournalPost[] = [];
 export const socialLinks: { platform: string; url: string }[] = [
   { platform: "Instagram", url: "https://www.instagram.com/sedition_oficial" },
   { platform: "YouTube", url: "https://www.youtube.com/@seditionmusic" },
+  { platform: "Facebook", url: "https://www.facebook.com/jf.vezina1" },
 ];
 
 export const INSTAGRAM_URL = "https://www.instagram.com/sedition_oficial";
 export const YOUTUBE_URL = "https://www.youtube.com/@seditionmusic";
+/** Personal profile supplied by the artist — outbound link only, not a Page connection. */
+export const FACEBOOK_URL = "https://www.facebook.com/jf.vezina1";
+/** Cuba documentary video supplied by the artist. */
+export const FACEBOOK_CUBA_VIDEO_URL = "https://www.facebook.com/share/v/1LcqhzxYub/";
 
 export const globalStreaming: { platform: StreamingPlatform; url: string }[] = [];
+
