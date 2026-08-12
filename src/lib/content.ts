@@ -75,7 +75,17 @@ export const releases: Release[] = [
       en: "Sédition's latest release, recorded with Los Embemas. A direct Québec–Cuba collaboration.",
       es: "El último lanzamiento de Sédition, grabado con Los Embemas. Una colaboración directa Québec–Cuba.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/intl-tr/track/0iYU1poihSQrNhBOBiXrD5", is_active: true },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/us/album/muevelo-feat-los-embemas-single/1894653755",
+        is_active: true,
+      },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=ZFRTSmW68v8", is_active: true },
+      { platform: "deezer", url: "https://www.deezer.com/us/album/964439381", is_active: true },
+      { platform: "amazon_music", url: "https://music.amazon.com/albums/B0GXQ9317S", is_active: true },
+    ],
   },
   {
     id: "rel-fiesta",
@@ -92,7 +102,16 @@ export const releases: Release[] = [
       en: "A festival record from the Sédition catalogue, with Itanga fuego.",
       es: "Un tema de fiesta del catálogo de Sédition, junto a Itanga fuego.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/track/4jbkXF09RSNV0vn3m0vHzH", is_active: true },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/us/album/fiesta-feat-itanga-fuego-single/1797323478",
+        is_active: true,
+      },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=XAaQCu05hQE", is_active: true },
+      { platform: "deezer", url: "https://www.deezer.com/en/album/713977081", is_active: true },
+    ],
   },
   {
     id: "rel-maria",
@@ -109,7 +128,11 @@ export const releases: Release[] = [
       en: "From the official Sédition catalogue.",
       es: "Del catálogo oficial de Sédition.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/intl-tr/track/2SfSh8PyMtDd83qNwiXI8O", is_active: true },
+      { platform: "apple_music", url: "https://music.apple.com/us/album/maria-single/1791412670", is_active: true },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=mSfrfcgUnX8", is_active: true },
+    ],
   },
   {
     id: "rel-ma-belle-menteuse",
@@ -126,7 +149,15 @@ export const releases: Release[] = [
       en: "From the official Sédition catalogue.",
       es: "Del catálogo oficial de Sédition.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/intl-tr/album/7ijx1MuvJGldFHaReSlwoP", is_active: true },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/us/album/ma-belle-menteuse-single/1791378573",
+        is_active: true,
+      },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=vMURqtJfTdg", is_active: true },
+    ],
   },
   {
     id: "rel-c-est-ma-vie",
@@ -143,7 +174,17 @@ export const releases: Release[] = [
       en: "From the official Sédition catalogue.",
       es: "Del catálogo oficial de Sédition.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/track/1zqS1aWHPTAXVu3hx6zuIA", is_active: true },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/us/album/c-est-ma-vie-single/1791382224",
+        is_active: true,
+      },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=U2RrbnmElFM", is_active: true },
+      { platform: "deezer", url: "https://www.deezer.com/sk/album/699160231", is_active: true },
+      { platform: "tidal", url: "https://tidal.com/album/412245601", is_active: true },
+    ],
   },
   {
     id: "rel-ma-senorita",
@@ -160,9 +201,19 @@ export const releases: Release[] = [
       en: "A collaboration with Pat No from the official catalogue.",
       es: "Colaboración con Pat No del catálogo oficial.",
     },
-    streaming_links: [],
+    streaming_links: [
+      { platform: "spotify", url: "https://open.spotify.com/track/4JjtWx4BMLdVaq7chkTxMt", is_active: true },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/ca/album/ma-se%C3%B1orita-feat-pat-no-single/1791416463",
+        is_active: true,
+      },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=2_OSjayFbAY", is_active: true },
+      { platform: "deezer", url: "https://www.deezer.com/en/album/699160081", is_active: true },
+    ],
   },
 ];
+
 
 export const featuredRelease = releases.find((r) => r.featured) ?? releases[0]!;
 
