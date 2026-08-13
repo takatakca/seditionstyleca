@@ -4,9 +4,13 @@ import { Play, Volume2 } from "lucide-react";
 import { useLang, type Localized } from "@/lib/i18n";
 import { Sleeve, Disc, ListenButton } from "@/components/site/Listen";
 import { Reveal, Tilt, DragStrip, ChapterRule } from "@/components/site/Motion";
+import { Kinetic, ScrollShift } from "@/components/site/Kinetic";
+import { YouTubeStage } from "@/components/site/YouTubeStage";
+import { VideoTile, useVideoViewer } from "@/components/site/VideoArchive";
 import {
   featuredRelease,
   releases,
+  releaseBySlug,
   upcomingEvents,
   pastEvents,
   roadEntries,
@@ -15,6 +19,8 @@ import {
   storyChapters,
   tiers,
   videos,
+  featuredVideo,
+  youtubeWatch,
   journalPosts,
   media,
   YOUTUBE_URL,
@@ -58,6 +64,10 @@ export const Route = createFileRoute("/")({
 const copy = {
   borders: { fr: "La musique sans frontières.", en: "Music without borders.", es: "Música sin fronteras." },
   latest: { fr: "Dernière sortie", en: "Latest", es: "Último" },
+  nowPlaying: { fr: "En lecture", en: "Now playing", es: "Sonando ahora" },
+  clip: { fr: "Clip officiel", en: "Official video", es: "Videoclip oficial" },
+  listenEverywhere: { fr: "Écouter partout", en: "Listen everywhere", es: "Escuchar en todas partes" },
+  archiveLabel: { fr: "Archive vidéo officielle", en: "Official video archive", es: "Archivo oficial de vídeo" },
   physical: {
     fr: "Sortie physique et numérique. Les plateformes apparaissent dès qu'elles sont confirmées.",
     en: "Physical and digital release. Platforms appear as soon as they are confirmed.",
@@ -220,14 +230,73 @@ function Marquee() {
   );
 }
 
-/* --------------------------- 02 — LATEST RELEASE ------------------------- */
+/* ---------------------------- 02 — NOW PLAYING --------------------------- */
+
+function NowPlaying() {
+  const { tr } = useLang();
+  const video = featuredVideo;
+  const release = video.release_slug ? releaseBySlug(video.release_slug) : undefined;
+  if (!video.youtube_id) return null;
+
+  return (
+    <section className="relative border-t border-border px-4 py-14 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="02" label={tr(copy.nowPlaying)} />
+
+        {/* oversized title overlapping the media frame */}
+        <div className="relative mt-8 lg:mt-4">
+          <ScrollShift amount={40} className="relative z-10 lg:-mb-[0.16em]">
+            <Kinetic
+              as="h2"
+              text="Muevelo"
+              className="display text-[clamp(3.5rem,17vw,15rem)] leading-[0.78] text-foreground"
+            />
+          </ScrollShift>
+
+          <YouTubeStage
+            videoId={video.youtube_id}
+            title={video.title}
+            autoplay
+            className="relative z-0 shadow-[var(--shadow-poster)]"
+          />
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <div>
+            <p className="display text-[clamp(1.25rem,3.5vw,2.5rem)] leading-none">Sedition ❌ Los Embemas</p>
+            <p className="eyebrow mt-2 text-muted-foreground">{tr(copy.clip)}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            {release && (
+              <ListenButton
+                release={release}
+                label={`${tr(copy.listenEverywhere)} →`}
+                className="eyebrow bg-primary px-7 py-4 text-primary-foreground hover:bg-amber hover:text-amber-foreground"
+              />
+            )}
+            <a
+              href={youtubeWatch(video.youtube_id)}
+              target="_blank"
+              rel="noreferrer"
+              className="eyebrow border-b border-foreground/30 pb-1 hover:border-primary hover:text-primary"
+            >
+              {tr(copy.watchYt)} ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------------- 03 — LATEST RELEASE ------------------------- */
 
 function LatestRelease() {
   const { t, tr } = useLang();
   return (
     <section className="px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="02" label={tr(copy.latest)} />
+        <ChapterRule index="03" label={tr(copy.latest)} />
         <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end">
           <div className="relative max-w-md">
             {/* physical media: sleeve with the disc sliding out */}
@@ -280,7 +349,7 @@ function LatestRelease() {
   );
 }
 
-/* ----------------------------- 03 — THE MUSIC ---------------------------- */
+/* ----------------------------- 04 — THE MUSIC ---------------------------- */
 
 function MusicChapter() {
   const { t, tr } = useLang();
@@ -290,7 +359,7 @@ function MusicChapter() {
   return (
     <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="03" label={tr(copy.catalogue)} />
+        <ChapterRule index="04" label={tr(copy.catalogue)} />
         <h2 className="display mt-6 text-[clamp(3rem,12vw,10rem)] leading-[0.82]">
           The
           <span className="block pl-[12vw] text-primary">Music</span>
@@ -323,7 +392,7 @@ function MusicChapter() {
   );
 }
 
-/* ---------------------------- 04 — SEDITION LIVE ------------------------- */
+/* ---------------------------- 05 — SEDITION LIVE ------------------------- */
 
 function EventRow({
   slug,
@@ -386,7 +455,7 @@ function LiveChapter() {
   return (
     <section className="relative border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="04" label="Live" />
+        <ChapterRule index="05" label="Live" />
         <h2 className="display mt-6 text-[clamp(3rem,12vw,10rem)] leading-[0.82] text-amber">
           Sedition
           <span className="block">Live</span>
@@ -444,14 +513,14 @@ function LiveChapter() {
   );
 }
 
-/* ---------------------------- 05 — ON THE ROAD --------------------------- */
+/* ---------------------------- 06 — ON THE ROAD --------------------------- */
 
 function RoadChapter() {
   const { tr } = useLang();
   return (
     <section className="border-t border-border py-16 lg:py-24">
       <div className="mx-auto max-w-[1600px] px-4 lg:px-8">
-        <ChapterRule index="05" label="Documentary" />
+        <ChapterRule index="06" label="Documentary" />
         <h2 className="display mt-6 text-[clamp(3rem,12vw,10rem)] leading-[0.82]">
           On
           <span className="block pl-[18vw]">the Road</span>
@@ -489,61 +558,89 @@ function RoadChapter() {
   );
 }
 
-/* ------------------------------- 06 — WATCH ------------------------------ */
+/* ------------------------------- 07 — WATCH ------------------------------ */
 
 function WatchChapter() {
   const { tr } = useLang();
-  const featured = videos[0];
+  const playable = videos.filter((v) => v.youtube_id);
+  const { open, viewer } = useVideoViewer(playable);
+  const [feature, ...rest] = playable;
 
   return (
-    <section className="relative border-t border-border">
-      <div className="relative min-h-[70svh] overflow-hidden">
-        <img
-          src={media.nightlife}
-          alt="Sedition and collaborators during a show night in Cuba"
-          loading="lazy"
-          className="absolute inset-0 size-full object-cover"
-        />
-        <div className="absolute inset-0 scrim" aria-hidden />
+    <section className="relative border-t border-border px-4 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="07" label="Video" />
 
-        <div className="relative mx-auto flex min-h-[70svh] max-w-[1600px] flex-col justify-between px-4 py-14 lg:px-8 lg:py-20">
-          <ChapterRule index="06" label="Video" />
-          <div>
-            <h2 className="display text-[clamp(3.5rem,15vw,12rem)] leading-[0.8]">
-              Watch
-              <span className="block text-primary">Sedition</span>
-            </h2>
-            <p className="mt-5 max-w-md text-sm text-foreground/80">
-              {featured ? featured.title : tr(copy.watchNote)}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <a
-                href={YOUTUBE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="eyebrow inline-flex items-center gap-3 bg-primary px-7 py-4 text-primary-foreground hover:bg-amber hover:text-amber-foreground"
-              >
-                <Play className="size-4" /> {tr(copy.watchYt)}
-              </a>
-              <Link to="/videos" className="eyebrow border-b border-foreground/30 pb-1 hover:border-primary">
-                Archive
-              </Link>
-            </div>
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
+          <Kinetic
+            as="h2"
+            text={["Watch", "Sedition"]}
+            className="display text-[clamp(3rem,12vw,10rem)] leading-[0.8]"
+            lineClassName="[&>span]:block"
+          />
+          <p className="eyebrow max-w-xs text-muted-foreground">{tr(copy.archiveLabel)}</p>
+        </div>
+
+        {feature ? (
+          <div className="mt-10 grid gap-4 lg:grid-cols-12">
+            <VideoTile video={feature} onOpen={() => open(feature)} className="lg:col-span-12" />
+            {rest.slice(0, 2).map((v) => (
+              <VideoTile key={v.id} video={v} onOpen={() => open(v)} className="lg:col-span-6" />
+            ))}
+            {rest[2] && (
+              <VideoTile
+                video={rest[2]}
+                onOpen={() => open(rest[2]!)}
+                className="lg:col-span-8"
+                ratio="aspect-[16/7]"
+              />
+            )}
+            {rest[3] && (
+              <VideoTile
+                video={rest[3]}
+                onOpen={() => open(rest[3]!)}
+                className="lg:col-span-4"
+                ratio="aspect-[4/5]"
+              />
+            )}
+            {rest.slice(4, 7).map((v) => (
+              <VideoTile key={v.id} video={v} onOpen={() => open(v)} className="lg:col-span-4" />
+            ))}
           </div>
+        ) : (
+          <p className="mt-8 max-w-md text-sm text-muted-foreground">{tr(copy.watchNote)}</p>
+        )}
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <Link
+            to="/videos"
+            className="eyebrow inline-flex items-center gap-3 bg-primary px-7 py-4 text-primary-foreground hover:bg-amber hover:text-amber-foreground"
+          >
+            <Play className="size-4" /> {tr(copy.archiveLabel)}
+          </Link>
+          <a
+            href={YOUTUBE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="eyebrow border-b border-foreground/30 pb-1 hover:border-primary"
+          >
+            {tr(copy.watchYt)} ↗
+          </a>
         </div>
       </div>
+      {viewer}
     </section>
   );
 }
 
-/* ---------------------------- 07 — SEDITION DROP ------------------------- */
+/* ---------------------------- 08 — SEDITION DROP ------------------------- */
 
 function DropChapter() {
   const { t, tr } = useLang();
   return (
     <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="07" label="Merch" />
+        <ChapterRule index="08" label="Merch" />
         <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
           <h2 className="display text-[clamp(3rem,12vw,10rem)] leading-[0.82]">
             Sedition
@@ -577,7 +674,7 @@ function DropChapter() {
   );
 }
 
-/* ------------------------------- 08 — CUBA ------------------------------- */
+/* ------------------------------- 09 — CUBA ------------------------------- */
 
 function CubaChapter() {
   const { t, tr } = useLang();
@@ -602,7 +699,7 @@ function CubaChapter() {
 
       <div className="mx-auto grid max-w-[1600px] gap-10 px-4 py-14 lg:grid-cols-[1fr_1.1fr] lg:px-8 lg:py-20">
         <div>
-          <ChapterRule index="08" label="Impact" />
+          <ChapterRule index="09" label="Impact" />
           <p className="display mt-6 text-[clamp(1.75rem,5vw,3.5rem)] leading-[0.95] text-amber">
             It's part
             <br />
@@ -653,14 +750,14 @@ function CubaChapter() {
   );
 }
 
-/* ------------------------------- 09 — STORY ------------------------------ */
+/* ------------------------------- 10 — STORY ------------------------------ */
 
 function StoryChapter() {
   const { t, tr } = useLang();
   return (
     <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="09" label="Story" />
+        <ChapterRule index="10" label="Story" />
         <h2 className="display mt-6 text-[clamp(2.5rem,10vw,8rem)] leading-[0.85]">
           Between Québec
           <span className="block pl-[20vw] text-primary">and Cuba</span>
@@ -684,7 +781,7 @@ function StoryChapter() {
   );
 }
 
-/* ------------------------------- 10 — CREW ------------------------------- */
+/* ------------------------------- 11 — CREW ------------------------------- */
 
 function CrewChapter() {
   const { t, tr } = useLang();
@@ -693,7 +790,7 @@ function CrewChapter() {
   return (
     <section className="relative border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="10" label="Sedition Crew" />
+        <ChapterRule index="11" label="Sedition Crew" />
         <div className="mt-6 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 className="display text-[clamp(3rem,11vw,9rem)] leading-[0.82]">
@@ -759,14 +856,14 @@ function CrewChapter() {
   );
 }
 
-/* ------------------------------ 11 — JOURNAL ----------------------------- */
+/* ------------------------------ 12 — JOURNAL ----------------------------- */
 
 function JournalChapter() {
   const { t, tr } = useLang();
   return (
     <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="11" label="Journal" />
+        <ChapterRule index="12" label="Journal" />
         <h2 className="display mt-6 text-[clamp(2.5rem,10vw,8rem)] leading-[0.85]">
           From
           <span className="block pl-[14vw]">the road</span>
@@ -798,7 +895,7 @@ function JournalChapter() {
   );
 }
 
-/* ---------------------------- 12 — NEWSLETTER ---------------------------- */
+/* ---------------------------- 13 — NEWSLETTER ---------------------------- */
 
 function Newsletter() {
   const { t, lang } = useLang();
@@ -807,7 +904,7 @@ function Newsletter() {
   return (
     <section className="film-grain border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="12" label="Newsletter" />
+        <ChapterRule index="13" label="Newsletter" />
         <h2 className="display mt-6 text-[clamp(2.5rem,10vw,8rem)] leading-[0.84]">
           Nothing
           <br />
