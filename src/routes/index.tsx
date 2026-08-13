@@ -64,6 +64,10 @@ export const Route = createFileRoute("/")({
 const copy = {
   borders: { fr: "La musique sans frontières.", en: "Music without borders.", es: "Música sin fronteras." },
   latest: { fr: "Dernière sortie", en: "Latest", es: "Último" },
+  nowPlaying: { fr: "En lecture", en: "Now playing", es: "Sonando ahora" },
+  clip: { fr: "Clip officiel", en: "Official video", es: "Videoclip oficial" },
+  listenEverywhere: { fr: "Écouter partout", en: "Listen everywhere", es: "Escuchar en todas partes" },
+  archiveLabel: { fr: "Archive vidéo officielle", en: "Official video archive", es: "Archivo oficial de vídeo" },
   physical: {
     fr: "Sortie physique et numérique. Les plateformes apparaissent dès qu'elles sont confirmées.",
     en: "Physical and digital release. Platforms appear as soon as they are confirmed.",
