@@ -562,45 +562,73 @@ function RoadChapter() {
 
 function WatchChapter() {
   const { tr } = useLang();
-  const featured = videos[0];
+  const playable = videos.filter((v) => v.youtube_id);
+  const { open, viewer } = useVideoViewer(playable);
+  const [feature, ...rest] = playable;
 
   return (
-    <section className="relative border-t border-border">
-      <div className="relative min-h-[70svh] overflow-hidden">
-        <img
-          src={media.nightlife}
-          alt="Sedition and collaborators during a show night in Cuba"
-          loading="lazy"
-          className="absolute inset-0 size-full object-cover"
-        />
-        <div className="absolute inset-0 scrim" aria-hidden />
+    <section className="relative border-t border-border px-4 py-16 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="07" label="Video" />
 
-        <div className="relative mx-auto flex min-h-[70svh] max-w-[1600px] flex-col justify-between px-4 py-14 lg:px-8 lg:py-20">
-          <ChapterRule index="07" label="Video" />
-          <div>
-            <h2 className="display text-[clamp(3.5rem,15vw,12rem)] leading-[0.8]">
-              Watch
-              <span className="block text-primary">Sedition</span>
-            </h2>
-            <p className="mt-5 max-w-md text-sm text-foreground/80">
-              {featured ? featured.title : tr(copy.watchNote)}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <a
-                href={YOUTUBE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="eyebrow inline-flex items-center gap-3 bg-primary px-7 py-4 text-primary-foreground hover:bg-amber hover:text-amber-foreground"
-              >
-                <Play className="size-4" /> {tr(copy.watchYt)}
-              </a>
-              <Link to="/videos" className="eyebrow border-b border-foreground/30 pb-1 hover:border-primary">
-                Archive
-              </Link>
-            </div>
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
+          <Kinetic
+            as="h2"
+            text={["Watch", "Sedition"]}
+            className="display text-[clamp(3rem,12vw,10rem)] leading-[0.8]"
+            lineClassName="[&>span]:block"
+          />
+          <p className="eyebrow max-w-xs text-muted-foreground">{tr(copy.archiveLabel)}</p>
+        </div>
+
+        {feature ? (
+          <div className="mt-10 grid gap-4 lg:grid-cols-12">
+            <VideoTile video={feature} onOpen={() => open(feature)} className="lg:col-span-12" />
+            {rest.slice(0, 2).map((v) => (
+              <VideoTile key={v.id} video={v} onOpen={() => open(v)} className="lg:col-span-6" />
+            ))}
+            {rest[2] && (
+              <VideoTile
+                video={rest[2]}
+                onOpen={() => open(rest[2]!)}
+                className="lg:col-span-8"
+                ratio="aspect-[16/7]"
+              />
+            )}
+            {rest[3] && (
+              <VideoTile
+                video={rest[3]}
+                onOpen={() => open(rest[3]!)}
+                className="lg:col-span-4"
+                ratio="aspect-[4/5]"
+              />
+            )}
+            {rest.slice(4, 7).map((v) => (
+              <VideoTile key={v.id} video={v} onOpen={() => open(v)} className="lg:col-span-4" />
+            ))}
           </div>
+        ) : (
+          <p className="mt-8 max-w-md text-sm text-muted-foreground">{tr(copy.watchNote)}</p>
+        )}
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <Link
+            to="/videos"
+            className="eyebrow inline-flex items-center gap-3 bg-primary px-7 py-4 text-primary-foreground hover:bg-amber hover:text-amber-foreground"
+          >
+            <Play className="size-4" /> {tr(copy.archiveLabel)}
+          </Link>
+          <a
+            href={YOUTUBE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="eyebrow border-b border-foreground/30 pb-1 hover:border-primary"
+          >
+            {tr(copy.watchYt)} ↗
+          </a>
         </div>
       </div>
+      {viewer}
     </section>
   );
 }
