@@ -220,6 +220,65 @@ function Marquee() {
   );
 }
 
+/* ---------------------------- 02 — NOW PLAYING --------------------------- */
+
+function NowPlaying() {
+  const { tr } = useLang();
+  const video = featuredVideo;
+  const release = video.release_slug ? releaseBySlug(video.release_slug) : undefined;
+  if (!video.youtube_id) return null;
+
+  return (
+    <section className="relative border-t border-border px-4 py-14 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-[1600px]">
+        <ChapterRule index="02" label={tr(copy.nowPlaying)} />
+
+        {/* oversized title overlapping the media frame */}
+        <div className="relative mt-8 lg:mt-4">
+          <ScrollShift amount={40} className="relative z-10 lg:-mb-[0.16em]">
+            <Kinetic
+              as="h2"
+              text="Muevelo"
+              className="display text-[clamp(3.5rem,17vw,15rem)] leading-[0.78] text-foreground"
+            />
+          </ScrollShift>
+
+          <YouTubeStage
+            videoId={video.youtube_id}
+            title={video.title}
+            autoplay
+            className="relative z-0 shadow-[var(--shadow-poster)]"
+          />
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <div>
+            <p className="display text-[clamp(1.25rem,3.5vw,2.5rem)] leading-none">Sedition ❌ Los Embemas</p>
+            <p className="eyebrow mt-2 text-muted-foreground">{tr(copy.clip)}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+            {release && (
+              <ListenButton
+                release={release}
+                label={`${tr(copy.listenEverywhere)} →`}
+                className="eyebrow bg-primary px-7 py-4 text-primary-foreground hover:bg-amber hover:text-amber-foreground"
+              />
+            )}
+            <a
+              href={youtubeWatch(video.youtube_id)}
+              target="_blank"
+              rel="noreferrer"
+              className="eyebrow border-b border-foreground/30 pb-1 hover:border-primary hover:text-primary"
+            >
+              {tr(copy.watchYt)} ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* --------------------------- 03 — LATEST RELEASE ------------------------- */
 
 function LatestRelease() {
