@@ -220,14 +220,14 @@ function Marquee() {
   );
 }
 
-/* --------------------------- 02 — LATEST RELEASE ------------------------- */
+/* --------------------------- 03 — LATEST RELEASE ------------------------- */
 
 function LatestRelease() {
   const { t, tr } = useLang();
   return (
     <section className="px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="02" label={tr(copy.latest)} />
+        <ChapterRule index="03" label={tr(copy.latest)} />
         <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end">
           <div className="relative max-w-md">
             {/* physical media: sleeve with the disc sliding out */}
@@ -280,7 +280,7 @@ function LatestRelease() {
   );
 }
 
-/* ----------------------------- 03 — THE MUSIC ---------------------------- */
+/* ----------------------------- 04 — THE MUSIC ---------------------------- */
 
 function MusicChapter() {
   const { t, tr } = useLang();
@@ -290,7 +290,7 @@ function MusicChapter() {
   return (
     <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="03" label={tr(copy.catalogue)} />
+        <ChapterRule index="04" label={tr(copy.catalogue)} />
         <h2 className="display mt-6 text-[clamp(3rem,12vw,10rem)] leading-[0.82]">
           The
           <span className="block pl-[12vw] text-primary">Music</span>
@@ -323,7 +323,7 @@ function MusicChapter() {
   );
 }
 
-/* ---------------------------- 04 — SEDITION LIVE ------------------------- */
+/* ---------------------------- 05 — SEDITION LIVE ------------------------- */
 
 function EventRow({
   slug,
@@ -386,7 +386,7 @@ function LiveChapter() {
   return (
     <section className="relative border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="04" label="Live" />
+        <ChapterRule index="05" label="Live" />
         <h2 className="display mt-6 text-[clamp(3rem,12vw,10rem)] leading-[0.82] text-amber">
           Sedition
           <span className="block">Live</span>
@@ -444,14 +444,14 @@ function LiveChapter() {
   );
 }
 
-/* ---------------------------- 05 — ON THE ROAD --------------------------- */
+/* ---------------------------- 06 — ON THE ROAD --------------------------- */
 
 function RoadChapter() {
   const { tr } = useLang();
   return (
     <section className="border-t border-border py-16 lg:py-24">
       <div className="mx-auto max-w-[1600px] px-4 lg:px-8">
-        <ChapterRule index="05" label="Documentary" />
+        <ChapterRule index="06" label="Documentary" />
         <h2 className="display mt-6 text-[clamp(3rem,12vw,10rem)] leading-[0.82]">
           On
           <span className="block pl-[18vw]">the Road</span>
@@ -489,7 +489,7 @@ function RoadChapter() {
   );
 }
 
-/* ------------------------------- 06 — WATCH ------------------------------ */
+/* ------------------------------- 07 — WATCH ------------------------------ */
 
 function WatchChapter() {
   const { tr } = useLang();
@@ -507,7 +507,7 @@ function WatchChapter() {
         <div className="absolute inset-0 scrim" aria-hidden />
 
         <div className="relative mx-auto flex min-h-[70svh] max-w-[1600px] flex-col justify-between px-4 py-14 lg:px-8 lg:py-20">
-          <ChapterRule index="06" label="Video" />
+          <ChapterRule index="07" label="Video" />
           <div>
             <h2 className="display text-[clamp(3.5rem,15vw,12rem)] leading-[0.8]">
               Watch
@@ -536,14 +536,14 @@ function WatchChapter() {
   );
 }
 
-/* ---------------------------- 07 — SEDITION DROP ------------------------- */
+/* ---------------------------- 08 — SEDITION DROP ------------------------- */
 
 function DropChapter() {
   const { t, tr } = useLang();
   return (
     <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="07" label="Merch" />
+        <ChapterRule index="08" label="Merch" />
         <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
           <h2 className="display text-[clamp(3rem,12vw,10rem)] leading-[0.82]">
             Sedition
@@ -577,7 +577,7 @@ function DropChapter() {
   );
 }
 
-/* ------------------------------- 08 — CUBA ------------------------------- */
+/* ------------------------------- 09 — CUBA ------------------------------- */
 
 function CubaChapter() {
   const { t, tr } = useLang();
@@ -602,7 +602,7 @@ function CubaChapter() {
 
       <div className="mx-auto grid max-w-[1600px] gap-10 px-4 py-14 lg:grid-cols-[1fr_1.1fr] lg:px-8 lg:py-20">
         <div>
-          <ChapterRule index="08" label="Impact" />
+          <ChapterRule index="09" label="Impact" />
           <p className="display mt-6 text-[clamp(1.75rem,5vw,3.5rem)] leading-[0.95] text-amber">
             It's part
             <br />
@@ -653,14 +653,14 @@ function CubaChapter() {
   );
 }
 
-/* ------------------------------- 09 — STORY ------------------------------ */
+/* ------------------------------- 10 — STORY ------------------------------ */
 
 function StoryChapter() {
   const { t, tr } = useLang();
   return (
     <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="09" label="Story" />
+        <ChapterRule index="10" label="Story" />
         <h2 className="display mt-6 text-[clamp(2.5rem,10vw,8rem)] leading-[0.85]">
           Between Québec
           <span className="block pl-[20vw] text-primary">and Cuba</span>
@@ -684,7 +684,7 @@ function StoryChapter() {
   );
 }
 
-/* ------------------------------- 10 — CREW ------------------------------- */
+/* ------------------------------- 11 — CREW ------------------------------- */
 
 function CrewChapter() {
   const { t, tr } = useLang();
@@ -693,7 +693,7 @@ function CrewChapter() {
   return (
     <section className="relative border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="10" label="Sedition Crew" />
+        <ChapterRule index="11" label="Sedition Crew" />
         <div className="mt-6 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 className="display text-[clamp(3rem,11vw,9rem)] leading-[0.82]">
@@ -759,14 +759,14 @@ function CrewChapter() {
   );
 }
 
-/* ------------------------------ 11 — JOURNAL ----------------------------- */
+/* ------------------------------ 12 — JOURNAL ----------------------------- */
 
 function JournalChapter() {
   const { t, tr } = useLang();
   return (
     <section className="border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="11" label="Journal" />
+        <ChapterRule index="12" label="Journal" />
         <h2 className="display mt-6 text-[clamp(2.5rem,10vw,8rem)] leading-[0.85]">
           From
           <span className="block pl-[14vw]">the road</span>
@@ -798,7 +798,7 @@ function JournalChapter() {
   );
 }
 
-/* ---------------------------- 12 — NEWSLETTER ---------------------------- */
+/* ---------------------------- 13 — NEWSLETTER ---------------------------- */
 
 function Newsletter() {
   const { t, lang } = useLang();
@@ -807,7 +807,7 @@ function Newsletter() {
   return (
     <section className="film-grain border-t border-border px-4 py-16 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-[1600px]">
-        <ChapterRule index="12" label="Newsletter" />
+        <ChapterRule index="13" label="Newsletter" />
         <h2 className="display mt-6 text-[clamp(2.5rem,10vw,8rem)] leading-[0.84]">
           Nothing
           <br />
