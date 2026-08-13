@@ -4,9 +4,13 @@ import { Play, Volume2 } from "lucide-react";
 import { useLang, type Localized } from "@/lib/i18n";
 import { Sleeve, Disc, ListenButton } from "@/components/site/Listen";
 import { Reveal, Tilt, DragStrip, ChapterRule } from "@/components/site/Motion";
+import { Kinetic, ScrollShift } from "@/components/site/Kinetic";
+import { YouTubeStage } from "@/components/site/YouTubeStage";
+import { VideoTile, useVideoViewer } from "@/components/site/VideoArchive";
 import {
   featuredRelease,
   releases,
+  releaseBySlug,
   upcomingEvents,
   pastEvents,
   roadEntries,
@@ -15,6 +19,8 @@ import {
   storyChapters,
   tiers,
   videos,
+  featuredVideo,
+  youtubeWatch,
   journalPosts,
   media,
   YOUTUBE_URL,
