@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, Search, ShoppingBag, User } from "lucide-react";
 import { useLang, LANGS, type Lang } from "@/lib/i18n";
+import { useCart } from "@/lib/cart";
 import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +56,7 @@ function LangSwitch({ compact }: { compact?: boolean }) {
 
 export function Header() {
   const { t } = useLang();
+  const { count: cartCount } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -118,10 +120,15 @@ export function Header() {
             </Link>
             <Link
               to="/cart"
-              className="inline-flex size-11 items-center justify-center text-foreground/80 hover:text-primary"
-              aria-label={t("cart")}
+              className="relative inline-flex size-11 items-center justify-center text-foreground/80 hover:text-primary"
+              aria-label={`${t("cart")}${cartCount ? ` (${cartCount})` : ""}`}
             >
               <ShoppingBag className="size-4" />
+              {cartCount > 0 && (
+                <span className="absolute right-1 top-1 flex min-w-4 items-center justify-center bg-primary px-1 text-[10px] font-semibold leading-4 text-primary-foreground">
+                  {cartCount}
+                </span>
+              )}
             </Link>
             <Link
               to="/tour"
