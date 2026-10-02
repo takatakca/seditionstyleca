@@ -111,7 +111,10 @@ function ProductPage() {
   // Auto-select axes that only have a single option (e.g. caps: adjustable).
   const [sel, setSel] = useState<Partial<Record<VariantAxis, string>>>(() => {
     const init: Partial<Record<VariantAxis, string>> = {};
-    for (const a of axes) if (options[a]?.length === 1) init[a] = options[a]![0];
+    for (const a of axes) {
+      const only = options[a];
+      if (only?.length === 1 && only[0]) init[a] = only[0];
+    }
     return init;
   });
 
