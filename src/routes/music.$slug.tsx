@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { releaseBySlug, activeLinks } from "@/lib/content";
+import { releaseBySlug, activeLinks, videosForRelease } from "@/lib/content";
+import { useVideoViewer } from "@/components/site/VideoArchive";
 import { Sleeve, ListenButton } from "@/components/site/Listen";
 import { useLang } from "@/lib/i18n";
 
@@ -53,6 +54,7 @@ function ReleaseNotFound() {
           Back to catalogue
         </Link>
       </div>
+      {viewer}
     </div>
   );
 }
@@ -61,6 +63,8 @@ function ReleasePage() {
   const { release } = Route.useLoaderData();
   const { t, tr } = useLang();
   const links = activeLinks(release);
+  const relVideos = videosForRelease(release.slug).filter((v) => v.youtube_id);
+  const { open, viewer } = useVideoViewer(relVideos);
 
   return (
     <div>
@@ -74,7 +78,16 @@ function ReleasePage() {
             <h1 className="display mt-4 text-[clamp(3rem,12vw,10rem)]">{release.title}</h1>
             {release.featuring && <p className="mt-3 text-lg text-amber">feat. {release.featuring}</p>}
             <p className="mt-6 max-w-xl text-muted-foreground">{tr(release.description)}</p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              {relVideos[0] && (
+                <button
+                  type="button"
+                  onClick={() => open(relVideos[0]!)}
+                  className="eyebrow border-b border-foreground/30 pb-1 hover:border-primary hover:text-primary"
+                >
+                  WATCH THE OFFICIAL VIDEO →
+                </button>
+              )}
               <ListenButton
                 release={release}
                 className="eyebrow bg-primary px-7 py-4 text-primary-foreground hover:bg-amber"
@@ -131,6 +144,7 @@ function ReleasePage() {
           </p>
         </section>
       </div>
+      {viewer}
     </div>
   );
 }

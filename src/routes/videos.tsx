@@ -32,7 +32,7 @@ function VideosPage() {
     <div className="px-4 pb-24 pt-32 lg:px-8 lg:pt-44">
       <div className="mx-auto max-w-[1600px]">
         <p className="eyebrow text-primary">Video — {String(list.length).padStart(2, "0")}</p>
-        <Kinetic as="h1" lines={["Watch", "Sedition"]} className="display mt-4 text-[clamp(3.5rem,15vw,13rem)] leading-[0.82]" />
+        <Kinetic as="h1" text={["Watch", "Sedition"]} className="display mt-4 text-[clamp(3.5rem,15vw,13rem)] leading-[0.82]" />
 
         {featured && (
           <Reveal className="mt-14">
