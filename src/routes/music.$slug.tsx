@@ -54,7 +54,6 @@ function ReleaseNotFound() {
           Back to catalogue
         </Link>
       </div>
-      {viewer}
     </div>
   );
 }
@@ -144,6 +143,7 @@ function ReleasePage() {
           </p>
         </section>
       </div>
+      {viewer}
       {viewer}
     </div>
   );
