@@ -1,12 +1,12 @@
 import type { Localized } from "@/lib/i18n";
-import heroCar from "@/assets/hero-car.jpg.asset.json";
-import nightlife from "@/assets/nightlife.jpg.asset.json";
-import posterFiesta from "@/assets/poster-fiesta.jpg.asset.json";
+import heroCar from "@/assets/hero-car.jpg";
+import nightlife from "@/assets/nightlife.jpg";
+import posterFiesta from "@/assets/poster-fiesta.jpg";
 
 export const media = {
-  heroCar: heroCar.url,
-  nightlife: nightlife.url,
-  posterFiesta: posterFiesta.url,
+  heroCar,
+  nightlife,
+  posterFiesta,
 };
 
 /* --------------------------------------------------------------------------
