@@ -310,6 +310,15 @@
   display: none;
 }
 
+/* Hide the platform-injected Lovable badge across all pages. */
+#lovable-badge,
+[aria-label*="Edit with Lovable" i],
+[aria-label*="Made with Lovable" i],
+[title*="Edit with Lovable" i],
+[title*="Made with Lovable" i] {
+  display: none !important;
+}
+
 /* Thin editorial rule used instead of card borders. */
 @utility hairline {
   border-top: 1px solid var(--color-border);
