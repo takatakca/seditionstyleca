@@ -68,7 +68,7 @@ export const releases: Release[] = [
     type: "single",
     release_date: "2026-04-17",
     genre: "Hip-Hop / Rap",
-    artwork_url: null,
+    artwork_url: "https://i.ytimg.com/vi/ZFRTSmW68v8/maxresdefault.jpg",
     featured: true,
     description: {
       fr: "La dernière sortie de Sédition, enregistrée avec Los Embemas. Une collaboration directe entre le Québec et Cuba.",
@@ -95,7 +95,7 @@ export const releases: Release[] = [
     type: "single",
     release_date: null,
     genre: "Hip-Hop / Rap",
-    artwork_url: null,
+    artwork_url: "https://i.ytimg.com/vi/XAaQCu05hQE/maxresdefault.jpg",
     featured: false,
     description: {
       fr: "Titre festif du catalogue Sédition, en collaboration avec Itanga fuego.",
@@ -121,7 +121,7 @@ export const releases: Release[] = [
     type: "single",
     release_date: null,
     genre: "Hip-Hop / Rap",
-    artwork_url: null,
+    artwork_url: "https://i.ytimg.com/vi/mSfrfcgUnX8/maxresdefault.jpg",
     featured: false,
     description: {
       fr: "Extrait du catalogue officiel de Sédition.",
@@ -142,7 +142,7 @@ export const releases: Release[] = [
     type: "single",
     release_date: null,
     genre: "Hip-Hop / Rap",
-    artwork_url: null,
+    artwork_url: "https://i.ytimg.com/vi/vMURqtJfTdg/maxresdefault.jpg",
     featured: false,
     description: {
       fr: "Extrait du catalogue officiel de Sédition.",
@@ -167,7 +167,7 @@ export const releases: Release[] = [
     type: "single",
     release_date: null,
     genre: "Hip-Hop / Rap",
-    artwork_url: null,
+    artwork_url: "https://i.ytimg.com/vi/U2RrbnmElFM/maxresdefault.jpg",
     featured: false,
     description: {
       fr: "Extrait du catalogue officiel de Sédition.",
@@ -194,7 +194,7 @@ export const releases: Release[] = [
     type: "single",
     release_date: null,
     genre: "Hip-Hop / Rap",
-    artwork_url: null,
+    artwork_url: "https://i.ytimg.com/vi/2_OSjayFbAY/hqdefault.jpg",
     featured: false,
     description: {
       fr: "Collaboration avec Pat No, issue du catalogue officiel.",
@@ -521,8 +521,13 @@ export type Video = {
 };
 
 /** Thumbnail served by YouTube itself — never a generated/fake frame. */
+/** These uploads have no max-resolution thumbnail on YouTube — maxresdefault
+ *  returns the grey placeholder — so serve the HQ frame instead. */
+const NO_MAXRES = new Set(["rZGLX20xQS4", "KZJ1TQsksTo", "2_OSjayFbAY"]);
+
 export function youtubeThumb(id: string, quality: "hq" | "max" = "max") {
-  return `https://i.ytimg.com/vi/${id}/${quality === "max" ? "maxresdefault" : "hqdefault"}.jpg`;
+  const q = quality === "max" && NO_MAXRES.has(id) ? "hq" : quality;
+  return `https://i.ytimg.com/vi/${id}/${q === "max" ? "maxresdefault" : "hqdefault"}.jpg`;
 }
 
 export function youtubeWatch(id: string) {
