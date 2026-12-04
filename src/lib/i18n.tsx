@@ -21,7 +21,24 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored && (LANGS as readonly string[]).includes(stored)) setLangState(stored as Lang);
+    if (stored && (LANGS as readonly string[]).includes(stored)) {
+      setLangState(stored as Lang);
+      document.documentElement.lang = stored;
+      return;
+    }
+    // No saved preference: detect the visitor's browser language
+    // (fr / en / es). French stays the default when nothing matches.
+    // Detection alone is never persisted — only an explicit choice is.
+    const candidates = [navigator.language, ...(navigator.languages ?? [])];
+    for (const candidate of candidates) {
+      const primary = candidate?.toLowerCase().split("-")[0];
+      if (primary && (LANGS as readonly string[]).includes(primary)) {
+        setLangState(primary as Lang);
+        document.documentElement.lang = primary;
+        return;
+      }
+    }
+    document.documentElement.lang = "fr";
   }, []);
 
   const setLang = useCallback((l: Lang) => {

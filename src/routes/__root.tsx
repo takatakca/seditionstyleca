@@ -16,6 +16,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import { CartProvider } from "@/lib/cart";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { BandidoPopup } from "@/components/site/BandidoPopup";
 
 function NotFoundComponent() {
   return (
@@ -138,6 +139,7 @@ function RootComponent() {
           </main>
           <Footer />
         </CartProvider>
+        <BandidoPopup />
       </LanguageProvider>
     </QueryClientProvider>
   );
