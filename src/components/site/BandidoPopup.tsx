@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import { useLang, LANGS, type Lang, type Localized } from "@/lib/i18n";
+import { subscribeBandido } from "@/lib/takatak/bandido.functions";
 import { cn } from "@/lib/utils";
 
 /**
@@ -10,11 +11,10 @@ import { cn } from "@/lib/utils";
  * visitor either signs up or dismisses it; both are remembered in
  * localStorage so it never nags on every page.
  *
- * Email capture follows the site's existing fan-signup pattern (the home
- * page Newsletter form): client-side only for now — the address is saved
- * locally and the confirmation says so, exactly like the Newsletter form.
- * The server-side TAKATAK identity service (consent_records /
- * marketing_touchpoints) is not wired to any form on the site yet.
+ * Email capture is server-side: the address goes to the TAKATAK identity
+ * service (master person + brand consent) and to newsletter_subscriptions
+ * via the subscribeBandido server function. localStorage only remembers
+ * that this visitor already signed up — it is no longer the record.
  */
 
 const DISMISSED_KEY = "sedition.bandido.dismissed";
@@ -53,9 +53,19 @@ const copy = {
     es: "Sigue el lanzamiento de BANDIDO: deja tu correo y te enviamos el enlace en cuanto salga.",
   },
   done: {
-    fr: "C'est noté ! Inscription enregistrée localement — le lien de BANDIDO suivra à la sortie, le 15.12.2026.",
-    en: "You're in! Saved locally — the BANDIDO link follows at release, on 15.12.2026.",
-    es: "¡Ya estás dentro! Registro guardado localmente — el enlace de BANDIDO llega con el lanzamiento, el 15.12.2026.",
+    fr: "C'est noté ! On t'envoie le lien de BANDIDO dès la sortie, le 15.12.2026.",
+    en: "You're in! We'll send you the BANDIDO link the moment it's out, on 15.12.2026.",
+    es: "¡Ya estás dentro! Te enviamos el enlace de BANDIDO en cuanto salga, el 15.12.2026.",
+  },
+  sending: {
+    fr: "Envoi…",
+    en: "Sending…",
+    es: "Enviando…",
+  },
+  failed: {
+    fr: "Oups — l'inscription n'a pas passé. Vérifie ta connexion et réessaie.",
+    en: "Oops — the signup didn't go through. Check your connection and try again.",
+    es: "Ups — el registro no pasó. Revisa tu conexión e inténtalo de nuevo.",
   },
   close: {
     fr: "Fermer",
@@ -69,6 +79,8 @@ export function BandidoPopup() {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [done, setDone] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   // Decide once on landing: never show again after a signup or a dismissal.
   useEffect(() => {
@@ -109,16 +121,29 @@ export function BandidoPopup() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open ]);
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setFailed(false);
+    try {
+      await subscribeBandido({ data: { email: email.trim(), lang, consent: true } });
+    } catch {
+      // Server capture failed: keep the popup open and say so — never
+      // confirm a signup that was not recorded.
+      setSending(false);
+      setFailed(true);
+      return;
+    }
     try {
       window.localStorage.setItem(
         SIGNUP_KEY,
         JSON.stringify({ email: email.trim(), lang, at: new Date().toISOString() }),
       );
     } catch {
-      // Same behaviour as the site's Newsletter form: confirm locally.
+      // Storage unavailable: the signup is recorded server-side regardless.
     }
+    setSending(false);
     setDone(true);
   };
 
@@ -221,15 +246,21 @@ export function BandidoPopup() {
                   </label>
                   <button
                     type="submit"
-                    className="eyebrow shrink-0 bg-primary px-4 py-3 text-primary-foreground transition-colors hover:bg-amber hover:text-amber-foreground"
+                    disabled={sending}
+                    className="eyebrow shrink-0 bg-primary px-4 py-3 text-primary-foreground transition-colors hover:bg-amber hover:text-amber-foreground disabled:opacity-60"
                   >
-                    {t("notify_me")}
+                    {sending ? tr(copy.sending) : t("notify_me")}
                   </button>
                 </div>
                 <label className="mt-3 flex items-start gap-3 text-xs text-muted-foreground">
                   <input type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-[oklch(0.82_0.145_195)]" />
                   {t("consent_email")}
                 </label>
+                {failed && (
+                  <p role="alert" className="mt-3 text-xs leading-relaxed text-primary">
+                    {tr(copy.failed)}
+                  </p>
+                )}
               </form>
             </>
           )}
