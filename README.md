@@ -4,7 +4,7 @@ Yes. I reviewed the Chance reference you supplied, including the live structure 
 
 I also found what appears to be the correct Sédition streaming catalog. Apple Music currently lists Muevelo (feat. Los Embemas) as the latest release, plus Fiesta (feat. Itanga fuego), Maria, Ma belle menteuse, C est ma vie, and Ma Señorita (feat. Pat No). (Apple Music - Web Player) Amazon also carries Muevelo under Sedition Music, and Spotify has Ma Señorita. (Amazon Music) We should therefore build the streaming system around real URLs entered per release instead of inventing missing Spotify/YouTube/TIDAL/Deezer links.
 
-Paste the following as the FIRST MASTER PROMPT in Lovable. This gives Lovable the architecture instead of asking it for a pretty homepage with nothing behind it.
+Paste the following as the FIRST MASTER PROMPT. This gives the architecture instead of asking it for a pretty homepage with nothing behind it.
 
 PROJECT:
 SEDITION MUSIC — OFFICIAL ARTIST PLATFORM
@@ -1676,19 +1676,9 @@ Verified Sédition Apple Music artist page
 Verified Muevelo listing on Amazon Music
 Ma Señorita on Spotify
 
-Once this first Lovable generation is done, do not let Lovable start redesigning randomly. Bring me its build summary/screenshots and I’ll give you the next implementation prompt to turn the initial build into the full SEDITION ticketing + music + merch + Cuba impact + fan-dashboard system.
-
-This project was built with [Lovable](https://lovable.dev).
+Once this first generation is done, do not let the generator start redesigning randomly. Bring me its build summary/screenshots and I’ll give you the next implementation prompt to turn the initial build into the full SEDITION ticketing + music + merch + Cuba impact + fan-dashboard system.
 
 **Live app**: https://seditionstyleca.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/32647ea9-0fb5-431a-b466-48f0790cf3ea).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 

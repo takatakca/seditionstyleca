@@ -310,7 +310,7 @@
   display: none;
 }
 
-/* Hide the platform-injected Lovable badge across all pages. */
+/* Hide any platform-injected badge across all pages. */
 #lovable-badge,
 [aria-label*="Edit with Lovable" i],
 [aria-label*="Made with Lovable" i],

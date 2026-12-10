@@ -25,9 +25,14 @@ const secondaryNav = [
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <Link to="/" className={cn("display leading-[0.78] tracking-tight", className)} aria-label="SEDITION MUSIC">
-      <span className="block">Sedition</span>
-      <span className="block text-primary">Music</span>
+    <Link to="/" className={cn("flex items-center", className)} aria-label="SEDITION STYLE">
+      <img
+        src="/logo-sedition-style.png"
+        alt="SEDITION STYLE"
+        className="h-8 w-auto sm:h-9"
+        width={1431}
+        height={424}
+      />
     </Link>
   );
 }

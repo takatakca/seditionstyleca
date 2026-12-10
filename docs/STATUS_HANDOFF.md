@@ -40,7 +40,7 @@ Maintainer note: Taktak
 - SMTP only for email.
 - MongoDB prohibited. Backend data store must be PostgreSQL; do not silently change the existing Supabase-backed architecture or create a Coolify deployment against the recorded owner decision.
 - Never delete, expire, or renew an existing Stripe key.
-- Preserve published Git history; this repository is connected to Lovable. Do not force-push, rebase, amend, or squash already-published commits.
+- Preserve published Git history. Do not force-push, rebase, amend, or squash already-published commits.
 - Record progress and blockers in-repository, signed Taktak.
 
 ## Next actions
