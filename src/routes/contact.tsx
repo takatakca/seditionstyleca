@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { INSTAGRAM_URL, YOUTUBE_URL } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
+import { submitContactRequest } from "@/lib/takatak/contact.functions";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -26,12 +27,15 @@ const REASONS = [
   { id: "collab", label: { fr: "Collaborations", en: "Collaborations", es: "Colaboraciones" } },
   { id: "merch", label: { fr: "Boutique", en: "Merch support", es: "Soporte tienda" } },
   { id: "general", label: { fr: "Général", en: "General", es: "General" } },
+  { id: "privacy", label: { fr: "Vie privée", en: "Privacy", es: "Privacidad" } },
 ] as const;
 
 function ContactPage() {
   const { tr, lang } = useLang();
   const [reason, setReason] = useState<string>("booking");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const field = "w-full border-b border-border bg-transparent py-3 text-base outline-none placeholder:text-muted-foreground/60 focus:border-primary";
 
@@ -49,9 +53,38 @@ function ContactPage() {
       <div className="mx-auto grid max-w-[1600px] gap-16 px-4 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.6fr)] lg:gap-24 lg:px-8 lg:py-20">
         <form
           className="max-w-2xl"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            setSent(true);
+            if (sending) return;
+            setSending(true);
+            setFailed(false);
+            setSent(false);
+            const form = new FormData(e.currentTarget);
+            const attendanceRaw = String(form.get("attendance") ?? "").trim();
+            try {
+              await submitContactRequest({
+                data: {
+                  name: String(form.get("name") ?? ""),
+                  email: String(form.get("email") ?? ""),
+                  phone: String(form.get("phone") ?? ""),
+                  category: reason,
+                  eventName: String(form.get("event") ?? ""),
+                  proposedDate: String(form.get("date") ?? ""),
+                  city: String(form.get("city") ?? ""),
+                  country: String(form.get("country") ?? ""),
+                  venue: String(form.get("venue") ?? ""),
+                  estimatedAttendance: attendanceRaw ? Number(attendanceRaw) : undefined,
+                  message: String(form.get("message") ?? ""),
+                  website: String(form.get("website") ?? ""),
+                },
+              });
+              e.currentTarget.reset();
+              setSent(true);
+            } catch {
+              setFailed(true);
+            } finally {
+              setSending(false);
+            }
           }}
         >
           <fieldset>
@@ -133,23 +166,53 @@ function ContactPage() {
             <span className="eyebrow text-muted-foreground">Message *</span>
             <textarea required name="message" rows={6} className={`${field} resize-none`} placeholder="—" />
           </label>
+          <label className="hidden" aria-hidden="true">
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
 
-          <button type="submit" className="eyebrow mt-10 w-full bg-primary px-8 py-5 text-primary-foreground sm:w-auto">
-            {lang === "fr" ? "Envoyer" : lang === "es" ? "Enviar" : "Send"}
+          <button
+            type="submit"
+            disabled={sending}
+            className="eyebrow mt-10 w-full bg-primary px-8 py-5 text-primary-foreground disabled:opacity-60 sm:w-auto"
+          >
+            {sending
+              ? lang === "fr"
+                ? "Envoi…"
+                : lang === "es"
+                  ? "Enviando…"
+                  : "Sending…"
+              : lang === "fr"
+                ? "Envoyer"
+                : lang === "es"
+                  ? "Enviar"
+                  : "Send"}
           </button>
 
           <p className="mt-4 text-xs text-muted-foreground" role="status">
-            {sent
+            {failed
               ? lang === "fr"
-                ? "Formulaire prêt : la livraison des messages sera activée avec le backend. Rien n'a été envoyé."
+                ? "La demande n'a pas été enregistrée. Aucun succès n'est simulé : réessaie plus tard."
                 : lang === "es"
-                  ? "Formulario listo: el envío se activará con el backend. No se ha enviado nada."
-                  : "Form ready: message delivery is enabled with the backend. Nothing was sent."
-              : lang === "fr"
-                ? "Aucune adresse courriel publique n'est publiée tant qu'elle n'est pas fournie."
-                : lang === "es"
-                  ? "No se publica ninguna dirección de correo hasta que sea proporcionada."
-                  : "No public email address is published until one is supplied."}
+                  ? "La solicitud no se registró. No se simula ningún éxito: inténtalo más tarde."
+                  : "The request was not recorded. No success is simulated: please try again later."
+              : sent
+                ? lang === "fr"
+                  ? "Demande enregistrée."
+                  : lang === "es"
+                    ? "Solicitud registrada."
+                    : "Request recorded."
+                : reason === "privacy"
+                  ? lang === "fr"
+                    ? "Pour une demande de vie privée, évite d'inclure des renseignements sensibles inutiles."
+                    : lang === "es"
+                      ? "Para una solicitud de privacidad, evita incluir información sensible innecesaria."
+                      : "For a privacy request, avoid including unnecessary sensitive information."
+                  : lang === "fr"
+                    ? "Le formulaire est traité côté serveur; aucun courriel externe n'est envoyé par cette action."
+                    : lang === "es"
+                      ? "El formulario se procesa en el servidor; esta acción no envía ningún correo externo."
+                      : "The form is processed server-side; this action sends no external email."}
           </p>
         </form>
 
