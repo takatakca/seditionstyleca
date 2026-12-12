@@ -55,7 +55,8 @@ export const TakatakIdentityService = {
 
   async getSiteId(brandId: string) {
     const db = await admin();
-    const { data } = await db.from("brand_sites").select("id").eq("brand_id", brandId).limit(1).maybeSingle();
+    const { data, error } = await db.from("brand_sites").select("id").eq("brand_id", brandId).limit(1).maybeSingle();
+    if (error) throw error;
     return data?.id ?? null;
   },
 
@@ -69,12 +70,13 @@ export const TakatakIdentityService = {
   /** Deterministic lookup on an identity key. */
   async lookupIdentityKey(identityType: string, normalizedValue: string): Promise<string | null> {
     const db = await admin();
-    const { data } = await db
+    const { data, error } = await db
       .from("identity_keys")
       .select("master_person_id")
       .eq("identity_type", identityType)
       .eq("normalized_value", normalizedValue)
       .maybeSingle();
+    if (error) throw error;
     return data?.master_person_id ?? null;
   },
 
@@ -115,26 +117,18 @@ export const TakatakIdentityService = {
     if (unique.length > 1) {
       // Two known people share a deterministic signal — flag, never merge silently.
       for (const other of unique.slice(1)) {
-        await db.from("identity_merge_candidates").insert({
+        const { error } = await db.from("identity_merge_candidates").insert({
           person_a_id: unique[0]!,
           person_b_id: other,
           reason: "shared_deterministic_identity_signal",
           confidence: 0.9,
         });
+        if (error) throw error;
       }
     }
 
-    // Unverified email that already belongs to a contact point → candidate, not a merge.
-    if (!personId && email && !input.emailVerified) {
-      const { data: cp } = await db
-        .from("person_contact_points")
-        .select("master_person_id")
-        .eq("type", "email")
-        .eq("value_normalized", email)
-        .limit(1)
-        .maybeSingle();
-      personId = cp?.master_person_id ?? null;
-    }
+    // An unverified email is not a deterministic identity key and never links to an existing person.
+    // Without another verified signal, create a separate person rather than cross-linking by guesswork.
 
     if (!personId) personId = await this.createPerson(input);
 
@@ -235,18 +229,20 @@ export const TakatakIdentityService = {
     opts: { relationshipType?: string; source?: string | null } = {},
   ): Promise<string> {
     const db = await admin();
-    const { data: existing } = await db
+    const { data: existing, error: existingError } = await db
       .from("customer_brand_relationships")
       .select("id")
       .eq("master_person_id", masterPersonId)
       .eq("brand_id", brandId)
       .maybeSingle();
+    if (existingError) throw existingError;
 
     if (existing) {
-      await db
+      const { error: updateError } = await db
         .from("customer_brand_relationships")
         .update({ last_activity_at: new Date().toISOString(), last_source: opts.source ?? null })
         .eq("id", existing.id);
+      if (updateError) throw updateError;
       return existing.id as string;
     }
 
@@ -264,12 +260,13 @@ export const TakatakIdentityService = {
       .single();
     if (error) throw error;
 
-    await db.from("brand_customer_profiles").insert({
+    const { error: profileError } = await db.from("brand_customer_profiles").insert({
       relationship_id: data.id,
       brand_id: brandId,
       master_person_id: masterPersonId,
       last_activity_at: new Date().toISOString(),
     });
+    if (profileError) throw profileError;
     return data.id as string;
   },
 
@@ -299,7 +296,7 @@ export const TakatakIdentityService = {
     metadata?: Record<string, unknown>;
   }) {
     const db = await admin();
-    await db.from("customer_activity_events").insert({
+    const { error: activityError } = await db.from("customer_activity_events").insert({
       master_person_id: params.masterPersonId ?? null,
       anonymous_session_id: params.anonymousSessionId ?? null,
       brand_id: params.brandId,
@@ -311,12 +308,14 @@ export const TakatakIdentityService = {
       channel: params.channel ?? null,
       metadata: params.metadata ?? {},
     });
+    if (activityError) throw activityError;
     if (params.masterPersonId) {
-      await db
+      const { error: relationshipError } = await db
         .from("customer_brand_relationships")
         .update({ last_activity_at: new Date().toISOString() })
         .eq("master_person_id", params.masterPersonId)
         .eq("brand_id", params.brandId);
+      if (relationshipError) throw relationshipError;
     }
   },
 
@@ -337,7 +336,7 @@ export const TakatakIdentityService = {
     policyVersion?: string | null;
   }) {
     const db = await admin();
-    await db.from("consent_records").insert({
+    const { error } = await db.from("consent_records").insert({
       master_person_id: params.masterPersonId,
       scope: params.scope,
       purpose: params.purpose,
@@ -350,6 +349,7 @@ export const TakatakIdentityService = {
       policy_version: params.policyVersion ?? null,
       withdrawn_at: params.status === "withdrawn" ? new Date().toISOString() : null,
     });
+    if (error) throw error;
   },
 
   async recordMarketingTouchpoint(params: {
@@ -364,7 +364,7 @@ export const TakatakIdentityService = {
     landingPage?: string | null;
   }) {
     const db = await admin();
-    await db.from("marketing_touchpoints").insert({
+    const { error } = await db.from("marketing_touchpoints").insert({
       master_person_id: params.masterPersonId ?? null,
       anonymous_session_id: params.anonymousSessionId ?? null,
       brand_id: params.brandId,
@@ -375,6 +375,7 @@ export const TakatakIdentityService = {
       referrer: params.referrer ?? null,
       landing_page: params.landingPage ?? null,
     });
+    if (error) throw error;
   },
 
   async publishOutbox(params: {
