@@ -136,10 +136,7 @@ export function BandidoPopup() {
       return;
     }
     try {
-      window.localStorage.setItem(
-        SIGNUP_KEY,
-        JSON.stringify({ email: email.trim(), lang, at: new Date().toISOString() }),
-      );
+      window.localStorage.setItem(SIGNUP_KEY, "1");
     } catch {
       // Storage unavailable: the signup is recorded server-side regardless.
     }
