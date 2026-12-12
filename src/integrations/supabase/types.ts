@@ -2390,6 +2390,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      bandido_signup_atomic: {
+        Args: {
+          p_request_id: string
+          p_email: string
+          p_lang: string
+          p_consent: boolean
+        }
+        Returns: Json
+      }
       can_edit_brand_content: {
         Args: { _brand_id: string; _user_id: string }
         Returns: boolean

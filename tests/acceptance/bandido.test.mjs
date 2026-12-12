@@ -31,8 +31,17 @@ test("newsletter does not claim success or collect information while unavailable
   assert.match(newsletter, /Newsletter signups are temporarily unavailable/);
   assert.doesNotMatch(newsletter, /<form|<input|setDone\(|Saved locally/);
 });
-test("consent precedes subscription upsert and error is checked", () => {
-  assert.ok(server.indexOf("await TakatakIdentityService.recordConsent") >= 0);
-  assert.ok(server.indexOf("await TakatakIdentityService.recordConsent") < server.indexOf('from("newsletter_subscriptions")'));
-  assert.match(server, /if \(error\) throw error/);
+test("server uses one atomic RPC and fails closed", () => {
+  assert.equal((server.match(/supabaseAdmin\.rpc\(/g) ?? []).length, 1);
+  assert.match(server, /rpc\("bandido_signup_atomic"/);
+  assert.match(server, /p_request_id: data\.requestId/);
+  assert.match(server, /if \(error \|\| !result/);
+  assert.doesNotMatch(server, /\.from\(|recordConsent\(|resolvePerson\(/);
+});
+test("retry key stays in memory and is reused for matching payload", () => {
+  assert.match(submit, /attempt\.current\?\.email !== normalized \|\| attempt\.current\?\.lang !== lang/);
+  assert.match(submit, /window\.crypto\.randomUUID\(\)/);
+  assert.match(submit, /requestId: attempt\.current\.requestId/);
+  assert.equal((submit.match(/localStorage\.setItem/g) ?? []).length, 1);
+  assert.match(submit, /attempt\.current = null/);
 });
