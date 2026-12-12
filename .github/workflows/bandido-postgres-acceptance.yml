@@ -1,0 +1,66 @@
+name: BANDIDO PostgreSQL 17 acceptance
+on:
+  push:
+    branches:
+      - taktak/2026-12-12-mainline-acceptance
+    paths:
+      - ".github/workflows/bandido-postgres-acceptance.yml"
+      - "tests/acceptance/**"
+      - "supabase/migrations/**"
+      - "src/components/site/BandidoPopup.tsx"
+      - "src/routes/index.tsx"
+permissions:
+  contents: read
+jobs:
+  bandido-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+      - name: Install PostgreSQL 17 from official PGDG repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ca-certificates curl gnupg
+          sudo install -d -m 0755 /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          fingerprint="$(gpg --show-keys --with-colons /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc | awk -F: '$1 == "fpr" {print $10; exit}')"
+          test "$fingerprint" = "B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8"
+          . /etc/os-release
+          arch="$(dpkg --print-architecture)"
+          sudo tee /etc/apt/sources.list.d/pgdg.sources >/dev/null <<EOF
+          Types: deb
+          URIs: https://apt.postgresql.org/pub/repos/apt
+          Suites: $VERSION_CODENAME-pgdg
+          Architectures: $arch
+          Components: main
+          Signed-By: /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+          EOF
+          sudo apt-get update
+          sudo apt-get install -y postgresql-17 postgresql-client-17
+          sudo systemctl stop postgresql || true
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+          /usr/lib/postgresql/17/bin/postgres --version
+      - name: Run BANDIDO static privacy regressions
+        run: node --test tests/acceptance/bandido.test.mjs
+      - name: Run disposable PostgreSQL 17 suite in private network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="/usr/lib/postgresql/17/bin:$PATH"
+          parent_net="$(readlink /proc/self/ns/net)"
+          runner_user="$(id -un)"
+          sudo unshare --net --fork bash -euo pipefail -c '
+            parent_net="$1"
+            runner_user="$2"
+            private_net="$(readlink /proc/self/ns/net)"
+            runuser -u "$runner_user" -- env \
+              BANDIDO_PARENT_NET="$parent_net" \
+              BANDIDO_PRIVATE_NET="$private_net" \
+              PATH="/usr/lib/postgresql/17/bin:/usr/local/bin:/usr/bin:/bin" \
+              bash tests/acceptance/sql/run-disposable.sh
+          ' _ "$parent_net" "$runner_user"
