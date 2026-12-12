@@ -1,6 +1,6 @@
 \set ON_ERROR_STOP on
 -- Run ONLY on a newly initialized disposable PostgreSQL database.
--- Actual schema migrations and bandido_atomic_candidate.sql must be installed.
+-- The actual schema migrations and BANDIDO production migration must be installed.
 BEGIN;
 DO $$
 BEGIN
