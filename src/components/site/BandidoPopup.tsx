@@ -82,6 +82,7 @@ export function BandidoPopup() {
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
   const [requestId, setRequestId] = useState<string | null>(null);
+  const [requestFingerprint, setRequestFingerprint] = useState<string | null>(null);
 
   // Decide once on landing: never show again after a signup or a dismissal.
   useEffect(() => {
@@ -127,8 +128,10 @@ export function BandidoPopup() {
     if (sending) return;
     setSending(true);
     setFailed(false);
-    const activeRequestId = requestId ?? window.crypto.randomUUID();
+    const fingerprint = `${email.trim().toLowerCase()}|${lang}`;
+    const activeRequestId = requestId && requestFingerprint === fingerprint ? requestId : window.crypto.randomUUID();
     setRequestId(activeRequestId);
+    setRequestFingerprint(fingerprint);
     try {
       await subscribeBandido({ data: { email: email.trim(), lang, consent: true, requestId: activeRequestId } });
     } catch {
@@ -145,6 +148,7 @@ export function BandidoPopup() {
     }
     setSending(false);
     setRequestId(null);
+    setRequestFingerprint(null);
     setDone(true);
   };
 
@@ -211,7 +215,7 @@ export function BandidoPopup() {
               <button
                 key={l}
                 type="button"
-                onClick={() => { setLang(l); setRequestId(null); }}
+                onClick={() => { setLang(l); setRequestId(null); setRequestFingerprint(null); }}
                 aria-pressed={lang === l}
                 className={cn(
                   "eyebrow rounded-sm px-2 py-1 transition-colors",
@@ -240,7 +244,7 @@ export function BandidoPopup() {
                       type="email"
                       required
                       value={email}
-                      onChange={(e) => { setEmail(e.target.value); setRequestId(null); }}
+                      onChange={(e) => { setEmail(e.target.value); setRequestId(null); setRequestFingerprint(null); }}
                       placeholder={t("email")}
                       className="w-full border-b border-input bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground focus:border-primary"
                     />
