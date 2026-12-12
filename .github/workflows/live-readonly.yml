@@ -1,0 +1,43 @@
+name: LIVE read-only smoke
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Read-only production probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sedition-live
+          probe() {
+            origin="$1"
+            route="$2"
+            tag="$3"
+            out="/tmp/sedition-live/${tag}.html"
+            meta="$(curl --location --silent --show-error --max-time 25               --output "$out"               --write-out '%{http_code}|%{url_effective}|%{size_download}|%{content_type}'               "${origin}${route}")"
+            code="${meta%%|*}"
+            echo "${tag}: ${meta}"
+            test "$code" = "200"
+            sha256sum "$out" | awk -v tag="$tag" '{print tag " sha256=" $1}'
+          }
+
+          probe "https://seditionstyle.ca" "/" "apex-home"
+          probe "https://seditionstyle.ca" "/music" "apex-music"
+          probe "https://seditionstyle.ca" "/tour" "apex-tour"
+          probe "https://seditionstyle.ca" "/privacy" "apex-privacy"
+
+          probe "https://seditionstyleca.lovable.app" "/" "lovable-home"
+          probe "https://seditionstyleca.lovable.app" "/privacy" "lovable-privacy"
+
+          grep -Eiq 'SEDITION|Sedition' /tmp/sedition-live/apex-home.html
+          grep -Eiq 'Confidentialité|Privacy|Privacidad' /tmp/sedition-live/apex-privacy.html
+          grep -Eiq 'Confidentialité|Privacy|Privacidad' /tmp/sedition-live/lovable-privacy.html
+
+          echo "LIVE_READ_ONLY_SMOKE_OK"
