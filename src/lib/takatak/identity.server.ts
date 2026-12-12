@@ -115,7 +115,7 @@ export const TakatakIdentityService = {
     let personId = unique[0] ?? null;
 
     if (unique.length > 1) {
-      // Two known people share a deterministic signal — flag, never merge silently.
+      // Two verified signals resolve to different people: record the conflict and stop.
       for (const other of unique.slice(1)) {
         const { error } = await db.from("identity_merge_candidates").insert({
           person_a_id: unique[0]!,
@@ -125,6 +125,7 @@ export const TakatakIdentityService = {
         });
         if (error) throw error;
       }
+      throw new Error("Conflicting verified identity signals require review");
     }
 
     // An unverified email is not a deterministic identity key and never links to an existing person.
