@@ -43,9 +43,11 @@ jobs:
           probe_required "https://seditionstyle.ca" "/music" "apex-music"
           probe_required "https://seditionstyle.ca" "/tour" "apex-tour"
           probe_required "https://seditionstyle.ca" "/privacy" "apex-privacy"
+          probe_required "https://seditionstyle.ca" "/contact" "apex-contact"
 
           grep -Eiq 'SEDITION|Sedition' /tmp/sedition-live/apex-home.html
           grep -Eiq 'Confidentialité|Privacy|Privacidad' /tmp/sedition-live/apex-privacy.html
+          grep -Eiq 'traité côté serveur|processed server-side|procesa en el servidor' /tmp/sedition-live/apex-contact.html
 
           # Lovable hostname is diagnostic only; it is not the production acceptance authority.
           probe_optional "https://seditionstyleca.lovable.app" "/" "lovable-home"
