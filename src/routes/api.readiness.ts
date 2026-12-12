@@ -13,11 +13,16 @@ export const Route = createFileRoute("/api/readiness")({
         const hasServiceCredential = Boolean(process.env["SUPABASE_SERVICE_ROLE_KEY"]);
 
         if (!hasDatabaseOrigin || !hasServiceCredential) {
+          const missing = [
+            ...(!hasDatabaseOrigin ? ["SUPABASE_URL"] : []),
+            ...(!hasServiceCredential ? ["SUPABASE_SERVICE_ROLE_KEY"] : []),
+          ];
           return new Response(
             JSON.stringify({
               service: "sedition-music",
               ready: false,
               database: "not_configured",
+              missing,
             }),
             { status: 503, headers },
           );
