@@ -25,7 +25,7 @@ test("server validates consent and rejects malformed email", () => {
 });
 test("consent insert error is propagated", () => {
   assert.match(consent, /const \{ error \} = await db\.from\("consent_records"\)\.insert/);
-  assert.match(consent, /if \(error\) throw new Error/);
+  assert.match(consent, /if \(error\) throw error/);
 });
 test("newsletter does not claim success or collect information while unavailable", () => {
   assert.match(newsletter, /Newsletter signups are temporarily unavailable/);
@@ -35,4 +35,21 @@ test("consent precedes subscription upsert and error is checked", () => {
   assert.ok(server.indexOf("await TakatakIdentityService.recordConsent") >= 0);
   assert.ok(server.indexOf("await TakatakIdentityService.recordConsent") < server.indexOf('from("newsletter_subscriptions")'));
   assert.match(server, /if \(error\) throw error/);
+});
+
+const resolve = identity.slice(identity.indexOf("async resolvePerson"), identity.indexOf("async ensurePlatformUser"));
+const activity = identity.slice(identity.indexOf("async recordActivity"), identity.indexOf("async recordConsent"));
+const touchpoint = identity.slice(identity.indexOf("async recordMarketingTouchpoint"), identity.indexOf("async publishOutbox"));
+test("unverified email never links to an existing master person", () => {
+  assert.match(resolve, /An unverified email is not a deterministic identity key/);
+  assert.doesNotMatch(resolve, /\.select\("master_person_id"\)[\s\S]*?\.eq\("value_normalized", email\)/);
+});
+test("conflicting verified identity signals stop resolution", () => {
+  const conflict = resolve.slice(resolve.indexOf("if (unique.length > 1)"), resolve.indexOf("if (!personId) personId = await this.createPerson(input);"));
+  assert.match(conflict, /Conflicting verified identity signals require review/);
+});
+test("activity and marketing writes propagate persistence errors", () => {
+  assert.match(activity, /if \(activityError\) throw activityError/);
+  assert.match(activity, /if \(relationshipError\) throw relationshipError/);
+  assert.match(touchpoint, /if \(error\) throw error/);
 });
