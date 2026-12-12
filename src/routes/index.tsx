@@ -898,8 +898,7 @@ function JournalChapter() {
 /* ---------------------------- 13 — NEWSLETTER ---------------------------- */
 
 function Newsletter() {
-  const { t, lang } = useLang();
-  const [done, setDone] = useState(false);
+  const { lang } = useLang();
 
   return (
     <section className="film-grain border-t border-border px-4 py-16 lg:px-8 lg:py-24">
@@ -913,68 +912,13 @@ function Newsletter() {
           still.
         </h2>
 
-        <form
-          className="mt-12 grid max-w-3xl gap-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setDone(true);
-          }}
-        >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block">
-              <span className="eyebrow text-muted-foreground">{t("email")}</span>
-              <input
-                type="email"
-                required
-                className="mt-2 w-full border-b border-input bg-transparent py-3 text-sm outline-none focus:border-primary"
-              />
-            </label>
-            <label className="block">
-              <span className="eyebrow text-muted-foreground">{t("mobile")}</span>
-              <input
-                type="tel"
-                className="mt-2 w-full border-b border-input bg-transparent py-3 text-sm outline-none focus:border-primary"
-              />
-            </label>
-            <label className="block">
-              <span className="eyebrow text-muted-foreground">{t("country")}</span>
-              <input
-                type="text"
-                className="mt-2 w-full border-b border-input bg-transparent py-3 text-sm outline-none focus:border-primary"
-              />
-            </label>
-            <label className="block">
-              <span className="eyebrow text-muted-foreground">Langue / Language</span>
-              <input
-                readOnly
-                value={lang.toUpperCase()}
-                className="mt-2 w-full border-b border-input bg-transparent py-3 text-sm text-muted-foreground"
-              />
-            </label>
-          </div>
-          <label className="mt-4 flex items-start gap-3 text-sm text-muted-foreground">
-            <input type="checkbox" required className="mt-1 size-4 accent-[oklch(0.82_0.145_195)]" />
-            {t("consent_email")}
-          </label>
-          <label className="flex items-start gap-3 text-sm text-muted-foreground">
-            <input type="checkbox" className="mt-1 size-4 accent-[oklch(0.82_0.145_195)]" />
-            {t("consent_sms")}
-          </label>
-          <div className="mt-2 flex flex-wrap items-center gap-4">
-            <button type="submit" className="eyebrow bg-primary px-8 py-4 text-primary-foreground hover:bg-amber hover:text-amber-foreground">
-              {t("join_list")}
-            </button>
-            {done && (
-              <p role="status" className="text-sm text-amber">
-                {lang === "fr"
-                  ? "Inscription enregistrée localement — la connexion courriel sera activée à l'étape suivante."
-                  : lang === "es"
-                    ? "Registro guardado localmente — el envío de correo se activará en el siguiente paso."
-                    : "Saved locally — email delivery is enabled in the next step."}
-              </p>
-            )}
-          </div>
-        </form>
+        <p role="status" className="mt-12 max-w-3xl text-sm text-muted-foreground">
+          {lang === "fr"
+            ? "Les inscriptions à l’infolettre sont temporairement indisponibles. Aucune donnée n’est recueillie ici."
+            : lang === "es"
+              ? "Las suscripciones al boletín no están disponibles temporalmente. Aquí no se recopilan datos."
+              : "Newsletter signups are temporarily unavailable. No data is collected here."}
+        </p>
       </div>
     </section>
   );

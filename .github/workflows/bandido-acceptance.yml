@@ -1,0 +1,50 @@
+name: BANDIDO disposable acceptance
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [taktak/2026-12-12-bandido-integration]
+permissions:
+  contents: read
+jobs:
+  disposable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact checkout and static tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --version
+          node --test tests/acceptance/bandido.test.mjs tests/acceptance/bandido-handler.test.mjs
+          bash -n tests/acceptance/sql/run-disposable.sh
+          bash -n tests/acceptance/sql/bandido_concurrent.test.sh
+      - name: Locate runner PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          pg_bin="$(find /usr/lib/postgresql -path '*/bin/initdb' -type f | sort -V | tail -n 1)"
+          test -n "$pg_bin"
+          pg_bin="$(dirname "$pg_bin")"
+          "$pg_bin/postgres" --version
+          printf '%s\n' "$pg_bin" >> "$GITHUB_PATH"
+      - name: Run disposable socket-only suite in private network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent="$(readlink /proc/self/ns/net)"
+          sudo unshare --net -- bash -c '
+            set -euo pipefail
+            private="$(readlink /proc/self/ns/net)"
+            test "$private" != "$1"
+            cd "$4"
+            exec runuser -u "$2" -- env -i HOME="$5" PATH="$3" LANG=C BANDIDO_PARENT_NET="$1" BANDIDO_PRIVATE_NET="$private" bash tests/acceptance/sql/run-disposable.sh
+          ' _ "$parent" "$(id -un)" "$PATH" "$GITHUB_WORKSPACE" "$HOME"
