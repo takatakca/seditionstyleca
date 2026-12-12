@@ -134,7 +134,7 @@ export const TakatakIdentityService = {
 
     // Attach identity keys + contact points (idempotent).
     if (input.authUserId) {
-      await db
+      const { error: subjectKeyError } = await db
         .from("identity_keys")
         .upsert(
           {
@@ -146,9 +146,10 @@ export const TakatakIdentityService = {
           },
           { onConflict: "identity_type,normalized_value" },
         );
+      if (subjectKeyError) throw subjectKeyError;
     }
     if (email) {
-      await db.from("person_contact_points").upsert(
+      const { error: emailContactError } = await db.from("person_contact_points").upsert(
         {
           master_person_id: personId,
           type: "email",
@@ -160,8 +161,9 @@ export const TakatakIdentityService = {
         },
         { onConflict: "master_person_id,type,value_normalized" },
       );
+      if (emailContactError) throw emailContactError;
       if (input.emailVerified) {
-        await db.from("identity_keys").upsert(
+        const { error: emailKeyError } = await db.from("identity_keys").upsert(
           {
             master_person_id: personId,
             identity_type: "verified_email",
@@ -171,10 +173,11 @@ export const TakatakIdentityService = {
           },
           { onConflict: "identity_type,normalized_value" },
         );
+        if (emailKeyError) throw emailKeyError;
       }
     }
     if (phone) {
-      await db.from("person_contact_points").upsert(
+      const { error: phoneContactError } = await db.from("person_contact_points").upsert(
         {
           master_person_id: personId,
           type: "phone",
@@ -184,8 +187,9 @@ export const TakatakIdentityService = {
         },
         { onConflict: "master_person_id,type,value_normalized" },
       );
+      if (phoneContactError) throw phoneContactError;
       if (input.phoneVerified) {
-        await db.from("identity_keys").upsert(
+        const { error: phoneKeyError } = await db.from("identity_keys").upsert(
           {
             master_person_id: personId,
             identity_type: "verified_phone",
@@ -195,10 +199,11 @@ export const TakatakIdentityService = {
           },
           { onConflict: "identity_type,normalized_value" },
         );
+        if (phoneKeyError) throw phoneKeyError;
       }
     }
 
-    await db
+    const { error: personUpdateError } = await db
       .from("master_people")
       .update({
         last_seen_at: new Date().toISOString(),
@@ -206,13 +211,14 @@ export const TakatakIdentityService = {
         ...(input.preferredLanguage ? { preferred_language: input.preferredLanguage } : {}),
       })
       .eq("id", personId);
+    if (personUpdateError) throw personUpdateError;
 
     return personId;
   },
 
   async ensurePlatformUser(authUserId: string, masterPersonId: string, preferredLanguage?: string | null) {
     const db = await admin();
-    await db.from("platform_users").upsert(
+    const { error } = await db.from("platform_users").upsert(
       {
         auth_user_id: authUserId,
         master_person_id: masterPersonId,
@@ -221,6 +227,7 @@ export const TakatakIdentityService = {
       },
       { onConflict: "auth_user_id" },
     );
+    if (error) throw error;
   },
 
   async ensureBrandRelationship(
@@ -388,7 +395,7 @@ export const TakatakIdentityService = {
     idempotencyKey?: string | null;
   }) {
     const db = await admin();
-    await db
+    const { error } = await db
       .from("integration_outbox_events")
       .upsert(
         {
@@ -402,6 +409,7 @@ export const TakatakIdentityService = {
         },
         { onConflict: "idempotency_key", ignoreDuplicates: true },
       );
+    if (error) throw error;
   },
 
   async audit(params: {
@@ -414,7 +422,7 @@ export const TakatakIdentityService = {
     metadata?: Record<string, unknown>;
   }) {
     const db = await admin();
-    await db.from("audit_events").insert({
+    const { error } = await db.from("audit_events").insert({
       actor_user_id: params.actorUserId ?? null,
       brand_id: params.brandId ?? null,
       company_id: params.companyId ?? null,
@@ -423,12 +431,14 @@ export const TakatakIdentityService = {
       entity_id: params.entityId ?? null,
       metadata: params.metadata ?? {},
     });
+    if (error) throw error;
   },
 
   async assignRole(userId: string, role: string, scopeType: string, scopeId: string | null) {
     const db = await admin();
-    await db
+    const { error } = await db
       .from("role_assignments")
       .upsert({ user_id: userId, role, scope_type: scopeType, scope_id: scopeId }, { onConflict: "user_id,role,scope_type,scope_id", ignoreDuplicates: true });
+    if (error) throw error;
   },
 };
