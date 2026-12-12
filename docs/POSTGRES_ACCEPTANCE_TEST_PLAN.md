@@ -1,6 +1,6 @@
 # BANDIDO PostgreSQL acceptance — isolated only
 
-This suite is for a disposable PostgreSQL 17 database created locally inside a private network namespace. It never accepts an external database URL, does not contact SMTP, and must not run against production. The two existing Supabase migrations are applied to a clean local database, followed by the offline candidate SQL file. The candidate is not a production migration.
+This suite is for a disposable PostgreSQL 17 database created locally inside a private network namespace. It never accepts an external database URL, does not contact SMTP, and must not run against production. The two existing Supabase migrations are applied to a clean local database, followed by the actual BANDIDO production migration. The isolated runner applies the exact migration file that will be used in Supabase.
 
 ## Scenarios
 
@@ -27,6 +27,6 @@ The branch-only GitHub workflow installs PostgreSQL 17 from the official PGDG re
 
 ## Status
 
-Candidate and tests are prepared on an isolated branch. No PostgreSQL 17 execution has been claimed until the new GitHub Actions run completes. Candidate SQL is not yet a production migration and is not integrated into the live server handler. Production DB access is currently denied, and the SEDITION Supabase project is not visible to the connected account.
+The actual migration file is prepared on an isolated branch and will be revalidated by the branch-only GitHub Actions workflow. The atomic RPC still needs to be integrated into the live server handler. Production DB access is currently denied, and the SEDITION Supabase project is not visible to the connected account. Production DB access is currently denied, and the SEDITION Supabase project is not visible to the connected account.
 
 — Taktak / ChatGPT (text attribution; not a cryptographic signature)
