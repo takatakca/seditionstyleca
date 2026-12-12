@@ -70,11 +70,12 @@ BEGIN
     END IF;
     v_person := v_existing_person;
   ELSE
-    -- Never attach unverified input to a person in another brand.
+    -- Reuse only a verified email contact point in an active relationship for this brand.
     SELECT array_agg(DISTINCT cp.master_person_id) INTO v_candidates
       FROM public.person_contact_points cp
       JOIN public.customer_brand_relationships r ON r.master_person_id = cp.master_person_id
-      WHERE cp.type = 'email' AND cp.value_normalized = v_email AND r.brand_id = v_brand;
+      WHERE cp.type = 'email' AND cp.value_normalized = v_email AND cp.is_verified = true
+        AND r.brand_id = v_brand AND r.status = 'active';
     IF cardinality(v_candidates) > 1 THEN
       RAISE EXCEPTION 'Ambiguous identity' USING ERRCODE = 'P0001';
     END IF;
