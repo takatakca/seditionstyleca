@@ -12,6 +12,7 @@
  */
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 
 export const SEDITION_BRAND_SLUG = "sedition-music";
 
@@ -24,7 +25,7 @@ export function normalizePhone(value: string): string {
   return digits.startsWith("+") ? digits : `+${digits}`;
 }
 
-type Admin = SupabaseClient<any, "public", any>;
+type Admin = SupabaseClient<Database>;
 
 async function admin(): Promise<Admin> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
