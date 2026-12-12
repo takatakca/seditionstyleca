@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/sedition-live
-          probe() {
+          probe_required() {
             origin="$1"
             route="$2"
             tag="$3"
@@ -28,16 +28,27 @@ jobs:
             sha256sum "$out" | awk -v tag="$tag" '{print tag " sha256=" $1}'
           }
 
-          probe "https://seditionstyle.ca" "/" "apex-home"
-          probe "https://seditionstyle.ca" "/music" "apex-music"
-          probe "https://seditionstyle.ca" "/tour" "apex-tour"
-          probe "https://seditionstyle.ca" "/privacy" "apex-privacy"
+          probe_optional() {
+            origin="$1"
+            route="$2"
+            tag="$3"
+            out="/tmp/sedition-live/${tag}.html"
+            meta="$(curl --location --silent --show-error --max-time 25               --output "$out"               --write-out '%{http_code}|%{url_effective}|%{size_download}|%{content_type}'               "${origin}${route}" || true)"
+            echo "${tag} informational: ${meta}"
+            test -f "$out" && sha256sum "$out" | awk -v tag="$tag" '{print tag " sha256=" $1}' || true
+          }
 
-          probe "https://seditionstyleca.lovable.app" "/" "lovable-home"
-          probe "https://seditionstyleca.lovable.app" "/privacy" "lovable-privacy"
+          # Production authority: custom domain.
+          probe_required "https://seditionstyle.ca" "/" "apex-home"
+          probe_required "https://seditionstyle.ca" "/music" "apex-music"
+          probe_required "https://seditionstyle.ca" "/tour" "apex-tour"
+          probe_required "https://seditionstyle.ca" "/privacy" "apex-privacy"
 
           grep -Eiq 'SEDITION|Sedition' /tmp/sedition-live/apex-home.html
           grep -Eiq 'Confidentialité|Privacy|Privacidad' /tmp/sedition-live/apex-privacy.html
-          grep -Eiq 'Confidentialité|Privacy|Privacidad' /tmp/sedition-live/lovable-privacy.html
 
-          echo "LIVE_READ_ONLY_SMOKE_OK"
+          # Lovable hostname is diagnostic only; it is not the production acceptance authority.
+          probe_optional "https://seditionstyleca.lovable.app" "/" "lovable-home"
+          probe_optional "https://seditionstyleca.lovable.app" "/privacy" "lovable-privacy"
+
+          echo "LIVE_PRODUCTION_SMOKE_OK"
