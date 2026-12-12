@@ -4,15 +4,15 @@
 BEGIN;
 DO $$
 BEGIN
- IF EXISTS (SELECT 1 FROM public.brands WHERE slug = 'sedition-music') THEN
-  RAISE EXCEPTION 'Expected empty disposable fixture database';
+ IF (SELECT count(*) FROM public.brands WHERE slug = 'sedition-music') <> 1
+    OR EXISTS (SELECT 1 FROM public.master_people)
+    OR EXISTS (SELECT 1 FROM public.newsletter_subscriptions)
+    OR EXISTS (SELECT 1 FROM public.bandido_signup_requests) THEN
+  RAISE EXCEPTION 'Expected disposable schema with seeded brand and no customers';
  END IF;
 END $$;
-INSERT INTO public.companies(id,name) VALUES ('10000000-0000-4000-8000-000000000001','Synthetic test');
-INSERT INTO public.brands(id,company_id,name,slug,vertical)
- VALUES ('20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','Synthetic','sedition-music','music');
 INSERT INTO public.brand_sites(brand_id,name,domain)
- VALUES ('20000000-0000-4000-8000-000000000001','Synthetic','seditionstyle.ca');
+ SELECT id,'Synthetic','seditionstyle.ca' FROM public.brands WHERE slug='sedition-music';
 CREATE FUNCTION pg_temp.assert_true(p boolean, msg text) RETURNS void LANGUAGE plpgsql AS $$
 BEGIN IF p IS DISTINCT FROM true THEN RAISE EXCEPTION 'FAIL: %',msg; END IF; END $$;
 
@@ -94,14 +94,43 @@ END $$;
 SELECT pg_temp.assert_true((SELECT count(*)=3 FROM public.consent_records),'no new consent after withdrawal');
 \echo PASS scenario 7
 RESET ROLE;
--- 8 partial: ACL/RLS; authorized brand staff fixture belongs in separate harness.
+-- 8: ACL and real roles, synthetic JWT subject (auth.uid fixture).
 SELECT pg_temp.assert_true(NOT has_function_privilege('anon','public.bandido_signup_atomic(uuid,text,text,boolean)','EXECUTE'),'anon rpc denied');
 SELECT pg_temp.assert_true(NOT has_function_privilege('authenticated','public.bandido_signup_atomic(uuid,text,text,boolean)','EXECUTE'),'auth rpc denied');
 SELECT pg_temp.assert_true(NOT has_table_privilege('anon','public.bandido_signup_requests','SELECT'),'anon receipts denied');
 SELECT pg_temp.assert_true(NOT has_table_privilege('authenticated','public.bandido_signup_requests','SELECT'),'auth receipts denied');
+SELECT pg_temp.assert_true(NOT has_table_privilege('anon','public.newsletter_subscriptions','SELECT'),'anon subscriptions denied');
+INSERT INTO public.brands(company_id,name,slug,vertical)
+ SELECT company_id,'Other synthetic brand','other-fixture','music' FROM public.brands WHERE slug='sedition-music';
+INSERT INTO public.newsletter_subscriptions(brand_id,email_normalized)
+ SELECT id,'other@invalid.test' FROM public.brands WHERE slug='other-fixture';
+INSERT INTO public.role_assignments(user_id,role,scope_type,scope_id)
+ SELECT '40000000-0000-4000-8000-000000000001','marketing_manager','brand',id FROM public.brands WHERE slug='sedition-music';
 SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','40000000-0000-4000-8000-000000000002',true);
 SELECT pg_temp.assert_true((SELECT count(*)=0 FROM public.newsletter_subscriptions),'unrelated authenticated cannot read');
+SELECT set_config('request.jwt.claim.sub','40000000-0000-4000-8000-000000000001',true);
+SELECT pg_temp.assert_true((SELECT count(*)=1 FROM public.newsletter_subscriptions WHERE email_normalized='example@invalid.test'),'authorized staff can read own brand');
+SELECT pg_temp.assert_true((SELECT count(*)=0 FROM public.newsletter_subscriptions WHERE email_normalized='other@invalid.test'),'other brand hidden');
+DO $$ BEGIN
+ BEGIN
+  UPDATE public.newsletter_subscriptions SET status='subscribed';
+  RAISE EXCEPTION 'authenticated write was allowed';
+ EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END $$;
 RESET ROLE;
-\echo PARTIAL scenario 8: authorized staff and write attempts pending
+SET LOCAL ROLE anon;
+DO $$ BEGIN
+ BEGIN
+  PERFORM 1 FROM public.newsletter_subscriptions;
+  RAISE EXCEPTION 'anonymous read was allowed';
+ EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN
+  PERFORM public.bandido_signup_atomic('30000000-0000-4000-8000-000000000008','anon@invalid.test','fr',true);
+  RAISE EXCEPTION 'anonymous RPC was allowed';
+ EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END $$;
+RESET ROLE;
+\echo PASS scenario 8
 ROLLBACK;
-\echo Sequential harness complete; scenarios 5,6,8 full,9 handler,10 isolation require additional harness.
+\echo Sequential harness complete; concurrency, lost response, handler and isolation checked separately.
