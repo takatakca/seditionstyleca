@@ -84,7 +84,6 @@ export function BandidoPopup() {
 
   // Decide once on landing: never show again after a signup or a dismissal.
   useEffect(() => {
-    let timer: number | undefined;
     try {
       if (window.localStorage.getItem(SIGNUP_KEY) || window.localStorage.getItem(DISMISSED_KEY)) {
         return;
@@ -92,7 +91,7 @@ export function BandidoPopup() {
     } catch {
       // Storage unavailable (private mode): still show the popup once.
     }
-    timer = window.setTimeout(() => setOpen(true), 700);
+    const timer = window.setTimeout(() => setOpen(true), 700);
     return () => window.clearTimeout(timer);
   }, []);
 
