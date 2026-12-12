@@ -47,7 +47,20 @@ jobs:
 
           grep -Eiq 'SEDITION|Sedition' /tmp/sedition-live/apex-home.html
           grep -Eiq 'Confidentialité|Privacy|Privacidad' /tmp/sedition-live/apex-privacy.html
-          grep -Eiq 'traité côté serveur|processed server-side|procesa en el servidor' /tmp/sedition-live/apex-contact.html
+
+          # Lovable publication may trail GitHub main. Wait for the contact copy
+          # introduced by the current release before evaluating backend readiness.
+          contact_ready=false
+          for attempt in {1..60}; do
+            contact_code="$(curl --location --silent --show-error --max-time 20               --output /tmp/sedition-live/apex-contact.html               --write-out '%{http_code}'               https://seditionstyle.ca/contact || true)"
+            if [ "$contact_code" = "200" ] && grep -Eiq 'traité côté serveur|processed server-side|procesa en el servidor' /tmp/sedition-live/apex-contact.html; then
+              contact_ready=true
+              break
+            fi
+            sleep 3
+          done
+          echo "apex-contact-current-release: $contact_ready"
+          test "$contact_ready" = "true"
 
           readiness_code=""
           for attempt in {1..20}; do
