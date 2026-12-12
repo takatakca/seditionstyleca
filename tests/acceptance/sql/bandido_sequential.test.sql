@@ -180,6 +180,19 @@ SET LOCAL ROLE service_role;
 SELECT public.bandido_signup_atomic('30000000-0000-4000-8000-00000000000f','shared@invalid.test','en',true);
 SELECT public.bandido_test_assert_true((SELECT count(DISTINCT master_person_id)=2 FROM public.person_contact_points WHERE value_normalized='shared@invalid.test'),'cross-brand unverified email stays separate');
 RESET ROLE;
+WITH person AS (
+ INSERT INTO public.master_people(preferred_language) VALUES('en') RETURNING id
+), contact AS (
+ INSERT INTO public.person_contact_points(master_person_id,type,value_normalized,value_display,is_verified)
+ SELECT id,'email','same-brand@invalid.test','same-brand@invalid.test',false FROM person RETURNING master_person_id
+)
+INSERT INTO public.customer_brand_relationships(master_person_id,brand_id,relationship_type,first_source,last_source)
+ SELECT contact.master_person_id,b.id,'fan','fixture','fixture'
+ FROM contact CROSS JOIN public.brands b WHERE b.slug='sedition-music';
+SET LOCAL ROLE service_role;
+SELECT public.bandido_signup_atomic('30000000-0000-4000-8000-000000000011','same-brand@invalid.test','en',true);
+SELECT public.bandido_test_assert_true((SELECT count(DISTINCT master_person_id)=2 FROM public.person_contact_points WHERE value_normalized='same-brand@invalid.test'),'same-brand unverified email stays separate');
+RESET ROLE;
 INSERT INTO public.newsletter_subscriptions(brand_id,email_normalized,status)
  SELECT id,'other@invalid.test','subscribed' FROM public.brands WHERE slug='other-fixture';
 INSERT INTO public.role_assignments(user_id,role,scope_type,scope_id)
