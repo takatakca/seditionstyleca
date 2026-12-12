@@ -94,6 +94,46 @@ export type Database = {
         }
         Relationships: []
       }
+      bandido_signup_requests: {
+        Row: {
+          brand_id: string
+          created_at: string
+          lang: string
+          request_id: string
+          subscription_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          lang: string
+          request_id: string
+          subscription_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          lang?: string
+          request_id?: string
+          subscription_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bandido_signup_requests_brand_id_fkey"
+            columns: ["brand_id"]
+            isOneToOne: false
+            referencedRelation: "brands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bandido_signup_requests_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "newsletter_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       brand_customer_profiles: {
         Row: {
           brand_id: string
@@ -2390,6 +2430,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      bandido_signup_atomic: {
+        Args: {
+          p_consent: boolean
+          p_email: string
+          p_lang: string
+          p_request_id: string
+        }
+        Returns: Json
+      }
       can_edit_brand_content: {
         Args: { _brand_id: string; _user_id: string }
         Returns: boolean
