@@ -22,7 +22,10 @@ const smallLinks = [
 ] as const;
 
 const legal = [
-  { fr: "Confidentialité", en: "Privacy", es: "Privacidad" },
+  { to: "/privacy", label: { fr: "Confidentialité", en: "Privacy", es: "Privacidad" } },
+] as const;
+
+const legalPending = [
   { fr: "Conditions", en: "Terms", es: "Términos" },
   { fr: "Livraison", en: "Shipping", es: "Envíos" },
   { fr: "Retours", en: "Returns", es: "Devoluciones" },
@@ -110,6 +113,13 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-5 border-t border-border pt-6 lg:flex-row lg:items-center lg:justify-between">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {legal.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="text-xs text-muted-foreground hover:text-primary">
+                  {tr(l.label)}
+                </Link>
+              </li>
+            ))}
+            {legalPending.map((l) => (
               <li key={l.en}>
                 <span className="text-xs text-muted-foreground">{tr(l)}</span>
               </li>
