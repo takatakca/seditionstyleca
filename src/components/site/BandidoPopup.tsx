@@ -48,14 +48,14 @@ const copy = {
     es: "Disponible el 15.12.2026",
   },
   follow: {
-    fr: "Suis la sortie de BANDIDO : laisse ton courriel et on t'envoie le lien dès qu'elle sort.",
-    en: "Follow the BANDIDO release: drop your email and we'll send you the link the moment it's out.",
-    es: "Sigue el lanzamiento de BANDIDO: deja tu correo y te enviamos el enlace en cuanto salga.",
+    fr: "Suis la sortie de BANDIDO : laisse ton courriel pour t'inscrire aux nouvelles de sortie.",
+    en: "Follow the BANDIDO release: leave your email to register for release updates.",
+    es: "Sigue el lanzamiento de BANDIDO: deja tu correo para registrarte a las novedades del lanzamiento.",
   },
   done: {
-    fr: "C'est noté ! On t'envoie le lien de BANDIDO dès la sortie, le 15.12.2026.",
-    en: "You're in! We'll send you the BANDIDO link the moment it's out, on 15.12.2026.",
-    es: "¡Ya estás dentro! Te enviamos el enlace de BANDIDO en cuanto salga, el 15.12.2026.",
+    fr: "C'est noté ! Ton inscription est enregistrée. Le lien de BANDIDO sera publié ici dès sa sortie, le 15.12.2026.",
+    en: "You're registered! The BANDIDO link will be posted here when it releases on 15.12.2026.",
+    es: "¡Listo! Tu registro quedó guardado. El enlace de BANDIDO se publicará aquí cuando salga, el 15.12.2026.",
   },
   sending: {
     fr: "Envoi…",
@@ -81,6 +81,7 @@ export function BandidoPopup() {
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [requestId, setRequestId] = useState<string | null>(null);
 
   // Decide once on landing: never show again after a signup or a dismissal.
   useEffect(() => {
@@ -126,8 +127,10 @@ export function BandidoPopup() {
     if (sending) return;
     setSending(true);
     setFailed(false);
+    const activeRequestId = requestId ?? window.crypto.randomUUID();
+    setRequestId(activeRequestId);
     try {
-      await subscribeBandido({ data: { email: email.trim(), lang, consent: true } });
+      await subscribeBandido({ data: { email: email.trim(), lang, consent: true, requestId: activeRequestId } });
     } catch {
       // Server capture failed: keep the popup open and say so — never
       // confirm a signup that was not recorded.
@@ -141,6 +144,7 @@ export function BandidoPopup() {
       // Storage unavailable: the signup is recorded server-side regardless.
     }
     setSending(false);
+    setRequestId(null);
     setDone(true);
   };
 
@@ -207,7 +211,7 @@ export function BandidoPopup() {
               <button
                 key={l}
                 type="button"
-                onClick={() => setLang(l)}
+                onClick={() => { setLang(l); setRequestId(null); }}
                 aria-pressed={lang === l}
                 className={cn(
                   "eyebrow rounded-sm px-2 py-1 transition-colors",
@@ -236,7 +240,7 @@ export function BandidoPopup() {
                       type="email"
                       required
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
+                      onChange={(e) => { setEmail(e.target.value); setRequestId(null); }}
                       placeholder={t("email")}
                       className="w-full border-b border-input bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground focus:border-primary"
                     />
