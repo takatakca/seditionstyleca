@@ -59,7 +59,8 @@ function ContactPage() {
             setSending(true);
             setFailed(false);
             setSent(false);
-            const form = new FormData(e.currentTarget);
+            const formElement = e.currentTarget;
+            const form = new FormData(formElement);
             const attendanceRaw = String(form.get("attendance") ?? "").trim();
             try {
               await submitContactRequest({
@@ -78,7 +79,7 @@ function ContactPage() {
                   website: String(form.get("website") ?? ""),
                 },
               });
-              e.currentTarget.reset();
+              formElement.reset();
               setSent(true);
             } catch {
               setFailed(true);
