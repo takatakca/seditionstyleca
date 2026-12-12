@@ -9,6 +9,7 @@ on:
       - "supabase/migrations/**"
       - "src/components/site/BandidoPopup.tsx"
       - "src/routes/index.tsx"
+      - "src/lib/takatak/**"
 permissions:
   contents: read
 jobs:
