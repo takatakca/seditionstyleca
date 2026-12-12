@@ -6,6 +6,7 @@ const popup = read("src/components/site/BandidoPopup.tsx");
 const server = read("src/lib/takatak/bandido.functions.ts");
 const identity = read("src/lib/takatak/identity.server.ts");
 const home = read("src/routes/index.tsx");
+const types = read("src/integrations/supabase/types.ts");
 const submit = popup.slice(popup.indexOf("const submit = async"), popup.indexOf("if (!open) return null"));
 const consent = identity.slice(identity.indexOf("async recordConsent("), identity.indexOf("async recordMarketingTouchpoint("));
 const newsletter = home.slice(home.indexOf("function Newsletter()"));
@@ -31,10 +32,20 @@ test("newsletter does not claim success or collect information while unavailable
   assert.match(newsletter, /Newsletter signups are temporarily unavailable/);
   assert.doesNotMatch(newsletter, /<form|<input|setDone\(|Saved locally/);
 });
-test("consent precedes subscription upsert and error is checked", () => {
-  assert.ok(server.indexOf("await TakatakIdentityService.recordConsent") >= 0);
-  assert.ok(server.indexOf("await TakatakIdentityService.recordConsent") < server.indexOf('from("newsletter_subscriptions")'));
+test("server uses the typed atomic idempotent signup RPC only", () => {
+  assert.match(server, /requestId: string/);
+  assert.match(server, /UUID_RE\.test\(requestId\)/);
+  assert.match(server, /supabaseAdmin\.rpc\("bandido_signup_atomic"/);
+  assert.match(server, /p_request_id: data\.requestId/);
   assert.match(server, /if \(error\) throw error/);
+  assert.doesNotMatch(server, /TakatakIdentityService|newsletter_subscriptions/);
+  assert.match(types, /bandido_signup_atomic:/);
+});
+test("popup uses an ephemeral idempotency key and does not promise an unsent email", () => {
+  assert.match(submit, /window\.crypto\.randomUUID\(\)/);
+  assert.match(submit, /requestId: activeRequestId/);
+  assert.doesNotMatch(submit, /sessionStorage|JSON\.stringify/);
+  assert.doesNotMatch(popup, /we'll send you the link|on t'envoie le lien|te enviamos el enlace/i);
 });
 
 const resolve = identity.slice(identity.indexOf("async resolvePerson"), identity.indexOf("async ensurePlatformUser"));
