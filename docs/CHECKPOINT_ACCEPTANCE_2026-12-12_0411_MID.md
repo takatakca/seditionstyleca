@@ -1,0 +1,3 @@
+# SEDITION MUSIC — continuation checkpoint (mid)
+2026-12-12. Re-read baseline 0f09e54c; main f8aca879, acceptance nine commits ahead at start. Node v22.16.0: node --test tests/acceptance/bandido.test.mjs returned 6 PASS / 0 FAIL using hash-matched test and server files plus exact relevant source excerpts. All six assertions independently passed against full files retrieved from GitHub at that SHA. Full checkout unavailable: github.com DNS resolution failed; no PostgreSQL server/client or Supabase CLI installed. No push or PR Actions runs returned for baseline. Public hosts inaccessible to web reader. No production changes. Next: offline SQL candidate and test harness, then final checkpoint.
+— Taktak / ChatGPT (text attribution)
