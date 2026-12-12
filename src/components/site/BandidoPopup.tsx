@@ -84,6 +84,7 @@ export function BandidoPopup() {
 
   // Decide once on landing: never show again after a signup or a dismissal.
   useEffect(() => {
+    let timer: number | undefined;
     try {
       if (window.localStorage.getItem(SIGNUP_KEY) || window.localStorage.getItem(DISMISSED_KEY)) {
         return;
@@ -91,7 +92,7 @@ export function BandidoPopup() {
     } catch {
       // Storage unavailable (private mode): still show the popup once.
     }
-    const timer = window.setTimeout(() => setOpen(true), 700);
+    timer = window.setTimeout(() => setOpen(true), 700);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -135,10 +136,7 @@ export function BandidoPopup() {
       return;
     }
     try {
-      window.localStorage.setItem(
-        SIGNUP_KEY,
-        JSON.stringify({ email: email.trim(), lang, at: new Date().toISOString() }),
-      );
+      window.localStorage.setItem(SIGNUP_KEY, "1");
     } catch {
       // Storage unavailable: the signup is recorded server-side regardless.
     }
