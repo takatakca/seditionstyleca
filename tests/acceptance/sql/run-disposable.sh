@@ -13,8 +13,10 @@ if [[ "$(readlink /proc/self/ns/net)" != "${BANDIDO_PRIVATE_NET:-}" ]]; then
 fi
 [[ -n "${BANDIDO_PARENT_NET:-}" && "$BANDIDO_PRIVATE_NET" != "$BANDIDO_PARENT_NET" ]]
 # Fail closed if the namespace has a non-loopback interface or a route.
-[[ "$(ls /sys/class/net)" == lo ]]
+# /sys may still reflect the parent's mount namespace. /proc/net is per-network namespace.
+[[ "$(awk -F: 'NR>2 {gsub(/[[:space:]]/,"",$1); print $1}' /proc/net/dev)" == lo ]]
 [[ "$(awk 'NR>1 {n++} END {print n+0}' /proc/net/route)" == 0 ]]
+[[ "$(awk '$NF != "lo" {n++} END {print n+0}' /proc/net/ipv6_route)" == 0 ]]
 root="$(mktemp -d)"
 trap 'pg_ctl -D "$root/data" -m immediate stop >/dev/null 2>&1 || true; rm -rf -- "$root"' EXIT
 mkdir "$root/socket"
@@ -39,7 +41,9 @@ bash tests/acceptance/sql/bandido_concurrent.test.sh
 node --test tests/acceptance/bandido-handler.test.mjs
 # No external delivery infrastructure is started; verify no TCP database listener.
 [[ "$(psql -X -At -v ON_ERROR_STOP=1 -c 'show listen_addresses')" == "" ]]
-[[ "$(ls /sys/class/net)" == lo ]]
+# /sys may still reflect the parent's mount namespace. /proc/net is per-network namespace.
+[[ "$(awk -F: 'NR>2 {gsub(/[[:space:]]/,"",$1); print $1}' /proc/net/dev)" == lo ]]
 [[ "$(awk 'NR>1 {n++} END {print n+0}' /proc/net/route)" == 0 ]]
+[[ "$(awk '$NF != "lo" {n++} END {print n+0}' /proc/net/ipv6_route)" == 0 ]]
 echo 'PASS scenario 10: network namespace isolated; socket-only database; mock handler'
 echo 'Disposable harness complete; production certification not implied.'
