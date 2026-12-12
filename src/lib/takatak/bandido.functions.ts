@@ -1,13 +1,9 @@
 /**
- * BANDIDO launch popup — server-side email capture.
+ * BANDIDO launch popup — server-side, atomic signup capture.
  *
- * The popup used to save signups to localStorage only, so every address was
- * lost with the visitor's browser. This server function records the signup
- * in the TAKATAK master identity system (master_people + brand relationship
- * + append-only consent record) and in newsletter_subscriptions — the list
- * the admin newsletter page reads. All writes go through the service role:
- * the inbound tables are staff-read only (see the migrations: "writes go
- * through server functions").
+ * A single service-role RPC commits the brand-scoped consent, identity,
+ * subscription, activity, marketing touchpoint and idempotency receipt in
+ * one PostgreSQL transaction. No mail is sent by this function.
  */
 
 import { createServerFn } from "@tanstack/react-start";
@@ -15,10 +11,12 @@ import { createServerFn } from "@tanstack/react-start";
 export type BandidoSignupInput = {
   email: string;
   lang: "fr" | "en" | "es";
-  consent: boolean;
+  consent: true;
+  requestId: string;
 };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const LANGS = ["fr", "en", "es"] as const;
 
 function validateInput(raw: unknown): BandidoSignupInput {
@@ -27,80 +25,47 @@ function validateInput(raw: unknown): BandidoSignupInput {
   if (!EMAIL_RE.test(email) || email.length > 254) {
     throw new Error("Invalid email address.");
   }
-  const lang = LANGS.includes(data["lang"] as (typeof LANGS)[number])
-    ? (data["lang"] as BandidoSignupInput["lang"])
-    : "fr";
+
+  const lang = data["lang"];
+  if (typeof lang !== "string" || !LANGS.includes(lang as (typeof LANGS)[number])) {
+    throw new Error("Invalid language.");
+  }
+
+  const requestId = typeof data["requestId"] === "string" ? data["requestId"].trim() : "";
+  if (!UUID_RE.test(requestId)) {
+    throw new Error("Invalid signup request identifier.");
+  }
+
   if (data["consent"] !== true) {
     throw new Error("Email consent is required.");
   }
-  return { email, lang, consent: true };
+
+  return {
+    email,
+    lang: lang as BandidoSignupInput["lang"],
+    consent: true,
+    requestId,
+  };
 }
 
 export const subscribeBandido = createServerFn({ method: "POST" })
   .inputValidator(validateInput)
   .handler(async ({ data }) => {
-    // Server-only modules are imported inside the handler so nothing from
-    // them can leak into the client bundle.
-    const { TakatakIdentityService, normalizeEmail } = await import("./identity.server");
+    // Server-only client; no identity or database credentials enter the browser bundle.
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-    const brand = await TakatakIdentityService.getBrand();
-    const siteId = await TakatakIdentityService.getSiteId(brand.id);
-
-    const masterPersonId = await TakatakIdentityService.resolvePerson({
-      email: data.email,
-      preferredLanguage: data.lang,
-      source: "bandido_popup",
+    const { data: rpcData, error } = await supabaseAdmin.rpc("bandido_signup_atomic", {
+      p_request_id: data.requestId,
+      p_email: data.email,
+      p_lang: data.lang,
+      p_consent: data.consent,
     });
 
-    await TakatakIdentityService.ensureBrandRelationship(masterPersonId, brand.id, {
-      relationshipType: "fan",
-      source: "bandido_popup",
-    });
-
-    await TakatakIdentityService.recordConsent({
-      masterPersonId,
-      scope: "brand",
-      purpose: "bandido_release_email",
-      channel: "email",
-      status: "granted",
-      brandId: brand.id,
-      companyId: brand.company_id,
-      siteId,
-      source: "bandido_popup",
-    });
-
-    const { error } = await supabaseAdmin.from("newsletter_subscriptions").upsert(
-      {
-        brand_id: brand.id,
-        master_person_id: masterPersonId,
-        email_normalized: normalizeEmail(data.email),
-        status: "subscribed",
-        source: "bandido_popup",
-      },
-      { onConflict: "brand_id,email_normalized" },
-    );
     if (error) throw error;
 
-    await TakatakIdentityService.recordActivity({
-      masterPersonId,
-      brandId: brand.id,
-      siteId,
-      eventType: "bandido_signup",
-      source: "bandido_popup",
-      channel: "web",
-      metadata: { lang: data.lang, release: "bandido_2026-12-15" },
-    });
+    const result = rpcData as { ok?: boolean; replayed?: boolean } | null;
+    if (!result || result.ok !== true) {
+      throw new Error("BANDIDO signup was not confirmed.");
+    }
 
-    await TakatakIdentityService.recordMarketingTouchpoint({
-      masterPersonId,
-      brandId: brand.id,
-      siteId,
-      source: "bandido_popup",
-      medium: "popup",
-      content: "bandido_launch_2026-12-15",
-      landingPage: "/",
-    });
-
-    return { ok: true as const };
+    return { ok: true as const, replayed: result.replayed === true };
   });
