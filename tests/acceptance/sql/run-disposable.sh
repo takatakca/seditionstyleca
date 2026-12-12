@@ -35,7 +35,7 @@ GRANT USAGE ON SCHEMA auth TO anon, authenticated, service_role;
 SQL
 psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20260811055552_0cd2c923-d31b-4930-b4d4-0c25c0f96de7.sql
 psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20260811055726_43f93a9d-d231-4e8a-af81-4052a8b4a486.sql
-psql -X -v ON_ERROR_STOP=1 -f tests/acceptance/sql/bandido_atomic_candidate.sql
+psql -X -v ON_ERROR_STOP=1 -f supabase/migrations/20261212221000_bandido_atomic_signup.sql
 psql -X -v ON_ERROR_STOP=1 -f tests/acceptance/sql/bandido_sequential.test.sql
 bash tests/acceptance/sql/bandido_concurrent.test.sh
 node --test tests/acceptance/bandido-handler.test.mjs
