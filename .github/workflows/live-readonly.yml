@@ -49,6 +49,20 @@ jobs:
           grep -Eiq 'Confidentialité|Privacy|Privacidad' /tmp/sedition-live/apex-privacy.html
           grep -Eiq 'traité côté serveur|processed server-side|procesa en el servidor' /tmp/sedition-live/apex-contact.html
 
+          readiness_code=""
+          for attempt in {1..20}; do
+            readiness_code="$(curl --silent --show-error --max-time 15               --output /tmp/sedition-live/readiness.json               --write-out '%{http_code}'               https://seditionstyle.ca/api/readiness || true)"
+            if [ "$readiness_code" = "200" ] && grep -Fq '"ready":true' /tmp/sedition-live/readiness.json; then
+              break
+            fi
+            sleep 3
+          done
+          echo "apex-readiness: ${readiness_code}"
+          cat /tmp/sedition-live/readiness.json || true
+          test "$readiness_code" = "200"
+          grep -Fq '"ready":true' /tmp/sedition-live/readiness.json
+          grep -Fq '"database":"ok"' /tmp/sedition-live/readiness.json
+
           # Lovable hostname is diagnostic only; it is not the production acceptance authority.
           probe_optional "https://seditionstyleca.lovable.app" "/" "lovable-home"
           probe_optional "https://seditionstyleca.lovable.app" "/privacy" "lovable-privacy"
