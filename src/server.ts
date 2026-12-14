@@ -18,6 +18,8 @@ const PLACEHOLDER_NOINDEX_PREFIXES = [
   "/search",
 ] as const;
 
+const TRANSACTIONAL_NOINDEX_PATHS = new Set(["/cart", "/checkout"]);
+
 const PLACEHOLDER_ROBOTS_HEADER = "noindex, nofollow, noarchive";
 
 let serverEntryPromise: Promise<ServerEntry> | undefined;
@@ -45,7 +47,7 @@ function applyPlaceholderRobotsHeader(request: Request, response: Response): Res
     return response;
   }
 
-  if (!isPlaceholderPath(pathname)) return response;
+  if (!isPlaceholderPath(pathname) && !TRANSACTIONAL_NOINDEX_PATHS.has(pathname)) return response;
 
   const headers = new Headers(response.headers);
   headers.set("x-robots-tag", PLACEHOLDER_ROBOTS_HEADER);
