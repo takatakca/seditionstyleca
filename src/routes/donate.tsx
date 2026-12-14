@@ -31,7 +31,10 @@ function DonatePage() {
   const [campaign, setCampaign] = useState(impactCampaigns[0]?.slug ?? "");
 
   const activeCampaigns = impactCampaigns.filter((c) => c.status === "active");
-  const payable = activeCampaigns.length > 0;
+  // Fail closed: campaign publication alone is not a payment integration.
+  // Keep donations disabled until a verified server-side checkout is implemented.
+  const donationCheckoutConfigured = false;
+  const payable = donationCheckoutConfigured && activeCampaigns.length > 0;
 
   return (
     <div>
@@ -161,20 +164,19 @@ function DonatePage() {
           <button
             type="submit"
             disabled={!payable}
+            aria-describedby="donation-unavailable"
             className="eyebrow mt-12 w-full bg-cuban px-8 py-5 text-cuban-foreground disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
           >
             {lang === "fr" ? "Continuer vers le don" : lang === "es" ? "Continuar con la donación" : "Continue to donation"}
           </button>
 
-          {!payable && (
-            <p className="mt-4 text-xs text-muted-foreground">
-              {lang === "fr"
-                ? "Aucune campagne active n'est configurée pour le moment. Le paiement s'activera dès qu'une campagne sera publiée et le traitement des paiements branché."
-                : lang === "es"
-                  ? "No hay campañas activas configuradas. El pago se activará cuando se publique una campaña y se conecte el procesamiento."
-                  : "No active campaign is configured yet. Payment turns on once a campaign is published and processing is connected."}
-            </p>
-          )}
+          <p id="donation-unavailable" role="status" className="mt-4 text-xs text-muted-foreground">
+            {lang === "fr"
+              ? "Les dons en ligne ne sont pas encore disponibles. Aucune transaction ne sera effectuée tant qu'un paiement sécurisé côté serveur n'aura pas été configuré et vérifié."
+              : lang === "es"
+                ? "Las donaciones en línea aún no están disponibles. No se realizará ninguna transacción hasta que se configure y verifique un pago seguro del lado del servidor."
+                : "Online donations are not available yet. No transaction will be made until secure server-side payment processing is configured and verified."}
+          </p>
         </form>
 
         <aside className="lg:pt-4">

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { tiers, media } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
@@ -115,12 +115,21 @@ function CrewPage() {
               ))}
             </ul>
 
-            <Link
-              to="/signup"
-              className="eyebrow mt-10 inline-block bg-primary px-8 py-5 text-primary-foreground"
+            <button
+              type="button"
+              disabled
+              aria-describedby="membership-unavailable"
+              className="eyebrow mt-10 inline-block cursor-not-allowed bg-primary/40 px-8 py-5 text-primary-foreground"
             >
-              {lang === "fr" ? `Rejoindre ${tier.name}` : lang === "es" ? `Unirse a ${tier.name}` : `Join ${tier.name}`} →
-            </Link>
+              {lang === "fr" ? `Rejoindre ${tier.name}` : lang === "es" ? `Unirse a ${tier.name}` : `Join ${tier.name}`} — {lang === "fr" ? "bientôt" : lang === "es" ? "próximamente" : "coming soon"}
+            </button>
+            <p id="membership-unavailable" role="status" className="mt-4 max-w-xl text-xs text-muted-foreground">
+              {lang === "fr"
+                ? "L'inscription des membres n'est pas encore disponible : l'authentification sécurisée et l'attribution des avantages doivent d'abord être configurées et vérifiées. Aucun compte ne sera créé depuis ce bouton."
+                : lang === "es"
+                  ? "El registro de miembros aún no está disponible: primero deben configurarse y verificarse la autenticación segura y la asignación de beneficios. Este botón no creará ninguna cuenta."
+                  : "Member registration is not available yet: secure authentication and benefit assignment must be configured and verified first. This button will not create an account."}
+            </p>
 
             {tier.price === null && (
               <p className="mt-4 text-xs text-muted-foreground">

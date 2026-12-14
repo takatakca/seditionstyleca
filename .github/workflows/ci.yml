@@ -22,4 +22,6 @@ jobs:
       - name: Functional lint (formatting tracked separately)
         run: |
           bunx eslint . --rule 'prettier/prettier: off'
+      - name: Verify public SEO surface
+        run: bun run qa:seo-surface
       - run: bun run build
