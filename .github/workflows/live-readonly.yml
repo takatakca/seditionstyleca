@@ -108,3 +108,14 @@ jobs:
           probe_optional "https://seditionstyleca.lovable.app" "/privacy" "lovable-privacy"
 
           echo "LIVE_PRODUCTION_SMOKE_OK"
+
+  acceptance-gates:
+    if: ${{ always() }}
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Complete read-only acceptance diagnostics
+        shell: bash
+        run: bash scripts/live-acceptance-gates.sh
