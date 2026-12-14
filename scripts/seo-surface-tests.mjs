@@ -127,6 +127,7 @@ console.log(
     robotGroups: robotBlocks.length,
     sitemapUrls: locs.length,
     serverNoindexPrefixes: serverPrefixes.length,
+    transactionalNoindexPaths: transactionalNoindexPaths.length,
     status: "SEO_SURFACE_OK",
   }),
 );
