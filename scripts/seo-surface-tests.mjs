@@ -4,7 +4,7 @@ import { join } from "node:path";
 const root = process.cwd();
 const routesDir = join(root, "src", "routes");
 const robots = readFileSync(join(root, "public", "robots.txt"), "utf8");
-const sitemap = readFileSync(join(root, "public", "sitemap.xml"), "utf8");
+const sitemap = readFileSync(join(root, "public", "sitemap.xml"), "utf8");\nconst server = readFileSync(join(root, "src", "server.ts"), "utf8");
 
 const blockedPrefixes = [
   "/admin",
@@ -45,6 +45,33 @@ if (uncovered.length) {
   throw new Error(
     "PageShell routes missing from crawl guard: " + uncovered.join(", "),
   );
+}
+
+const serverPrefixBlock = server.match(
+  /const PLACEHOLDER_NOINDEX_PREFIXES = \\[([\\s\\S]*?)\\] as const;/,
+);
+if (!serverPrefixBlock) {
+  throw new Error("Server placeholder noindex prefix list is missing.");
+}
+
+const serverPrefixes = [...serverPrefixBlock[1].matchAll(/"([^"]+)"/g)].map(
+  (match) => match[1],
+);
+
+if (JSON.stringify(serverPrefixes) !== JSON.stringify(blockedPrefixes)) {
+  throw new Error(
+    "Server noindex prefixes drifted from SEO blocked prefixes: " +
+      JSON.stringify(serverPrefixes),
+  );
+}
+
+if (
+  !server.includes(
+    'const PLACEHOLDER_ROBOTS_HEADER = "noindex, nofollow, noarchive"',
+  ) ||
+  !server.includes('headers.set("x-robots-tag", PLACEHOLDER_ROBOTS_HEADER)')
+) {
+  throw new Error("Server X-Robots-Tag guard is missing or changed.");
 }
 
 const robotBlocks = robots
@@ -95,7 +122,7 @@ console.log(
     placeholderRoutes: placeholderPaths.length,
     blockedPrefixes: blockedPrefixes.length,
     robotGroups: robotBlocks.length,
-    sitemapUrls: locs.length,
+    sitemapUrls: locs.length,\n    serverNoindexPrefixes: serverPrefixes.length,
     status: "SEO_SURFACE_OK",
   }),
 );
