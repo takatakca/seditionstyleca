@@ -4,6 +4,16 @@ import { useLang } from "@/lib/i18n";
 
 const all = [...upcomingEvents, ...pastEvents];
 
+function safeTicketHref(url: string | null) {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export const Route = createFileRoute("/tour/$slug")({
   loader: ({ params }) => {
     const event = all.find((e) => e.slug === params.slug);
@@ -59,6 +69,7 @@ export const Route = createFileRoute("/tour/$slug")({
 function EventPage() {
   const { event } = Route.useLoaderData();
   const { t, tr } = useLang();
+  const ticketHref = safeTicketHref(event.ticket_url);
 
   return (
     <div className="stage-glow film-grain min-h-screen px-4 pb-20 pt-32 lg:px-8 lg:pt-44">
@@ -98,8 +109,13 @@ function EventPage() {
               <span className="eyebrow border border-border px-6 py-4 text-muted-foreground">Archive</span>
             ) : event.status === "sold_out" ? (
               <span className="eyebrow border border-cuban px-6 py-4 text-cuban">{t("sold_out")}</span>
-            ) : event.ticket_url ? (
-              <a href={event.ticket_url} className="eyebrow bg-primary px-7 py-4 text-primary-foreground">
+            ) : ticketHref ? (
+              <a
+                href={ticketHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eyebrow bg-primary px-7 py-4 text-primary-foreground"
+              >
                 {t("tickets")}
               </a>
             ) : (
