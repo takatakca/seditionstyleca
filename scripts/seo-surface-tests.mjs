@@ -4,7 +4,8 @@ import { join } from "node:path";
 const root = process.cwd();
 const routesDir = join(root, "src", "routes");
 const robots = readFileSync(join(root, "public", "robots.txt"), "utf8");
-const sitemap = readFileSync(join(root, "public", "sitemap.xml"), "utf8");\nconst server = readFileSync(join(root, "src", "server.ts"), "utf8");
+const sitemap = readFileSync(join(root, "public", "sitemap.xml"), "utf8");
+const server = readFileSync(join(root, "src", "server.ts"), "utf8");
 
 const blockedPrefixes = [
   "/admin",
@@ -48,7 +49,7 @@ if (uncovered.length) {
 }
 
 const serverPrefixBlock = server.match(
-  /const PLACEHOLDER_NOINDEX_PREFIXES = \\[([\\s\\S]*?)\\] as const;/,
+  /const PLACEHOLDER_NOINDEX_PREFIXES = \[([\s\S]*?)\] as const;/,
 );
 if (!serverPrefixBlock) {
   throw new Error("Server placeholder noindex prefix list is missing.");
@@ -104,7 +105,9 @@ if (locs.length === 0) {
 
 const duplicates = locs.filter((url, index) => locs.indexOf(url) !== index);
 if (duplicates.length) {
-  throw new Error("Duplicate sitemap URLs: " + [...new Set(duplicates)].join(", "));
+  throw new Error(
+    "Duplicate sitemap URLs: " + [...new Set(duplicates)].join(", "),
+  );
 }
 
 for (const loc of locs) {
@@ -122,7 +125,8 @@ console.log(
     placeholderRoutes: placeholderPaths.length,
     blockedPrefixes: blockedPrefixes.length,
     robotGroups: robotBlocks.length,
-    sitemapUrls: locs.length,\n    serverNoindexPrefixes: serverPrefixes.length,
+    sitemapUrls: locs.length,
+    serverNoindexPrefixes: serverPrefixes.length,
     status: "SEO_SURFACE_OK",
   }),
 );
