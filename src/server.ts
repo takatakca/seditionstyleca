@@ -7,6 +7,19 @@ type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
 
+const PLACEHOLDER_NOINDEX_PREFIXES = [
+  "/admin",
+  "/dashboard",
+  "/staff",
+  "/login",
+  "/signup",
+  "/account",
+  "/forgot-password",
+  "/search",
+] as const;
+
+const PLACEHOLDER_ROBOTS_HEADER = "noindex, nofollow, noarchive";
+
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 async function getServerEntry(): Promise<ServerEntry> {
@@ -16,6 +29,32 @@ async function getServerEntry(): Promise<ServerEntry> {
     );
   }
   return serverEntryPromise;
+}
+
+function isPlaceholderPath(pathname: string): boolean {
+  return PLACEHOLDER_NOINDEX_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
+function applyPlaceholderRobotsHeader(request: Request, response: Response): Response {
+  let pathname: string;
+  try {
+    pathname = new URL(request.url).pathname;
+  } catch {
+    return response;
+  }
+
+  if (!isPlaceholderPath(pathname)) return response;
+
+  const headers = new Headers(response.headers);
+  headers.set("x-robots-tag", PLACEHOLDER_ROBOTS_HEADER);
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 // h3 swallows in-handler throws into a normal 500 Response with body
@@ -49,13 +88,17 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return applyPlaceholderRobotsHeader(request, normalized);
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return applyPlaceholderRobotsHeader(
+        request,
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
     }
   },
 };
