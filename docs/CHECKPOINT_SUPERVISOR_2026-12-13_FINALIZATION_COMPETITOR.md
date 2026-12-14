@@ -65,3 +65,10 @@ SEDITION differentiation opportunity (product direction, NOT a claim that all fe
 - No merge, deployment, migration, production mutation, email, external send, purchase, payment, account change, disconnect, sign-out, password/code entry or RESET. RESET INTERDIT. `inntime.ca` untouched.
 - Preserve main at `5842b679`, PR #2 at `b8f0b811`, and the production routing decision.
 — Taktak / ChatGPT
+
+
+## ADDITIONAL CONTINUITY — private support foundation and prior competitor review
+- Read private repository `takatakca/SEDITION` `WORKLOG.md` and `docs/competitive-review.md`. Latest private-repo main commit is `f44ecd2a76a0b3fa8ddc938cbcb3bc46f0a89201`, whose message corrects the SEDITION product target to the Lovable repository. The WORKLOG's final TARGET CORRECTION says the private repository is a parallel support foundation, not the production site; do not route it to `seditionstyle.ca` or trigger a Coolify migration for the actual product.
+- Read historical Drive `SEDITION-2026-12-12-OCI-FINAL` and `SEDITION-2026-12-12-NETNS-FINAL`. They record a separate private-foundation runner/PostgreSQL investigation (0/10 actual SQL in the OCI checkpoint; no production engine or release). Those historical blockers are not the current product's Supabase readiness gate and should not be mixed into the Lovable product's status.
+- Read product repository `docs/STATUS_HANDOFF.md` (dated 2026-12-05). It is older than GitHub issue #1 and the 2026-12-13 supervisor notes; use the newer issue/checkpoints for current target and status.
+- Prior competitor analysis was already present in private-repo `docs/competitive-review.md` (2026-12-08), comparing Chance the Rapper / Star Line and Bandcamp. This session refreshed the Bandcamp portion with current official pricing and Bandcamp Live capabilities; it is not the first competitor review.
