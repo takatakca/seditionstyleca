@@ -24,4 +24,6 @@ jobs:
           bunx eslint . --rule 'prettier/prettier: off'
       - name: Verify public SEO surface
         run: bun run qa:seo-surface
+      - name: Verify commerce surface remains fail-closed
+        run: bun run qa:commerce-surface
       - run: bun run build
