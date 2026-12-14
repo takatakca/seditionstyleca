@@ -59,6 +59,13 @@ const serverPrefixes = [...serverPrefixBlock[1].matchAll(/"([^"]+)"/g)].map(
   (match) => match[1],
 );
 
+const transactionalNoindexPaths = ["/cart", "/checkout"];
+for (const path of transactionalNoindexPaths) {
+  if (!server.includes(`"${path}"`)) {
+    throw new Error(`Server transactional noindex path missing: ${path}`);
+  }
+}
+
 if (JSON.stringify(serverPrefixes) !== JSON.stringify(blockedPrefixes)) {
   throw new Error(
     "Server noindex prefixes drifted from SEO blocked prefixes: " +
