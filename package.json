@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "qa:seo-surface": "node scripts/seo-surface-tests.mjs",
     "qa:commerce-surface": "node scripts/commerce-surface-tests.mjs",
-    "qa:ticketing-surface": "node scripts/ticketing-surface-tests.mjs"
+    "qa:ticketing-surface": "node scripts/ticketing-surface-tests.mjs",
+    "qa:auth-admin-surface": "node scripts/auth-admin-surface-tests.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
