@@ -26,4 +26,6 @@ jobs:
         run: bun run qa:seo-surface
       - name: Verify commerce surface remains fail-closed
         run: bun run qa:commerce-surface
+      - name: Validate read-only live acceptance probe syntax
+        run: bash -n scripts/live-acceptance-gates.sh
       - run: bun run build
