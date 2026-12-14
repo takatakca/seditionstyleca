@@ -9,7 +9,8 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "qa:seo-surface": "node scripts/seo-surface-tests.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
