@@ -44,6 +44,12 @@ jobs:
           probe_required "https://seditionstyle.ca" "/tour" "apex-tour"
           probe_required "https://seditionstyle.ca" "/privacy" "apex-privacy"
           probe_required "https://seditionstyle.ca" "/contact" "apex-contact"
+          probe_required "https://seditionstyle.ca" "/robots.txt" "apex-robots"
+          probe_required "https://seditionstyle.ca" "/sitemap.xml" "apex-sitemap"
+
+          grep -Fq "Sitemap: https://seditionstyle.ca/sitemap.xml" /tmp/sedition-live/apex-robots.html
+          grep -Fq "<urlset" /tmp/sedition-live/apex-sitemap.html
+          grep -Fq "<loc>https://seditionstyle.ca/</loc>" /tmp/sedition-live/apex-sitemap.html
 
           grep -Eiq 'SEDITION|Sedition' /tmp/sedition-live/apex-home.html
           grep -Eiq 'Confidentialité|Privacy|Privacidad' /tmp/sedition-live/apex-privacy.html
