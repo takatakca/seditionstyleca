@@ -69,6 +69,8 @@ jobs:
           probe_noindex_required "https://seditionstyle.ca" "/login" "apex-login-noindex"
           probe_noindex_required "https://seditionstyle.ca" "/admin" "apex-admin-noindex"
           probe_noindex_required "https://seditionstyle.ca" "/dashboard" "apex-dashboard-noindex"
+          probe_noindex_required "https://seditionstyle.ca" "/cart" "apex-cart-noindex"
+          probe_noindex_required "https://seditionstyle.ca" "/checkout" "apex-checkout-noindex"
 
           grep -Eiq 'SEDITION|Sedition' /tmp/sedition-live/apex-home.html
           grep -Eiq 'Confidentialité|Privacy|Privacidad' /tmp/sedition-live/apex-privacy.html
