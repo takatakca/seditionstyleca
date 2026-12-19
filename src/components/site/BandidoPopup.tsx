@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import { useLang, LANGS, type Lang, type Localized } from "@/lib/i18n";
 import { subscribeBandido } from "@/lib/takatak/bandido.functions";
@@ -81,6 +81,8 @@ export function BandidoPopup() {
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
+  const attempt = useRef<{ email: string; lang: Lang; requestId: string } | null>(null);
+  const inFlight = useRef(false);
 
   // Decide once on landing: never show again after a signup or a dismissal.
   useEffect(() => {
@@ -122,26 +124,33 @@ export function BandidoPopup() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (sending) return;
+    if (inFlight.current) return;
+    inFlight.current = true;
     setSending(true);
     setFailed(false);
     try {
-      await subscribeBandido({ data: { email: email.trim(), lang, consent: true } });
+      const normalized = email.trim().toLowerCase();
+      // Keep the same key when retrying the same payload; never persist the address or key.
+      if (attempt.current?.email !== normalized || attempt.current?.lang !== lang) {
+        attempt.current = { email: normalized, lang, requestId: window.crypto.randomUUID() };
+      }
+      await subscribeBandido({ data: { email: normalized, lang, consent: true, requestId: attempt.current.requestId } });
     } catch {
       // Server capture failed: keep the popup open and say so — never
       // confirm a signup that was not recorded.
+      inFlight.current = false;
       setSending(false);
       setFailed(true);
       return;
     }
     try {
-      window.localStorage.setItem(
-        SIGNUP_KEY,
-        JSON.stringify({ email: email.trim(), lang, at: new Date().toISOString() }),
-      );
+      window.localStorage.setItem(SIGNUP_KEY, "1");
     } catch {
       // Storage unavailable: the signup is recorded server-side regardless.
     }
+    attempt.current = null;
+    inFlight.current = false;
+    setEmail("");
     setSending(false);
     setDone(true);
   };

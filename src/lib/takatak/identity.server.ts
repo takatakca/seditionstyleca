@@ -337,7 +337,7 @@ export const TakatakIdentityService = {
     policyVersion?: string | null;
   }) {
     const db = await admin();
-    await db.from("consent_records").insert({
+    const { error } = await db.from("consent_records").insert({
       master_person_id: params.masterPersonId,
       scope: params.scope,
       purpose: params.purpose,
@@ -350,6 +350,7 @@ export const TakatakIdentityService = {
       policy_version: params.policyVersion ?? null,
       withdrawn_at: params.status === "withdrawn" ? new Date().toISOString() : null,
     });
+    if (error) throw new Error("Consent could not be recorded.");
   },
 
   async recordMarketingTouchpoint(params: {
