@@ -28,6 +28,8 @@ jobs:
         run: bun run qa:commerce-surface
       - name: Verify ticketing and QR surface remains fail-closed
         run: bun run qa:ticketing-surface
+      - name: Verify auth and admin surface remains fail-closed
+        run: bun run qa:auth-admin-surface
       - name: Validate read-only live acceptance probe syntax
         run: bash -n scripts/live-acceptance-gates.sh
       - run: bun run build
