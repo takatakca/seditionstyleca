@@ -29,7 +29,9 @@ requireText(
 );
 requireText(cart, "Paiement bientôt disponible", "cart communicates checkout hold");
 
-requireText(checkout, '<button type="button" disabled', "checkout payment control stays disabled");
+if (!/<button\s+type="button"\s+disabled\b/.test(checkout)) {
+  throw new Error("Missing commerce fail-closed guard: checkout payment control stays disabled");
+}
 requireText(checkout, "Secure payment opens soon.", "checkout communicates payment hold");
 
 for (const [name, source] of [
