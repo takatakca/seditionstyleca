@@ -33,7 +33,9 @@ function CheckoutPage() {
       {items.length === 0 ? (
         <p className="mt-12 text-sm text-muted-foreground">
           {t("Votre sac est vide.", "Your bag is empty.", "Tu bolsa está vacía.")}{" "}
-          <Link to="/shop" className="text-primary underline underline-offset-4">Shop →</Link>
+          <Link to="/shop" className="text-primary underline underline-offset-4">
+            Shop →
+          </Link>
         </p>
       ) : (
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
@@ -42,15 +44,23 @@ function CheckoutPage() {
               <li key={i.key} className="flex justify-between gap-4 py-4 text-sm">
                 <span>
                   <span className="display text-lg">{i.product.name}</span>
-                  <span className="block text-muted-foreground">{variantLabel(i.variant)} × {i.quantity}</span>
+                  <span className="block text-muted-foreground">
+                    {variantLabel(i.variant)} × {i.quantity}
+                  </span>
                 </span>
-                <span>{i.unit_price !== null ? `${currency} ${(i.unit_price * i.quantity).toFixed(2)}` : "—"}</span>
+                <span>
+                  {i.unit_price !== null
+                    ? `${currency} ${(i.unit_price * i.quantity).toFixed(2)}`
+                    : "—"}
+                </span>
               </li>
             ))}
           </ul>
           <aside className="space-y-6">
             <div className="flex justify-between border-b border-border pb-3">
-              <span className="eyebrow text-muted-foreground">{t("Sous-total", "Subtotal", "Subtotal")}</span>
+              <span className="eyebrow text-muted-foreground">
+                {t("Sous-total", "Subtotal", "Subtotal")}
+              </span>
               <span>{subtotal !== null ? `${currency} ${subtotal.toFixed(2)}` : "—"}</span>
             </div>
             <p className="text-sm text-amber">{tr(SHIPPING_NOTICE_LONG)}</p>
@@ -64,13 +74,24 @@ function CheckoutPage() {
               </p>
             ) : (
               <p className="text-sm text-muted-foreground">
-                {t("Le paiement sécurisé ouvrira bientôt.", "Secure payment opens soon.", "El pago seguro abrirá pronto.")}
+                {t(
+                  "Le paiement sécurisé ouvrira bientôt.",
+                  "Secure payment opens soon.",
+                  "El pago seguro abrirá pronto.",
+                )}
               </p>
             )}
-            <button type="button" disabled className="eyebrow w-full bg-primary/40 px-7 py-4 text-primary-foreground">
+            <button
+              type="button"
+              disabled
+              className="eyebrow w-full bg-primary/40 px-7 py-4 text-primary-foreground"
+            >
               {t("Payer", "Pay", "Pagar")}
             </button>
-            <Link to="/cart" className="eyebrow block text-center text-muted-foreground hover:text-primary">
+            <Link
+              to="/cart"
+              className="eyebrow block text-center text-muted-foreground hover:text-primary"
+            >
               ← {t("Retour au sac", "Back to bag", "Volver a la bolsa")}
             </Link>
           </aside>

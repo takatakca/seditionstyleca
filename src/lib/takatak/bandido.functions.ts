@@ -27,7 +27,12 @@ function validateInput(raw: unknown): BandidoSignupInput {
   if (typeof data["requestId"] !== "string" || !UUID_V4.test(data["requestId"])) {
     throw new Error("Invalid request identifier.");
   }
-  return { email, lang: data["lang"] as BandidoSignupInput["lang"], consent: true, requestId: data["requestId"] };
+  return {
+    email,
+    lang: data["lang"] as BandidoSignupInput["lang"],
+    consent: true,
+    requestId: data["requestId"],
+  };
 }
 
 export const subscribeBandido = createServerFn({ method: "POST" })
@@ -41,7 +46,13 @@ export const subscribeBandido = createServerFn({ method: "POST" })
       p_consent: data.consent,
     });
     // Fail closed, without exposing database diagnostics or personal information.
-    if (error || !result || typeof result !== "object" || Array.isArray(result) || result.ok !== true) {
+    if (
+      error ||
+      !result ||
+      typeof result !== "object" ||
+      Array.isArray(result) ||
+      result.ok !== true
+    ) {
       throw new Error("Signup could not be recorded.");
     }
     return { ok: true as const };

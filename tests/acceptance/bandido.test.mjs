@@ -41,7 +41,7 @@ test("server uses one atomic RPC and fails closed", () => {
   assert.equal((server.match(/supabaseAdmin\.rpc\(/g) ?? []).length, 1);
   assert.match(server, /rpc\("bandido_signup_atomic"/);
   assert.match(server, /p_request_id: data\.requestId/);
-  assert.match(server, /if \(error \|\| !result/);
+  assert.match(server, /if \(\s*error\s*\|\|\s*!result/);
   assert.doesNotMatch(server, /\.from\(|recordConsent\(|resolvePerson\(/);
 });
 test("retry key stays in memory and is reused for matching payload", () => {
