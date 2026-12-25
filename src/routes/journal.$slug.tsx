@@ -11,7 +11,9 @@ export const Route = createFileRoute("/journal/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Unavailable — SEDITION Journal" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [{ title: "Unavailable — SEDITION Journal" }, { name: "robots", content: "noindex" }],
+      };
     }
     const { post } = loaderData;
     return {
@@ -52,13 +54,20 @@ function ArticlePage() {
       <header className="relative min-h-[80svh] overflow-hidden">
         {post.image_url && (
           <>
-            <img src={post.image_url} alt={tr(post.title)} className="absolute inset-0 size-full object-cover" fetchPriority="high" />
+            <img
+              src={post.image_url}
+              alt={tr(post.title)}
+              className="absolute inset-0 size-full object-cover"
+              fetchPriority="high"
+            />
             <div className="absolute inset-0 scrim" aria-hidden />
           </>
         )}
         <div className="relative mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-end px-4 pb-14 lg:px-8 lg:pb-20">
           <p className="eyebrow text-amber">{post.published_at}</p>
-          <h1 className="display mt-3 max-w-5xl text-[clamp(2.5rem,10vw,9rem)] leading-[0.85]">{tr(post.title)}</h1>
+          <h1 className="display mt-3 max-w-5xl text-[clamp(2.5rem,10vw,9rem)] leading-[0.85]">
+            {tr(post.title)}
+          </h1>
         </div>
       </header>
 

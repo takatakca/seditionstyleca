@@ -100,7 +100,10 @@ export function Tilt({
       onPointerMove={onMove}
       onPointerLeave={reset}
       style={style}
-      className={cn("relative transition-transform duration-500 ease-out will-change-transform", className)}
+      className={cn(
+        "relative transition-transform duration-500 ease-out will-change-transform",
+        className,
+      )}
     >
       {children}
       {glare && (

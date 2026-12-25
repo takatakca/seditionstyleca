@@ -109,7 +109,9 @@ function PrivacyPage() {
   return (
     <div className="mx-auto max-w-[1100px] px-4 pt-32 pb-20 lg:px-8 lg:pt-44">
       <p className="eyebrow text-primary">SEDITION MUSIC</p>
-      <h1 className="display mt-3 text-[clamp(3.5rem,12vw,9rem)] leading-[0.82]">{tr(copy.title)}</h1>
+      <h1 className="display mt-3 text-[clamp(3.5rem,12vw,9rem)] leading-[0.82]">
+        {tr(copy.title)}
+      </h1>
       <p className="mt-5 text-xs text-muted-foreground">{tr(copy.updated)}</p>
       <p className="mt-8 max-w-3xl text-base leading-8 text-foreground/80">{tr(copy.intro)}</p>
 

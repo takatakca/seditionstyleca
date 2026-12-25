@@ -10,7 +10,8 @@ export const Route = createFileRoute("/music/")({
       { title: "Music — SEDITION MUSIC catalogue" },
       {
         name: "description",
-        content: "The official SEDITION MUSIC catalogue: Muevelo, Fiesta, Maria, Ma belle menteuse, C est ma vie, Ma Señorita.",
+        content:
+          "The official SEDITION MUSIC catalogue: Muevelo, Fiesta, Maria, Ma belle menteuse, C est ma vie, Ma Señorita.",
       },
       { property: "og:title", content: "Music — SEDITION MUSIC catalogue" },
       { property: "og:description", content: "Every official SEDITION release in one place." },
@@ -56,7 +57,10 @@ function MusicPage() {
               {tb}
             </button>
           ))}
-          <Link to="/videos" className="eyebrow border border-border px-4 py-2 text-muted-foreground hover:text-foreground">
+          <Link
+            to="/videos"
+            className="eyebrow border border-border px-4 py-2 text-muted-foreground hover:text-foreground"
+          >
             videos
           </Link>
         </div>

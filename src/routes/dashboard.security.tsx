@@ -5,9 +5,17 @@ export const Route = createFileRoute("/dashboard/security")({
   head: () => ({
     meta: [
       { title: "Dashboard / Security — SEDITION MUSIC" },
-      { name: "description", content: "Dashboard / Security — official SEDITION MUSIC platform, between Québec and Cuba." },
+      {
+        name: "description",
+        content:
+          "Dashboard / Security — official SEDITION MUSIC platform, between Québec and Cuba.",
+      },
       { property: "og:title", content: "Dashboard / Security — SEDITION MUSIC" },
-      { property: "og:description", content: "Dashboard / Security — official SEDITION MUSIC platform, between Québec and Cuba." },
+      {
+        property: "og:description",
+        content:
+          "Dashboard / Security — official SEDITION MUSIC platform, between Québec and Cuba.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

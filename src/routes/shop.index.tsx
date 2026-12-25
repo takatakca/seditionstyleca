@@ -81,44 +81,52 @@ function ShopPage() {
           aria-label="Shop categories"
           className="no-scrollbar -mx-4 flex gap-x-8 gap-y-2 overflow-x-auto border-b border-border px-4 pb-4 lg:mx-0 lg:flex-wrap lg:px-0"
         >
-          {[{ id: "all", label: { fr: "Tout", en: "All", es: "Todo" } }, ...merchCategories].map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setCat(c.id)}
-              aria-pressed={cat === c.id}
-              className={`eyebrow shrink-0 whitespace-nowrap transition-colors ${
-                cat === c.id ? "text-primary underline underline-offset-8" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {tr(c.label)}
-            </button>
-          ))}
+          {[{ id: "all", label: { fr: "Tout", en: "All", es: "Todo" } }, ...merchCategories].map(
+            (c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setCat(c.id)}
+                aria-pressed={cat === c.id}
+                className={`eyebrow shrink-0 whitespace-nowrap transition-colors ${
+                  cat === c.id
+                    ? "text-primary underline underline-offset-8"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {tr(c.label)}
+              </button>
+            ),
+          )}
         </nav>
 
         <nav
           aria-label="Collections"
           className="no-scrollbar -mx-4 mt-4 flex gap-x-6 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:px-0"
         >
-          {[{ id: "all", name: lang === "fr" ? "TOUTES" : lang === "es" ? "TODAS" : "ALL" }, ...merchCollections].map(
-            (c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setCollection(c.id)}
-                aria-pressed={collection === c.id}
-                className={`eyebrow shrink-0 whitespace-nowrap text-[0.68rem] transition-colors ${
-                  collection === c.id ? "text-amber" : "text-muted-foreground/60 hover:text-foreground"
-                }`}
-              >
-                {c.name}
-              </button>
-            ),
-          )}
+          {[
+            { id: "all", name: lang === "fr" ? "TOUTES" : lang === "es" ? "TODAS" : "ALL" },
+            ...merchCollections,
+          ].map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => setCollection(c.id)}
+              aria-pressed={collection === c.id}
+              className={`eyebrow shrink-0 whitespace-nowrap text-[0.68rem] transition-colors ${
+                collection === c.id
+                  ? "text-amber"
+                  : "text-muted-foreground/60 hover:text-foreground"
+              }`}
+            >
+              {c.name}
+            </button>
+          ))}
         </nav>
 
         <p className="eyebrow mt-6 text-muted-foreground">
-          {list.length} {lang === "fr" ? "pièces" : lang === "es" ? "piezas" : "pieces"} — {ACTIVE_COLLECTION}
+          {list.length} {lang === "fr" ? "pièces" : lang === "es" ? "piezas" : "pieces"} —{" "}
+          {ACTIVE_COLLECTION}
         </p>
 
         {list.length === 0 ? (
@@ -138,7 +146,8 @@ function ShopPage() {
         ) : (
           <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-6">
             {list.map((p, i) => {
-              const span = i % 5 === 0 ? "lg:col-span-4" : i % 5 === 4 ? "lg:col-span-6" : "lg:col-span-2";
+              const span =
+                i % 5 === 0 ? "lg:col-span-4" : i % 5 === 4 ? "lg:col-span-6" : "lg:col-span-2";
               const shot = primaryMedia(p);
               return (
                 <Reveal key={p.id} className={`col-span-2 ${span}`}>
@@ -181,7 +190,9 @@ function ShopPage() {
           </div>
         )}
 
-        <p className="mt-20 border-t border-border pt-6 text-sm text-muted-foreground">{tr(SHIPPING_NOTICE)}</p>
+        <p className="mt-20 border-t border-border pt-6 text-sm text-muted-foreground">
+          {tr(SHIPPING_NOTICE)}
+        </p>
       </div>
     </div>
   );

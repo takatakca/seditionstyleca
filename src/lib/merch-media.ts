@@ -36,37 +36,101 @@ type Shot = { url: string; role: MediaRole; alt: Localized };
 
 const SETS: Record<CategoryId, Shot[]> = {
   tees: [
-    { url: imgTeeFront, role: "front", alt: alt("Front of the tee", "Devant du t-shirt", "Frente de la camiseta") },
-    { url: imgTeeBack, role: "back", alt: alt("Back of the tee", "Dos du t-shirt", "Espalda de la camiseta") },
-    { url: imgHoodieDetail, role: "detail", alt: alt("Fabric detail", "Détail du tissu", "Detalle del tejido") },
+    {
+      url: imgTeeFront,
+      role: "front",
+      alt: alt("Front of the tee", "Devant du t-shirt", "Frente de la camiseta"),
+    },
+    {
+      url: imgTeeBack,
+      role: "back",
+      alt: alt("Back of the tee", "Dos du t-shirt", "Espalda de la camiseta"),
+    },
+    {
+      url: imgHoodieDetail,
+      role: "detail",
+      alt: alt("Fabric detail", "Détail du tissu", "Detalle del tejido"),
+    },
   ],
   hoodies: [
-    { url: imgHoodieFront, role: "front", alt: alt("Front of the hoodie", "Devant du hoodie", "Frente del hoodie") },
+    {
+      url: imgHoodieFront,
+      role: "front",
+      alt: alt("Front of the hoodie", "Devant du hoodie", "Frente del hoodie"),
+    },
     { url: imgTeeBack, role: "back", alt: alt("Back panel", "Panneau arrière", "Panel trasero") },
-    { url: imgHoodieDetail, role: "detail", alt: alt("Embroidery detail", "Détail de broderie", "Detalle del bordado") },
+    {
+      url: imgHoodieDetail,
+      role: "detail",
+      alt: alt("Embroidery detail", "Détail de broderie", "Detalle del bordado"),
+    },
   ],
   headwear: [
-    { url: imgCap, role: "front", alt: alt("Front of the cap", "Devant de la casquette", "Frente de la gorra") },
-    { url: imgHoodieDetail, role: "detail", alt: alt("Logo detail", "Détail du logo", "Detalle del logo") },
+    {
+      url: imgCap,
+      role: "front",
+      alt: alt("Front of the cap", "Devant de la casquette", "Frente de la gorra"),
+    },
+    {
+      url: imgHoodieDetail,
+      role: "detail",
+      alt: alt("Logo detail", "Détail du logo", "Detalle del logo"),
+    },
   ],
   music: [
-    { url: imgCd, role: "packaging", alt: alt("CD case and disc", "Boîtier CD et disque", "Caja de CD y disco") },
-    { url: imgVinyl, role: "presentation", alt: alt("Vinyl presentation", "Présentation vinyle", "Presentación en vinilo") },
-    { url: imgCassette, role: "detail", alt: alt("Cassette and case", "Cassette et boîtier", "Casete y caja") },
+    {
+      url: imgCd,
+      role: "packaging",
+      alt: alt("CD case and disc", "Boîtier CD et disque", "Caja de CD y disco"),
+    },
+    {
+      url: imgVinyl,
+      role: "presentation",
+      alt: alt("Vinyl presentation", "Présentation vinyle", "Presentación en vinilo"),
+    },
+    {
+      url: imgCassette,
+      role: "detail",
+      alt: alt("Cassette and case", "Cassette et boîtier", "Casete y caja"),
+    },
   ],
   posters: [
-    { url: imgPoster, role: "presentation", alt: alt("Poster on the wall", "Affiche au mur", "Cartel en la pared") },
+    {
+      url: imgPoster,
+      role: "presentation",
+      alt: alt("Poster on the wall", "Affiche au mur", "Cartel en la pared"),
+    },
   ],
   accessories: [
-    { url: imgAccessories, role: "editorial", alt: alt("Accessories still life", "Nature morte accessoires", "Bodegón de accesorios") },
+    {
+      url: imgAccessories,
+      role: "editorial",
+      alt: alt("Accessories still life", "Nature morte accessoires", "Bodegón de accesorios"),
+    },
   ],
   limited: [
-    { url: imgHoodieFront, role: "front", alt: alt("Limited piece", "Pièce limitée", "Pieza limitada") },
-    { url: imgHoodieDetail, role: "detail", alt: alt("Construction detail", "Détail de construction", "Detalle de construcción") },
+    {
+      url: imgHoodieFront,
+      role: "front",
+      alt: alt("Limited piece", "Pièce limitée", "Pieza limitada"),
+    },
+    {
+      url: imgHoodieDetail,
+      role: "detail",
+      alt: alt("Construction detail", "Détail de construction", "Detalle de construcción"),
+    },
   ],
   tour: [
-    { url: imgAccessories, role: "editorial", alt: alt("Tour goods", "Articles de tournée", "Artículos de gira") },
-    { url: imgPoster, role: "presentation", alt: alt("Tour print", "Impression de tournée", "Impresión de gira") },
+    {
+      url: imgAccessories,
+      role: "editorial",
+      alt: alt("Tour goods", "Articles de tournée", "Artículos de gira"),
+    },
+    {
+      url: imgPoster,
+      role: "presentation",
+      alt: alt("Tour print", "Impression de tournée", "Impresión de gira"),
+    },
   ],
 };
 

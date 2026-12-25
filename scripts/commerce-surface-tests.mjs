@@ -12,13 +12,13 @@ function requireText(source, needle, label) {
   }
 }
 
-requireText(merch, 'price: null,', "preview products have no product price");
-requireText(merch, 'is_demo: true,', "preview products remain demo-only");
+requireText(merch, "price: null,", "preview products have no product price");
+requireText(merch, "is_demo: true,", "preview products remain demo-only");
 requireText(merch, 'status: "preview",', "preview products remain preview-only");
-requireText(merch, 'inventory_quantity: null,', "preview variants have no inventory claim");
+requireText(merch, "inventory_quantity: null,", "preview variants have no inventory claim");
 requireText(
   merch,
-  "p.status === \"live\" || (p.is_demo && PREVIEW_MODE)",
+  'p.status === "live" || (p.is_demo && PREVIEW_MODE)',
   "production catalogue excludes preview products unless preview mode is explicitly enabled",
 );
 
@@ -27,28 +27,21 @@ requireText(
   "hasDemoItems || subtotal === null ?",
   "cart blocks checkout for demo or unpriced items",
 );
-requireText(
-  cart,
-  "Paiement bientôt disponible",
-  "cart communicates checkout hold",
-);
+requireText(cart, "Paiement bientôt disponible", "cart communicates checkout hold");
 
-requireText(
-  checkout,
-  '<button type="button" disabled',
-  "checkout payment control stays disabled",
-);
-requireText(
-  checkout,
-  "Secure payment opens soon.",
-  "checkout communicates payment hold",
-);
+requireText(checkout, '<button type="button" disabled', "checkout payment control stays disabled");
+requireText(checkout, "Secure payment opens soon.", "checkout communicates payment hold");
 
 for (const [name, source] of [
   ["cart", cart],
   ["checkout", checkout],
 ]) {
-  for (const forbidden of ["stripe", "payment_intent", "checkout.sessions", "createCheckoutSession"]) {
+  for (const forbidden of [
+    "stripe",
+    "payment_intent",
+    "checkout.sessions",
+    "createCheckoutSession",
+  ]) {
     if (source.toLowerCase().includes(forbidden.toLowerCase())) {
       throw new Error(`Unexpected payment integration token in ${name}: ${forbidden}`);
     }

@@ -76,7 +76,11 @@ export const releases: Release[] = [
       es: "El último lanzamiento de Sédition, grabado con Los Embemas. Una colaboración directa Québec–Cuba.",
     },
     streaming_links: [
-      { platform: "spotify", url: "https://open.spotify.com/intl-tr/track/0iYU1poihSQrNhBOBiXrD5", is_active: true },
+      {
+        platform: "spotify",
+        url: "https://open.spotify.com/intl-tr/track/0iYU1poihSQrNhBOBiXrD5",
+        is_active: true,
+      },
       {
         platform: "apple_music",
         url: "https://music.apple.com/us/album/muevelo-feat-los-embemas-single/1894653755",
@@ -84,7 +88,11 @@ export const releases: Release[] = [
       },
       { platform: "youtube", url: "https://www.youtube.com/watch?v=ZFRTSmW68v8", is_active: true },
       { platform: "deezer", url: "https://www.deezer.com/us/album/964439381", is_active: true },
-      { platform: "amazon_music", url: "https://music.amazon.com/albums/B0GXQ9317S", is_active: true },
+      {
+        platform: "amazon_music",
+        url: "https://music.amazon.com/albums/B0GXQ9317S",
+        is_active: true,
+      },
     ],
   },
   {
@@ -103,7 +111,11 @@ export const releases: Release[] = [
       es: "Un tema de fiesta del catálogo de Sédition, junto a Itanga fuego.",
     },
     streaming_links: [
-      { platform: "spotify", url: "https://open.spotify.com/track/4jbkXF09RSNV0vn3m0vHzH", is_active: true },
+      {
+        platform: "spotify",
+        url: "https://open.spotify.com/track/4jbkXF09RSNV0vn3m0vHzH",
+        is_active: true,
+      },
       {
         platform: "apple_music",
         url: "https://music.apple.com/us/album/fiesta-feat-itanga-fuego-single/1797323478",
@@ -129,8 +141,16 @@ export const releases: Release[] = [
       es: "Del catálogo oficial de Sédition.",
     },
     streaming_links: [
-      { platform: "spotify", url: "https://open.spotify.com/intl-tr/track/2SfSh8PyMtDd83qNwiXI8O", is_active: true },
-      { platform: "apple_music", url: "https://music.apple.com/us/album/maria-single/1791412670", is_active: true },
+      {
+        platform: "spotify",
+        url: "https://open.spotify.com/intl-tr/track/2SfSh8PyMtDd83qNwiXI8O",
+        is_active: true,
+      },
+      {
+        platform: "apple_music",
+        url: "https://music.apple.com/us/album/maria-single/1791412670",
+        is_active: true,
+      },
       { platform: "youtube", url: "https://www.youtube.com/watch?v=mSfrfcgUnX8", is_active: true },
     ],
   },
@@ -150,7 +170,11 @@ export const releases: Release[] = [
       es: "Del catálogo oficial de Sédition.",
     },
     streaming_links: [
-      { platform: "spotify", url: "https://open.spotify.com/intl-tr/album/7ijx1MuvJGldFHaReSlwoP", is_active: true },
+      {
+        platform: "spotify",
+        url: "https://open.spotify.com/intl-tr/album/7ijx1MuvJGldFHaReSlwoP",
+        is_active: true,
+      },
       {
         platform: "apple_music",
         url: "https://music.apple.com/us/album/ma-belle-menteuse-single/1791378573",
@@ -175,7 +199,11 @@ export const releases: Release[] = [
       es: "Del catálogo oficial de Sédition.",
     },
     streaming_links: [
-      { platform: "spotify", url: "https://open.spotify.com/track/1zqS1aWHPTAXVu3hx6zuIA", is_active: true },
+      {
+        platform: "spotify",
+        url: "https://open.spotify.com/track/1zqS1aWHPTAXVu3hx6zuIA",
+        is_active: true,
+      },
       {
         platform: "apple_music",
         url: "https://music.apple.com/us/album/c-est-ma-vie-single/1791382224",
@@ -202,7 +230,11 @@ export const releases: Release[] = [
       es: "Colaboración con Pat No del catálogo oficial.",
     },
     streaming_links: [
-      { platform: "spotify", url: "https://open.spotify.com/track/4JjtWx4BMLdVaq7chkTxMt", is_active: true },
+      {
+        platform: "spotify",
+        url: "https://open.spotify.com/track/4JjtWx4BMLdVaq7chkTxMt",
+        is_active: true,
+      },
       {
         platform: "apple_music",
         url: "https://music.apple.com/ca/album/ma-se%C3%B1orita-feat-pat-no-single/1791416463",
@@ -213,7 +245,6 @@ export const releases: Release[] = [
     ],
   },
 ];
-
 
 export const featuredRelease = releases.find((r) => r.featured) ?? releases[0]!;
 
@@ -313,7 +344,11 @@ export const shopCategories: ShopCategory[] = [
   {
     id: "tees",
     label: { fr: "T-shirts", en: "Tees", es: "Camisetas" },
-    note: { fr: "Coupe lourde, sérigraphie", en: "Heavyweight, screen printed", es: "Algodón pesado, serigrafía" },
+    note: {
+      fr: "Coupe lourde, sérigraphie",
+      en: "Heavyweight, screen printed",
+      es: "Algodón pesado, serigrafía",
+    },
   },
   {
     id: "hoodies",
@@ -328,7 +363,11 @@ export const shopCategories: ShopCategory[] = [
   {
     id: "accessories",
     label: { fr: "Accessoires", en: "Accessories", es: "Accesorios" },
-    note: { fr: "Laminates, chaînes, stickers", en: "Laminates, chains, stickers", es: "Laminados, cadenas, stickers" },
+    note: {
+      fr: "Laminates, chaînes, stickers",
+      en: "Laminates, chains, stickers",
+      es: "Laminados, cadenas, stickers",
+    },
   },
   {
     id: "music",
@@ -484,7 +523,11 @@ export const tiers: Tier[] = [
     interval: "month",
     benefits: [
       { fr: "Médias exclusifs", en: "Exclusive media", es: "Contenido exclusivo" },
-      { fr: "Accès anticipé aux billets", en: "Early ticket access", es: "Acceso anticipado a entradas" },
+      {
+        fr: "Accès anticipé aux billets",
+        en: "Early ticket access",
+        es: "Acceso anticipado a entradas",
+      },
       { fr: "Drops exclusifs", en: "Exclusive drops", es: "Drops exclusivos" },
       { fr: "Journal de tournée", en: "Tour journal", es: "Diario de gira" },
     ],
@@ -497,9 +540,21 @@ export const tiers: Tier[] = [
     interval: "month",
     benefits: [
       { fr: "Tout Backstage", en: "Everything in Backstage", es: "Todo Backstage" },
-      { fr: "Préventes VIP sélectionnées", en: "Selected VIP presales", es: "Preventas VIP seleccionadas" },
-      { fr: "Sorties et drops premium", en: "Premium releases and drops", es: "Lanzamientos premium" },
-      { fr: "Expériences sélectionnées", en: "Selected experiences", es: "Experiencias seleccionadas" },
+      {
+        fr: "Préventes VIP sélectionnées",
+        en: "Selected VIP presales",
+        es: "Preventas VIP seleccionadas",
+      },
+      {
+        fr: "Sorties et drops premium",
+        en: "Premium releases and drops",
+        es: "Lanzamientos premium",
+      },
+      {
+        fr: "Expériences sélectionnées",
+        en: "Selected experiences",
+        es: "Experiencias seleccionadas",
+      },
     ],
     highlight: false,
   },
@@ -652,4 +707,3 @@ export const FACEBOOK_URL = "https://www.facebook.com/jf.vezina1";
 export const FACEBOOK_CUBA_VIDEO_URL = "https://www.facebook.com/share/v/1LcqhzxYub/";
 
 export const globalStreaming: { platform: StreamingPlatform; url: string }[] = [];
-

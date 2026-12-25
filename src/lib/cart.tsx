@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { merchProducts, variantById, type MerchProduct, type MerchVariant } from "@/lib/merch";
 
 /* --------------------------------------------------------------------------
@@ -80,7 +88,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const add = useCallback((product_id: string, variant_id: string, quantity = 1) => {
     setLines((prev) => {
       const i = prev.findIndex((l) => l.product_id === product_id && l.variant_id === variant_id);
-      if (i === -1) return [...prev, { product_id, variant_id, quantity: Math.min(MAX_QTY, quantity) }];
+      if (i === -1)
+        return [...prev, { product_id, variant_id, quantity: Math.min(MAX_QTY, quantity) }];
       const next = [...prev];
       next[i] = { ...next[i]!, quantity: Math.min(MAX_QTY, next[i]!.quantity + quantity) };
       return next;
@@ -100,7 +109,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const remove = useCallback((product_id: string, variant_id: string) => {
-    setLines((prev) => prev.filter((l) => !(l.product_id === product_id && l.variant_id === variant_id)));
+    setLines((prev) =>
+      prev.filter((l) => !(l.product_id === product_id && l.variant_id === variant_id)),
+    );
   }, []);
 
   const clear = useCallback(() => setLines([]), []);
@@ -132,9 +143,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       lines,
       items,
       count: items.reduce((s, i) => s + i.quantity, 0),
-      subtotal: priced.length === items.length && items.length > 0
-        ? priced.reduce((s, i) => s + (i.unit_price ?? 0) * i.quantity, 0)
-        : null,
+      subtotal:
+        priced.length === items.length && items.length > 0
+          ? priced.reduce((s, i) => s + (i.unit_price ?? 0) * i.quantity, 0)
+          : null,
       hasDemoItems: items.some((i) => i.is_demo),
       add,
       setQuantity,

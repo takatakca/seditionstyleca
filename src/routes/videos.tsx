@@ -15,7 +15,10 @@ export const Route = createFileRoute("/videos")({
           "The SEDITION MUSIC video archive: official music videos from Muevelo to Ma Belle Menteuse, between Québec and Cuba.",
       },
       { property: "og:title", content: "Watch SEDITION — video archive" },
-      { property: "og:description", content: "Official SEDITION MUSIC videos, between Québec and Cuba." },
+      {
+        property: "og:description",
+        content: "Official SEDITION MUSIC videos, between Québec and Cuba.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -32,7 +35,11 @@ function VideosPage() {
     <div className="px-4 pb-24 pt-32 lg:px-8 lg:pt-44">
       <div className="mx-auto max-w-[1600px]">
         <p className="eyebrow text-primary">Video — {String(list.length).padStart(2, "0")}</p>
-        <Kinetic as="h1" text={["Watch", "Sedition"]} className="display mt-4 text-[clamp(3.5rem,15vw,13rem)] leading-[0.82]" />
+        <Kinetic
+          as="h1"
+          text={["Watch", "Sedition"]}
+          className="display mt-4 text-[clamp(3.5rem,15vw,13rem)] leading-[0.82]"
+        />
 
         {featured && (
           <Reveal className="mt-14">
@@ -42,7 +49,10 @@ function VideosPage() {
 
         <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
           {rest.map((v, i) => (
-            <Reveal key={v.id} className={i % 3 === 2 ? "md:col-span-2 md:w-3/4 md:justify-self-end" : ""}>
+            <Reveal
+              key={v.id}
+              className={i % 3 === 2 ? "md:col-span-2 md:w-3/4 md:justify-self-end" : ""}
+            >
               <VideoTile video={v} onOpen={() => open(v)} />
               <p className="display mt-4 text-2xl">{v.title}</p>
             </Reveal>

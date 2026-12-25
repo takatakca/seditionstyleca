@@ -10,10 +10,14 @@ export const Route = createFileRoute("/journal/")({
       { title: "From the road — SEDITION Journal" },
       {
         name: "description",
-        content: "The SEDITION MUSIC journal: dispatches from the road, Cuba, the studio and the stage.",
+        content:
+          "The SEDITION MUSIC journal: dispatches from the road, Cuba, the studio and the stage.",
       },
       { property: "og:title", content: "From the road — SEDITION Journal" },
-      { property: "og:description", content: "Dispatches from the road, Cuba, the studio and the stage." },
+      {
+        property: "og:description",
+        content: "Dispatches from the road, Cuba, the studio and the stage.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -29,8 +33,11 @@ function JournalPage() {
 
   const posts = journalPosts.filter((p) => p.published_at !== null);
   // Only categories that actually contain published articles are offered.
-  const available = CATEGORIES.filter((c) => posts.some((p) => p.slug.includes(c.replace(/\s/g, "-"))));
-  const list = cat === "all" ? posts : posts.filter((p) => p.slug.includes(cat.replace(/\s/g, "-")));
+  const available = CATEGORIES.filter((c) =>
+    posts.some((p) => p.slug.includes(c.replace(/\s/g, "-"))),
+  );
+  const list =
+    cat === "all" ? posts : posts.filter((p) => p.slug.includes(cat.replace(/\s/g, "-")));
   const [featured, ...archive] = list;
 
   return (
@@ -55,7 +62,10 @@ function JournalPage() {
 
       <div className="mx-auto max-w-[1600px] px-4 py-12 lg:px-8 lg:py-16">
         {available.length > 0 && (
-          <nav aria-label="Journal categories" className="no-scrollbar flex gap-x-8 overflow-x-auto border-b border-border pb-4">
+          <nav
+            aria-label="Journal categories"
+            className="no-scrollbar flex gap-x-8 overflow-x-auto border-b border-border pb-4"
+          >
             {["all", ...available].map((c) => (
               <button
                 key={c}
@@ -84,11 +94,23 @@ function JournalPage() {
                   : "Stories, photographs and road notes are published here. Nothing is written on the artist's behalf."}
             </p>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-              <Link to="/" hash="newsletter" className="eyebrow bg-amber px-7 py-4 text-amber-foreground">
+              <Link
+                to="/"
+                hash="newsletter"
+                className="eyebrow bg-amber px-7 py-4 text-amber-foreground"
+              >
                 {lang === "fr" ? "Prévenez-moi" : lang === "es" ? "Avísenme" : "Notify me"}
               </Link>
-              <Link to="/gallery" className="eyebrow self-center text-muted-foreground hover:text-primary">
-                {lang === "fr" ? "Voir l'archive photo" : lang === "es" ? "Ver el archivo" : "See the photo archive"} →
+              <Link
+                to="/gallery"
+                className="eyebrow self-center text-muted-foreground hover:text-primary"
+              >
+                {lang === "fr"
+                  ? "Voir l'archive photo"
+                  : lang === "es"
+                    ? "Ver el archivo"
+                    : "See the photo archive"}{" "}
+                →
               </Link>
             </div>
           </section>
@@ -150,7 +172,9 @@ function JournalPage() {
                         <p className="display mt-2 text-[clamp(1.75rem,5vw,4rem)] leading-[0.94] group-hover:text-primary">
                           {tr(p.title)}
                         </p>
-                        <p className="mt-3 max-w-xl text-sm text-muted-foreground">{tr(p.excerpt)}</p>
+                        <p className="mt-3 max-w-xl text-sm text-muted-foreground">
+                          {tr(p.excerpt)}
+                        </p>
                       </div>
                     </Link>
                   </Reveal>

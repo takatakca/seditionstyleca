@@ -22,7 +22,12 @@ export const Route = createFileRoute("/tour/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Event not found — SEDITION MUSIC" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [
+          { title: "Event not found — SEDITION MUSIC" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     }
     const e = loaderData.event;
     const title = `${e.title} — ${e.city}, ${e.country} | SEDITION MUSIC`;
@@ -106,9 +111,13 @@ function EventPage() {
 
           <div className="mt-10">
             {event.status === "past" ? (
-              <span className="eyebrow border border-border px-6 py-4 text-muted-foreground">Archive</span>
+              <span className="eyebrow border border-border px-6 py-4 text-muted-foreground">
+                Archive
+              </span>
             ) : event.status === "sold_out" ? (
-              <span className="eyebrow border border-cuban px-6 py-4 text-cuban">{t("sold_out")}</span>
+              <span className="eyebrow border border-cuban px-6 py-4 text-cuban">
+                {t("sold_out")}
+              </span>
             ) : ticketHref ? (
               <a
                 href={ticketHref}
@@ -119,7 +128,9 @@ function EventPage() {
                 {t("tickets")}
               </a>
             ) : (
-              <span className="eyebrow border border-border px-6 py-4 text-muted-foreground">{t("notify_me")}</span>
+              <span className="eyebrow border border-border px-6 py-4 text-muted-foreground">
+                {t("notify_me")}
+              </span>
             )}
           </div>
         </div>

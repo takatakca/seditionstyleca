@@ -25,7 +25,11 @@ const secondaryNav = [
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <Link to="/" className={cn("display leading-[0.78] tracking-tight", className)} aria-label="SEDITION MUSIC">
+    <Link
+      to="/"
+      className={cn("display leading-[0.78] tracking-tight", className)}
+      aria-label="SEDITION MUSIC"
+    >
       <span className="block">Sedition</span>
       <span className="block text-primary">Music</span>
     </Link>
@@ -35,7 +39,11 @@ export function Wordmark({ className }: { className?: string }) {
 function LangSwitch({ compact }: { compact?: boolean }) {
   const { lang, setLang } = useLang();
   return (
-    <div className={cn("flex items-center gap-1", compact && "gap-2")} role="group" aria-label="Language">
+    <div
+      className={cn("flex items-center gap-1", compact && "gap-2")}
+      role="group"
+      aria-label="Language"
+    >
       {LANGS.map((l: Lang) => (
         <button
           key={l}
@@ -44,7 +52,9 @@ function LangSwitch({ compact }: { compact?: boolean }) {
           aria-pressed={lang === l}
           className={cn(
             "eyebrow rounded-sm px-1.5 py-1 transition-colors",
-            lang === l ? "text-primary underline underline-offset-4" : "text-muted-foreground hover:text-foreground",
+            lang === l
+              ? "text-primary underline underline-offset-4"
+              : "text-muted-foreground hover:text-foreground",
           )}
         >
           {l.toUpperCase()}
@@ -181,16 +191,30 @@ export function Header() {
             ))}
             <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3">
               {secondaryNav.map((item) => (
-                <Link key={item.to} to={item.to} className="text-sm text-foreground/70 hover:text-primary">
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="text-sm text-foreground/70 hover:text-primary"
+                >
                   {t(item.key)}
                 </Link>
               ))}
             </div>
             <div className="mt-10 flex gap-6 border-t border-border pt-6">
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="eyebrow text-foreground/85">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="eyebrow text-foreground/85"
+              >
                 Instagram ↗
               </a>
-              <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="eyebrow text-foreground/85">
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="eyebrow text-foreground/85"
+              >
                 YouTube ↗
               </a>
             </div>

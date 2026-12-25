@@ -8,10 +8,14 @@ export const Route = createFileRoute("/tour/")({
       { title: "On the road — SEDITION MUSIC live dates" },
       {
         name: "description",
-        content: "SEDITION MUSIC live: upcoming shows, VIP, and the tour archive between Montréal, Matanzas and Havana.",
+        content:
+          "SEDITION MUSIC live: upcoming shows, VIP, and the tour archive between Montréal, Matanzas and Havana.",
       },
       { property: "og:title", content: "On the road — SEDITION MUSIC live dates" },
-      { property: "og:description", content: "Upcoming shows and tour archive from Montréal to Havana." },
+      {
+        property: "og:description",
+        content: "Upcoming shows and tour archive from Montréal to Havana.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -62,24 +66,52 @@ function TourPage() {
                   ? "No hay fechas confirmadas públicamente. Regístrate para recibir el aviso."
                   : "No publicly confirmed dates yet. Sign up to be alerted at announcement."}
             </p>
-            <Link to="/" hash="newsletter" className="eyebrow shrink-0 bg-amber px-6 py-4 text-amber-foreground">
+            <Link
+              to="/"
+              hash="newsletter"
+              className="eyebrow shrink-0 bg-amber px-6 py-4 text-amber-foreground"
+            >
               {t("notify_me")}
             </Link>
           </div>
         ) : (
           <div className="mt-6">
             {upcomingEvents.map((e) => (
-              <TourRow key={e.id} slug={e.slug} date={e.date} city={e.city} country={e.country} title={e.title} venue={e.venue} poster={e.poster_url} cta={t("tickets")} />
+              <TourRow
+                key={e.id}
+                slug={e.slug}
+                date={e.date}
+                city={e.city}
+                country={e.country}
+                title={e.title}
+                venue={e.venue}
+                poster={e.poster_url}
+                cta={t("tickets")}
+              />
             ))}
           </div>
         )}
 
         <p className="eyebrow mt-20 text-muted-foreground">
-          {lang === "fr" ? "Archives de tournée" : lang === "es" ? "Archivo de gira" : "Tour archive"}
+          {lang === "fr"
+            ? "Archives de tournée"
+            : lang === "es"
+              ? "Archivo de gira"
+              : "Tour archive"}
         </p>
         <div className="mt-4">
           {pastEvents.map((e) => (
-            <TourRow key={e.id} slug={e.slug} date={e.date} city={e.city} country={e.country} title={e.title} venue={e.venue} poster={e.poster_url} cta="View" />
+            <TourRow
+              key={e.id}
+              slug={e.slug}
+              date={e.date}
+              city={e.city}
+              country={e.country}
+              title={e.title}
+              venue={e.venue}
+              poster={e.poster_url}
+              cta="View"
+            />
           ))}
         </div>
 
@@ -94,7 +126,9 @@ function TourPage() {
             />
             <div>
               <p className="eyebrow text-amber">Poster</p>
-              <p className="display mt-3 text-[clamp(2rem,7vw,5rem)] leading-[0.9]">{pastEvents[0].title}</p>
+              <p className="display mt-3 text-[clamp(2rem,7vw,5rem)] leading-[0.9]">
+                {pastEvents[0].title}
+              </p>
               <p className="mt-3 text-sm text-muted-foreground">{tr(pastEvents[0].description)}</p>
             </div>
           </div>
@@ -145,7 +179,9 @@ function TourRow({
           {venue ? ` — ${venue}` : ""}
         </p>
       </div>
-      <span className="eyebrow shrink-0 text-amber transition-transform group-hover:translate-x-1">{cta} →</span>
+      <span className="eyebrow shrink-0 text-amber transition-transform group-hover:translate-x-1">
+        {cta} →
+      </span>
       {poster && (
         <img
           src={poster}

@@ -8,7 +8,10 @@ export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
       { title: "Your bag — SEDITION MUSIC" },
-      { name: "description", content: "Your SEDITION MUSIC bag: official goods, physical music and tour exclusives." },
+      {
+        name: "description",
+        content: "Your SEDITION MUSIC bag: official goods, physical music and tour exclusives.",
+      },
       { property: "og:title", content: "Your bag — SEDITION MUSIC" },
       { property: "og:description", content: "Your SEDITION MUSIC bag." },
       { property: "og:type", content: "website" },
@@ -19,7 +22,8 @@ export const Route = createFileRoute("/cart")({
   component: CartPage,
 });
 
-const tr = (lang: Lang, fr: string, en: string, es: string) => (lang === "fr" ? fr : lang === "es" ? es : en);
+const tr = (lang: Lang, fr: string, en: string, es: string) =>
+  lang === "fr" ? fr : lang === "es" ? es : en;
 
 function CartPage() {
   const { lang } = useLang();
@@ -38,7 +42,10 @@ function CartPage() {
           <p className="max-w-xl text-sm text-muted-foreground">
             {tr(lang, "Votre sac est vide.", "Your bag is empty.", "Tu bolsa está vacía.")}
           </p>
-          <Link to="/shop" className="eyebrow mt-8 inline-block bg-primary px-7 py-4 text-primary-foreground">
+          <Link
+            to="/shop"
+            className="eyebrow mt-8 inline-block bg-primary px-7 py-4 text-primary-foreground"
+          >
             SEDITION DROP 001 →
           </Link>
         </div>
@@ -48,28 +55,64 @@ function CartPage() {
             {items.map((i) => {
               const m = primaryMedia(i.product);
               return (
-                <li key={i.key} className="grid grid-cols-[6rem_1fr_auto] items-start gap-6 border-b border-border py-6 first:border-t">
+                <li
+                  key={i.key}
+                  className="grid grid-cols-[6rem_1fr_auto] items-start gap-6 border-b border-border py-6 first:border-t"
+                >
                   {m ? (
-                    <img src={m.url} alt={m.alt[lang]} loading="lazy" className="aspect-square w-24 object-cover" />
+                    <img
+                      src={m.url}
+                      alt={m.alt[lang]}
+                      loading="lazy"
+                      className="aspect-square w-24 object-cover"
+                    />
                   ) : (
                     <div className="aspect-square w-24 bg-card" />
                   )}
                   <div>
-                    <Link to="/shop/$slug" params={{ slug: i.product.slug }} className="display text-2xl hover:text-primary">
+                    <Link
+                      to="/shop/$slug"
+                      params={{ slug: i.product.slug }}
+                      className="display text-2xl hover:text-primary"
+                    >
                       {i.product.name}
                     </Link>
                     <p className="eyebrow mt-1 text-muted-foreground">{variantLabel(i.variant)}</p>
-                    {i.is_demo && <p className="eyebrow mt-1 text-amber">{tr(lang, "Aperçu", "Preview", "Vista previa")}</p>}
+                    {i.is_demo && (
+                      <p className="eyebrow mt-1 text-amber">
+                        {tr(lang, "Aperçu", "Preview", "Vista previa")}
+                      </p>
+                    )}
                     <div className="mt-3 flex items-center gap-4">
-                      <button type="button" aria-label="Decrease" className="display text-xl" onClick={() => setQuantity(i.product_id, i.variant_id, i.quantity - 1)}>−</button>
+                      <button
+                        type="button"
+                        aria-label="Decrease"
+                        className="display text-xl"
+                        onClick={() => setQuantity(i.product_id, i.variant_id, i.quantity - 1)}
+                      >
+                        −
+                      </button>
                       <span className="display text-xl">{i.quantity}</span>
-                      <button type="button" aria-label="Increase" className="display text-xl" onClick={() => setQuantity(i.product_id, i.variant_id, i.quantity + 1)}>+</button>
-                      <button type="button" className="eyebrow ml-4 text-muted-foreground hover:text-primary" onClick={() => remove(i.product_id, i.variant_id)}>
+                      <button
+                        type="button"
+                        aria-label="Increase"
+                        className="display text-xl"
+                        onClick={() => setQuantity(i.product_id, i.variant_id, i.quantity + 1)}
+                      >
+                        +
+                      </button>
+                      <button
+                        type="button"
+                        className="eyebrow ml-4 text-muted-foreground hover:text-primary"
+                        onClick={() => remove(i.product_id, i.variant_id)}
+                      >
                         {tr(lang, "Retirer", "Remove", "Quitar")}
                       </button>
                     </div>
                   </div>
-                  <p className="eyebrow">{i.unit_price !== null ? `${currency} ${i.unit_price * i.quantity}` : "—"}</p>
+                  <p className="eyebrow">
+                    {i.unit_price !== null ? `${currency} ${i.unit_price * i.quantity}` : "—"}
+                  </p>
                 </li>
               );
             })}
@@ -77,8 +120,12 @@ function CartPage() {
 
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="flex items-baseline justify-between border-t border-border pt-6">
-              <span className="eyebrow text-muted-foreground">{tr(lang, "Sous-total", "Subtotal", "Subtotal")}</span>
-              <span className="display text-3xl">{subtotal !== null ? `${currency} ${subtotal}` : "—"}</span>
+              <span className="eyebrow text-muted-foreground">
+                {tr(lang, "Sous-total", "Subtotal", "Subtotal")}
+              </span>
+              <span className="display text-3xl">
+                {subtotal !== null ? `${currency} ${subtotal}` : "—"}
+              </span>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">{SHIPPING_NOTICE_LONG[lang]}</p>
             {hasDemoItems && (
@@ -93,17 +140,30 @@ function CartPage() {
             )}
             {hasDemoItems || subtotal === null ? (
               <span className="eyebrow mt-8 block cursor-not-allowed bg-muted px-8 py-5 text-center text-muted-foreground">
-                {tr(lang, "Paiement bientôt disponible", "Checkout opens at launch", "Pago disponible al lanzamiento")}
+                {tr(
+                  lang,
+                  "Paiement bientôt disponible",
+                  "Checkout opens at launch",
+                  "Pago disponible al lanzamiento",
+                )}
               </span>
             ) : (
-              <Link to="/checkout" className="eyebrow mt-8 block bg-primary px-8 py-5 text-center text-primary-foreground">
+              <Link
+                to="/checkout"
+                className="eyebrow mt-8 block bg-primary px-8 py-5 text-center text-primary-foreground"
+              >
                 {tr(lang, "Passer à la caisse", "Checkout", "Pagar")}
               </Link>
             )}
-            <Link to="/shop" className="eyebrow mt-4 block text-center text-muted-foreground hover:text-primary">
+            <Link
+              to="/shop"
+              className="eyebrow mt-4 block text-center text-muted-foreground hover:text-primary"
+            >
               {tr(lang, "Continuer les achats", "Continue shopping", "Seguir comprando")}
             </Link>
-            <p className="eyebrow mt-6 text-center text-muted-foreground/70">{SHIPPING_NOTICE[lang]}</p>
+            <p className="eyebrow mt-6 text-center text-muted-foreground/70">
+              {SHIPPING_NOTICE[lang]}
+            </p>
           </div>
         </div>
       )}

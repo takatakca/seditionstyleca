@@ -5,9 +5,15 @@ export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
       { title: "Search — SEDITION MUSIC" },
-      { name: "description", content: "Search — official SEDITION MUSIC platform, between Québec and Cuba." },
+      {
+        name: "description",
+        content: "Search — official SEDITION MUSIC platform, between Québec and Cuba.",
+      },
       { property: "og:title", content: "Search — SEDITION MUSIC" },
-      { property: "og:description", content: "Search — official SEDITION MUSIC platform, between Québec and Cuba." },
+      {
+        property: "og:description",
+        content: "Search — official SEDITION MUSIC platform, between Québec and Cuba.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

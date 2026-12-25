@@ -52,7 +52,11 @@ function loadYouTubeApi(): Promise<void> {
 let autoplayOwner: symbol | null = null;
 
 const copy = {
-  soundOff: { fr: "Son coupé — touchez pour écouter", en: "Sound off — tap to hear", es: "Sin sonido — toca para oír" },
+  soundOff: {
+    fr: "Son coupé — touchez pour écouter",
+    en: "Sound off — tap to hear",
+    es: "Sin sonido — toca para oír",
+  },
   soundOn: { fr: "Couper le son", en: "Mute", es: "Silenciar" },
   play: { fr: "Lecture", en: "Play", es: "Reproducir" },
   pause: { fr: "Pause", en: "Pause", es: "Pausa" },
@@ -194,8 +198,14 @@ export function YouTubeStage({
   const showPoster = !active || !ready || blocked;
 
   return (
-    <div ref={hostRef} className={cn("relative aspect-video w-full overflow-hidden bg-surface", className)}>
-      <div ref={mountRef} className={cn("size-full", showPoster && "pointer-events-none opacity-0")} />
+    <div
+      ref={hostRef}
+      className={cn("relative aspect-video w-full overflow-hidden bg-surface", className)}
+    >
+      <div
+        ref={mountRef}
+        className={cn("size-full", showPoster && "pointer-events-none opacity-0")}
+      />
 
       {/* Poster frame: instant, no spinner, no broken player. */}
       {showPoster && (
@@ -218,7 +228,9 @@ export function YouTubeStage({
             </span>
           </span>
           {blocked && (
-            <span className="eyebrow absolute bottom-4 left-4 text-foreground/70">{tr(copy.blocked)}</span>
+            <span className="eyebrow absolute bottom-4 left-4 text-foreground/70">
+              {tr(copy.blocked)}
+            </span>
           )}
         </button>
       )}
@@ -246,7 +258,9 @@ export function YouTubeStage({
               )}
             >
               {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
-              <span className="hidden sm:inline">{muted ? tr(copy.soundOff) : tr(copy.soundOn)}</span>
+              <span className="hidden sm:inline">
+                {muted ? tr(copy.soundOff) : tr(copy.soundOn)}
+              </span>
               <span className="sm:hidden">{muted ? "Sound on" : "Mute"}</span>
             </button>
           </div>

@@ -113,7 +113,9 @@ export function ListenButton({
                     className="group flex items-baseline justify-between border-t border-border py-4 last:border-b"
                   >
                     <span className="flex items-baseline gap-4">
-                      <span className="eyebrow text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="eyebrow text-muted-foreground">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       <span className="display text-2xl transition-colors group-hover:text-primary">
                         {PLATFORM_LABEL[l.platform]}
                       </span>

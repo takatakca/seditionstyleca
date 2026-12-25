@@ -32,9 +32,30 @@ type Frame = {
 
 /** Only real, artist-supplied photography. No invented metadata. */
 const frames: Frame[] = [
-  { id: "f1", src: media.heroCar, alt: "Sedition with a classic car in Cuba", category: "cuba", location: "Cuba", credit: null },
-  { id: "f2", src: media.nightlife, alt: "Night out in Matanzas, Cuba", category: "road", location: "Matanzas, Cuba", credit: null },
-  { id: "f3", src: media.posterFiesta, alt: "Fiesta Pa' Mi Gente concert poster", category: "live", location: "Matanzas, Cuba", credit: null },
+  {
+    id: "f1",
+    src: media.heroCar,
+    alt: "Sedition with a classic car in Cuba",
+    category: "cuba",
+    location: "Cuba",
+    credit: null,
+  },
+  {
+    id: "f2",
+    src: media.nightlife,
+    alt: "Night out in Matanzas, Cuba",
+    category: "road",
+    location: "Matanzas, Cuba",
+    credit: null,
+  },
+  {
+    id: "f3",
+    src: media.posterFiesta,
+    alt: "Fiesta Pa' Mi Gente concert poster",
+    category: "live",
+    location: "Matanzas, Cuba",
+    credit: null,
+  },
 ];
 
 const CATS = ["all", "live", "cuba", "road", "studio", "backstage"] as const;
@@ -75,7 +96,10 @@ function GalleryPage() {
       </header>
 
       <div className="mx-auto max-w-[1600px] px-4 py-10 lg:px-8 lg:py-14">
-        <nav aria-label="Gallery categories" className="no-scrollbar flex gap-x-8 overflow-x-auto border-b border-border pb-4">
+        <nav
+          aria-label="Gallery categories"
+          className="no-scrollbar flex gap-x-8 overflow-x-auto border-b border-border pb-4"
+        >
           {available.map((c) => (
             <button
               key={c}
@@ -91,13 +115,18 @@ function GalleryPage() {
 
         {list.length === 0 ? (
           <p className="py-20 text-sm text-muted-foreground">
-            {lang === "fr" ? "Archive à venir." : lang === "es" ? "Archivo próximamente." : "Archive coming soon."}
+            {lang === "fr"
+              ? "Archive à venir."
+              : lang === "es"
+                ? "Archivo próximamente."
+                : "Archive coming soon."}
           </p>
         ) : (
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-6">
             {list.map((f, i) => {
               const span = i % 3 === 0 ? "lg:col-span-4" : "lg:col-span-2";
-              const ratio = i % 3 === 1 ? "aspect-[3/4]" : i % 3 === 2 ? "aspect-square" : "aspect-[16/10]";
+              const ratio =
+                i % 3 === 1 ? "aspect-[3/4]" : i % 3 === 2 ? "aspect-square" : "aspect-[16/10]";
               return (
                 <Reveal key={f.id} className={`col-span-2 ${span}`}>
                   <button
@@ -114,7 +143,9 @@ function GalleryPage() {
                     />
                     <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-background/70 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       <span className="eyebrow text-foreground">{f.location ?? f.category}</span>
-                      {f.credit && <span className="eyebrow text-muted-foreground">{f.credit}</span>}
+                      {f.credit && (
+                        <span className="eyebrow text-muted-foreground">{f.credit}</span>
+                      )}
                     </span>
                   </button>
                 </Reveal>
@@ -136,7 +167,11 @@ function GalleryPage() {
             <p className="eyebrow text-muted-foreground">
               {String((open ?? 0) + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")}
             </p>
-            <button type="button" onClick={() => setOpen(null)} className="eyebrow text-foreground hover:text-primary">
+            <button
+              type="button"
+              onClick={() => setOpen(null)}
+              className="eyebrow text-foreground hover:text-primary"
+            >
               {lang === "fr" ? "Fermer" : lang === "es" ? "Cerrar" : "Close"} ✕
             </button>
           </div>
@@ -146,7 +181,10 @@ function GalleryPage() {
             className="mx-auto my-6 max-h-[75svh] w-auto max-w-full object-contain"
             onClick={(e) => e.stopPropagation()}
           />
-          <div className="flex items-end justify-between gap-6" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="flex items-end justify-between gap-6"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div>
               <p className="eyebrow text-foreground">{current.alt}</p>
               <p className="eyebrow mt-1 text-muted-foreground">
@@ -154,10 +192,20 @@ function GalleryPage() {
               </p>
             </div>
             <div className="flex gap-6">
-              <button type="button" onClick={() => move(-1)} className="eyebrow hover:text-primary" aria-label="Previous image">
+              <button
+                type="button"
+                onClick={() => move(-1)}
+                className="eyebrow hover:text-primary"
+                aria-label="Previous image"
+              >
                 ← {lang === "fr" ? "Préc." : "Prev"}
               </button>
-              <button type="button" onClick={() => move(1)} className="eyebrow hover:text-primary" aria-label="Next image">
+              <button
+                type="button"
+                onClick={() => move(1)}
+                className="eyebrow hover:text-primary"
+                aria-label="Next image"
+              >
                 {lang === "fr" ? "Suiv." : "Next"} →
               </button>
             </div>

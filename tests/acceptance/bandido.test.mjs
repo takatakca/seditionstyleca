@@ -1,13 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-const read = p => readFileSync(new URL("../../" + p, import.meta.url), "utf8");
+const read = (p) => readFileSync(new URL("../../" + p, import.meta.url), "utf8");
 const popup = read("src/components/site/BandidoPopup.tsx");
 const server = read("src/lib/takatak/bandido.functions.ts");
 const identity = read("src/lib/takatak/identity.server.ts");
 const home = read("src/routes/index.tsx");
-const submit = popup.slice(popup.indexOf("const submit = async"), popup.indexOf("if (!open) return null"));
-const consent = identity.slice(identity.indexOf("async recordConsent("), identity.indexOf("async recordMarketingTouchpoint("));
+const submit = popup.slice(
+  popup.indexOf("const submit = async"),
+  popup.indexOf("if (!open) return null"),
+);
+const consent = identity.slice(
+  identity.indexOf("async recordConsent("),
+  identity.indexOf("async recordMarketingTouchpoint("),
+);
 const newsletter = home.slice(home.indexOf("function Newsletter()"));
 test("signup marker is constant and contains no address", () => {
   assert.match(submit, /localStorage\.setItem\(SIGNUP_KEY, "1"\)/);
@@ -39,7 +45,10 @@ test("server uses one atomic RPC and fails closed", () => {
   assert.doesNotMatch(server, /\.from\(|recordConsent\(|resolvePerson\(/);
 });
 test("retry key stays in memory and is reused for matching payload", () => {
-  assert.match(submit, /attempt\.current\?\.email !== normalized \|\| attempt\.current\?\.lang !== lang/);
+  assert.match(
+    submit,
+    /attempt\.current\?\.email !== normalized \|\| attempt\.current\?\.lang !== lang/,
+  );
   assert.match(submit, /window\.crypto\.randomUUID\(\)/);
   assert.match(submit, /requestId: attempt\.current\.requestId/);
   assert.equal((submit.match(/localStorage\.setItem/g) ?? []).length, 1);

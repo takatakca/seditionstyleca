@@ -28,7 +28,10 @@ export function PageShell({
           <div className="border border-dashed border-border p-10 text-center">
             <p className="eyebrow text-amber">{t("coming_soon")}</p>
             <p className="mt-3 text-sm text-muted-foreground">{t("in_preparation")}</p>
-            <Link to="/" className="eyebrow mt-6 inline-block text-primary underline underline-offset-4">
+            <Link
+              to="/"
+              className="eyebrow mt-6 inline-block text-primary underline underline-offset-4"
+            >
               {t("back_home")}
             </Link>
           </div>
