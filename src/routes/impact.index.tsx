@@ -13,7 +13,10 @@ export const Route = createFileRoute("/impact/")({
           "Documentary chapters on the community work SEDITION MUSIC carries out in Cuba: the people, the projects and how to help move them forward.",
       },
       { property: "og:title", content: "Cuba is part of the story — SEDITION Impact" },
-      { property: "og:description", content: "Music travels. So does help. Community work between Québec and Cuba." },
+      {
+        property: "og:description",
+        content: "Music travels. So does help. Community work between Québec and Cuba.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -54,7 +57,10 @@ function ImpactPage() {
       <div className="mx-auto max-w-[1600px] px-4 py-16 lg:px-8 lg:py-24">
         {/* 01 — WHY CUBA */}
         <section>
-          <ChapterRule index="01" label={lang === "fr" ? "Pourquoi Cuba" : lang === "es" ? "Por qué Cuba" : "Why Cuba"} />
+          <ChapterRule
+            index="01"
+            label={lang === "fr" ? "Pourquoi Cuba" : lang === "es" ? "Por qué Cuba" : "Why Cuba"}
+          />
           <Reveal className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-20">
             <p className="display text-[clamp(1.75rem,5vw,3.75rem)] leading-[1.02]">
               {lang === "fr"
@@ -75,7 +81,10 @@ function ImpactPage() {
 
         {/* 02 — THE PEOPLE */}
         <section className="mt-24">
-          <ChapterRule index="02" label={lang === "fr" ? "Les gens" : lang === "es" ? "La gente" : "The people"} />
+          <ChapterRule
+            index="02"
+            label={lang === "fr" ? "Les gens" : lang === "es" ? "La gente" : "The people"}
+          />
           <Reveal className="mt-10">
             <figure>
               <img
@@ -91,10 +100,17 @@ function ImpactPage() {
 
         {/* 03 — THE PROJECTS */}
         <section className="mt-24">
-          <ChapterRule index="03" label={lang === "fr" ? "Les projets" : lang === "es" ? "Los proyectos" : "The projects"} />
+          <ChapterRule
+            index="03"
+            label={lang === "fr" ? "Les projets" : lang === "es" ? "Los proyectos" : "The projects"}
+          />
           {projects.length === 0 ? (
             <p className="mt-10 max-w-xl text-sm text-muted-foreground">
-              {lang === "fr" ? "Projets à venir." : lang === "es" ? "Proyectos próximamente." : "Projects coming soon."}
+              {lang === "fr"
+                ? "Projets à venir."
+                : lang === "es"
+                  ? "Proyectos próximamente."
+                  : "Projects coming soon."}
             </p>
           ) : (
             <div className="mt-12 space-y-24">
@@ -123,7 +139,12 @@ function ImpactPage() {
                       </p>
                       <p className="mt-4 max-w-md text-sm text-muted-foreground">{tr(c.summary)}</p>
                       <span className="eyebrow mt-6 inline-block text-primary">
-                        {lang === "fr" ? "Voir le projet" : lang === "es" ? "Ver el proyecto" : "View project"} →
+                        {lang === "fr"
+                          ? "Voir le projet"
+                          : lang === "es"
+                            ? "Ver el proyecto"
+                            : "View project"}{" "}
+                        →
                       </span>
                     </div>
                   </Link>
@@ -135,7 +156,16 @@ function ImpactPage() {
 
         {/* 04 — FROM THE GROUND */}
         <section className="mt-24">
-          <ChapterRule index="04" label={lang === "fr" ? "Sur le terrain" : lang === "es" ? "Desde el terreno" : "From the ground"} />
+          <ChapterRule
+            index="04"
+            label={
+              lang === "fr"
+                ? "Sur le terrain"
+                : lang === "es"
+                  ? "Desde el terreno"
+                  : "From the ground"
+            }
+          />
           <div className="mt-10">
             {journalPosts.length === 0 ? (
               <p className="display text-[clamp(1.5rem,4vw,3rem)] leading-[1.05] text-foreground/50">
@@ -151,9 +181,16 @@ function ImpactPage() {
                   <li key={p.id}>
                     <Link to="/journal/$slug" params={{ slug: p.slug }} className="group block">
                       {p.image_url && (
-                        <img src={p.image_url} alt={tr(p.title)} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                        <img
+                          src={p.image_url}
+                          alt={tr(p.title)}
+                          loading="lazy"
+                          className="aspect-[4/3] w-full object-cover"
+                        />
                       )}
-                      <p className="display mt-3 text-2xl group-hover:text-primary">{tr(p.title)}</p>
+                      <p className="display mt-3 text-2xl group-hover:text-primary">
+                        {tr(p.title)}
+                      </p>
                     </Link>
                   </li>
                 ))}
@@ -166,7 +203,13 @@ function ImpactPage() {
         <section className="mt-24">
           <ChapterRule
             index="05"
-            label={lang === "fr" ? "Faire avancer" : lang === "es" ? "Hacerlo avanzar" : "Help move it forward"}
+            label={
+              lang === "fr"
+                ? "Faire avancer"
+                : lang === "es"
+                  ? "Hacerlo avanzar"
+                  : "Help move it forward"
+            }
           />
           <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-6">
             <p className="display text-[clamp(2.5rem,10vw,8rem)] leading-[0.85]">
@@ -177,8 +220,12 @@ function ImpactPage() {
               <Link to="/donate" className="eyebrow bg-cuban px-7 py-4 text-cuban-foreground">
                 {lang === "fr" ? "Faire un don" : lang === "es" ? "Donar" : "Donate"}
               </Link>
-              <Link to="/contact" className="eyebrow self-center text-muted-foreground hover:text-primary">
-                {lang === "fr" ? "Devenir bénévole" : lang === "es" ? "Voluntariado" : "Volunteer"} →
+              <Link
+                to="/contact"
+                className="eyebrow self-center text-muted-foreground hover:text-primary"
+              >
+                {lang === "fr" ? "Devenir bénévole" : lang === "es" ? "Voluntariado" : "Volunteer"}{" "}
+                →
               </Link>
             </div>
           </div>

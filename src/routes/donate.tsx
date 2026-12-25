@@ -9,7 +9,8 @@ export const Route = createFileRoute("/donate")({
       { title: "Give with purpose — SEDITION MUSIC" },
       {
         name: "description",
-        content: "Support the community work SEDITION MUSIC carries out in Cuba. One-time or monthly giving.",
+        content:
+          "Support the community work SEDITION MUSIC carries out in Cuba. One-time or monthly giving.",
       },
       { property: "og:title", content: "Give with purpose — SEDITION MUSIC" },
       { property: "og:description", content: "Support the work in Cuba: one-time or monthly." },
@@ -74,7 +75,9 @@ function DonatePage() {
                   onClick={() => setFreq(f)}
                   aria-pressed={freq === f}
                   className={`eyebrow px-6 py-5 transition-colors ${
-                    freq === f ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
+                    freq === f
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {f === "once"
@@ -96,7 +99,11 @@ function DonatePage() {
           {/* Amount */}
           <fieldset className="mt-10">
             <legend className="eyebrow text-muted-foreground">
-              {lang === "fr" ? `Montant (${CURRENCY})` : lang === "es" ? `Monto (${CURRENCY})` : `Amount (${CURRENCY})`}
+              {lang === "fr"
+                ? `Montant (${CURRENCY})`
+                : lang === "es"
+                  ? `Monto (${CURRENCY})`
+                  : `Amount (${CURRENCY})`}
             </legend>
             <div className="mt-3 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-5">
               {AMOUNTS.map((a) => (
@@ -106,7 +113,9 @@ function DonatePage() {
                   onClick={() => setAmount(a)}
                   aria-pressed={amount === a}
                   className={`display px-4 py-6 text-2xl transition-colors ${
-                    amount === a ? "bg-foreground text-background" : "bg-background text-foreground hover:text-primary"
+                    amount === a
+                      ? "bg-foreground text-background"
+                      : "bg-background text-foreground hover:text-primary"
                   }`}
                 >
                   ${a}
@@ -117,7 +126,9 @@ function DonatePage() {
                 onClick={() => setAmount("custom")}
                 aria-pressed={amount === "custom"}
                 className={`eyebrow px-4 py-6 transition-colors ${
-                  amount === "custom" ? "bg-foreground text-background" : "bg-background text-muted-foreground hover:text-foreground"
+                  amount === "custom"
+                    ? "bg-foreground text-background"
+                    : "bg-background text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {lang === "fr" ? "Autre" : lang === "es" ? "Otro" : "Custom"}
@@ -125,7 +136,9 @@ function DonatePage() {
             </div>
             {amount === "custom" && (
               <label className="mt-4 block">
-                <span className="sr-only">{lang === "fr" ? "Montant personnalisé" : "Custom amount"}</span>
+                <span className="sr-only">
+                  {lang === "fr" ? "Montant personnalisé" : "Custom amount"}
+                </span>
                 <input
                   type="number"
                   min={1}
@@ -167,7 +180,11 @@ function DonatePage() {
             aria-describedby="donation-unavailable"
             className="eyebrow mt-12 w-full bg-cuban px-8 py-5 text-cuban-foreground disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground"
           >
-            {lang === "fr" ? "Continuer vers le don" : lang === "es" ? "Continuar con la donación" : "Continue to donation"}
+            {lang === "fr"
+              ? "Continuer vers le don"
+              : lang === "es"
+                ? "Continuar con la donación"
+                : "Continue to donation"}
           </button>
 
           <p id="donation-unavailable" role="status" className="mt-4 text-xs text-muted-foreground">
@@ -193,7 +210,11 @@ function DonatePage() {
           <ul className="mt-8 space-y-4 border-t border-border pt-6">
             {impactCampaigns.map((c) => (
               <li key={c.id}>
-                <Link to="/impact/$slug" params={{ slug: c.slug }} className="group flex items-baseline justify-between gap-6 border-b border-border pb-4">
+                <Link
+                  to="/impact/$slug"
+                  params={{ slug: c.slug }}
+                  className="group flex items-baseline justify-between gap-6 border-b border-border pb-4"
+                >
                   <span className="display text-2xl group-hover:text-primary">{tr(c.title)}</span>
                   <span className="eyebrow text-muted-foreground">→</span>
                 </Link>

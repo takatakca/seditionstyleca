@@ -5,13 +5,14 @@ const root = process.cwd();
 const routesDir = join(root, "src", "routes");
 
 const routeNames = readdirSync(routesDir)
-  .filter((name) =>
-    name === "login.tsx" ||
-    name === "signup.tsx" ||
-    name === "account.tsx" ||
-    name === "staff.check-in.tsx" ||
-    name.startsWith("admin.") ||
-    name.startsWith("dashboard.")
+  .filter(
+    (name) =>
+      name === "login.tsx" ||
+      name === "signup.tsx" ||
+      name === "account.tsx" ||
+      name === "staff.check-in.tsx" ||
+      name.startsWith("admin.") ||
+      name.startsWith("dashboard."),
   )
   .sort();
 

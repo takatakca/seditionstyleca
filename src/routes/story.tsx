@@ -9,7 +9,8 @@ export const Route = createFileRoute("/story")({
       { title: "Between Québec and Cuba — the SEDITION story" },
       {
         name: "description",
-        content: "The story of SEDITION MUSIC: hip-hop written between Québec and Cuba, on the road and in the studio.",
+        content:
+          "The story of SEDITION MUSIC: hip-hop written between Québec and Cuba, on the road and in the studio.",
       },
       { property: "og:title", content: "Between Québec and Cuba — the SEDITION story" },
       { property: "og:description", content: "Hip-hop written between Québec and Cuba." },
@@ -25,7 +26,11 @@ const CHAPTERS = [
   { i: "02", label: { fr: "Québec", en: "Québec", es: "Québec" }, image: null },
   { i: "03", label: { fr: "Cuba", en: "Cuba", es: "Cuba" }, image: media.heroCar },
   { i: "04", label: { fr: "La musique", en: "The music", es: "La música" }, image: null },
-  { i: "05", label: { fr: "La route", en: "The road", es: "La carretera" }, image: media.nightlife },
+  {
+    i: "05",
+    label: { fr: "La route", en: "The road", es: "La carretera" },
+    image: media.nightlife,
+  },
   { i: "06", label: { fr: "La suite", en: "What's next", es: "Lo que viene" }, image: null },
 ] as const;
 
@@ -75,7 +80,12 @@ function StoryPage() {
               </Reveal>
               {c.image && (
                 <Reveal className="mt-10">
-                  <img src={c.image} alt={c.label.en} loading="lazy" className="h-[70svh] w-full object-cover" />
+                  <img
+                    src={c.image}
+                    alt={c.label.en}
+                    loading="lazy"
+                    className="h-[70svh] w-full object-cover"
+                  />
                 </Reveal>
               )}
             </section>
@@ -101,8 +111,16 @@ function StoryPage() {
                 </li>
               ))}
             </ul>
-            <Link to="/music" className="eyebrow mt-5 inline-block text-primary underline underline-offset-4">
-              {lang === "fr" ? "Tout le catalogue" : lang === "es" ? "Todo el catálogo" : "Full catalogue"} →
+            <Link
+              to="/music"
+              className="eyebrow mt-5 inline-block text-primary underline underline-offset-4"
+            >
+              {lang === "fr"
+                ? "Tout le catalogue"
+                : lang === "es"
+                  ? "Todo el catálogo"
+                  : "Full catalogue"}{" "}
+              →
             </Link>
           </div>
           <div>
@@ -117,8 +135,16 @@ function StoryPage() {
                 className="paper mt-4 w-full max-w-sm rotate-[-1.5deg] object-cover transition-transform duration-700 hover:rotate-0"
               />
             )}
-            <Link to="/tour" className="eyebrow mt-5 inline-block text-primary underline underline-offset-4">
-              {lang === "fr" ? "Dates et archives" : lang === "es" ? "Fechas y archivo" : "Dates and archive"} →
+            <Link
+              to="/tour"
+              className="eyebrow mt-5 inline-block text-primary underline underline-offset-4"
+            >
+              {lang === "fr"
+                ? "Dates et archives"
+                : lang === "es"
+                  ? "Fechas y archivo"
+                  : "Dates and archive"}{" "}
+              →
             </Link>
           </div>
         </section>

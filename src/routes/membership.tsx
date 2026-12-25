@@ -10,7 +10,8 @@ export const Route = createFileRoute("/membership")({
       { title: "Sedition Crew — access beyond the stage" },
       {
         name: "description",
-        content: "Join the Sedition Crew: early access, exclusive media, member drops and the road journal.",
+        content:
+          "Join the Sedition Crew: early access, exclusive media, member drops and the road journal.",
       },
       { property: "og:title", content: "Sedition Crew — access beyond the stage" },
       { property: "og:description", content: "Backstage access to SEDITION MUSIC." },
@@ -71,7 +72,9 @@ function CrewPage() {
               }`}
             >
               <span className="display text-3xl">{String(i + 1).padStart(2, "0")}</span>
-              <span className={`display text-[clamp(1.75rem,5vw,3.5rem)] leading-none ${active === t.id ? "text-primary" : ""}`}>
+              <span
+                className={`display text-[clamp(1.75rem,5vw,3.5rem)] leading-none ${active === t.id ? "text-primary" : ""}`}
+              >
                 {t.name}
               </span>
             </button>
@@ -79,7 +82,10 @@ function CrewPage() {
         </div>
 
         {/* Selected tier content */}
-        <Reveal key={tier.id} className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-20">
+        <Reveal
+          key={tier.id}
+          className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-20"
+        >
           <img
             src={TIER_IMAGE[tier.id] ?? media.nightlife}
             alt={`${tier.name} tier`}
@@ -109,7 +115,9 @@ function CrewPage() {
             <ul className="mt-8 space-y-4">
               {tier.benefits.map((b, i) => (
                 <li key={i} className="flex gap-6 border-b border-border pb-4">
-                  <span className="eyebrow text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="eyebrow text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <span className="display text-2xl">{tr(b)}</span>
                 </li>
               ))}
@@ -121,9 +129,18 @@ function CrewPage() {
               aria-describedby="membership-unavailable"
               className="eyebrow mt-10 inline-block cursor-not-allowed bg-primary/40 px-8 py-5 text-primary-foreground"
             >
-              {lang === "fr" ? `Rejoindre ${tier.name}` : lang === "es" ? `Unirse a ${tier.name}` : `Join ${tier.name}`} — {lang === "fr" ? "bientôt" : lang === "es" ? "próximamente" : "coming soon"}
+              {lang === "fr"
+                ? `Rejoindre ${tier.name}`
+                : lang === "es"
+                  ? `Unirse a ${tier.name}`
+                  : `Join ${tier.name}`}{" "}
+              — {lang === "fr" ? "bientôt" : lang === "es" ? "próximamente" : "coming soon"}
             </button>
-            <p id="membership-unavailable" role="status" className="mt-4 max-w-xl text-xs text-muted-foreground">
+            <p
+              id="membership-unavailable"
+              role="status"
+              className="mt-4 max-w-xl text-xs text-muted-foreground"
+            >
               {lang === "fr"
                 ? "L'inscription des membres n'est pas encore disponible : l'authentification sécurisée et l'attribution des avantages doivent d'abord être configurées et vérifiées. Aucun compte ne sera créé depuis ce bouton."
                 : lang === "es"

@@ -1,4 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 export const LANGS = ["fr", "en", "es"] as const;
 export type Lang = (typeof LANGS)[number];
@@ -92,7 +100,11 @@ export const dict = {
     en: "No streaming platform is configured for this release yet.",
     es: "Todavía no hay plataformas configuradas para este lanzamiento.",
   },
-  explore_music: { fr: "Explorer toute la musique", en: "Explore all music", es: "Explorar toda la música" },
+  explore_music: {
+    fr: "Explorer toute la musique",
+    en: "Explore all music",
+    es: "Explorar toda la música",
+  },
   all_dates: { fr: "Toutes les dates", en: "All tour dates", es: "Todas las fechas" },
   notify_me: { fr: "Prévenez-moi", en: "Notify me", es: "Avísame" },
   sold_out: { fr: "Complet", en: "Sold out", es: "Agotado" },

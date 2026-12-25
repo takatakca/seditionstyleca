@@ -10,7 +10,8 @@ export const Route = createFileRoute("/contact")({
       { title: "Let's talk — contact SEDITION MUSIC" },
       {
         name: "description",
-        content: "Contact SEDITION MUSIC for booking, press, collaborations, merch support or general enquiries.",
+        content:
+          "Contact SEDITION MUSIC for booking, press, collaborations, merch support or general enquiries.",
       },
       { property: "og:title", content: "Let's talk — contact SEDITION MUSIC" },
       { property: "og:description", content: "Booking, press, collaborations and support." },
@@ -37,7 +38,8 @@ function ContactPage() {
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const field = "w-full border-b border-border bg-transparent py-3 text-base outline-none placeholder:text-muted-foreground/60 focus:border-primary";
+  const field =
+    "w-full border-b border-border bg-transparent py-3 text-base outline-none placeholder:text-muted-foreground/60 focus:border-primary";
 
   return (
     <div>
@@ -109,7 +111,9 @@ function ContactPage() {
 
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
             <label>
-              <span className="eyebrow text-muted-foreground">{lang === "fr" ? "Nom" : lang === "es" ? "Nombre" : "Name"} *</span>
+              <span className="eyebrow text-muted-foreground">
+                {lang === "fr" ? "Nom" : lang === "es" ? "Nombre" : "Name"} *
+              </span>
               <input required name="name" className={field} placeholder="—" />
             </label>
             <label>
@@ -118,7 +122,11 @@ function ContactPage() {
             </label>
             <label>
               <span className="eyebrow text-muted-foreground">
-                {lang === "fr" ? "Organisation" : lang === "es" ? "Organización" : "Company / organization"}
+                {lang === "fr"
+                  ? "Organisation"
+                  : lang === "es"
+                    ? "Organización"
+                    : "Company / organization"}
               </span>
               <input name="company" className={field} placeholder="—" />
             </label>
@@ -138,26 +146,48 @@ function ContactPage() {
                   <input name="event" className={field} placeholder="—" />
                 </label>
                 <label>
-                  <span className="eyebrow text-muted-foreground">{lang === "fr" ? "Ville" : lang === "es" ? "Ciudad" : "City"}</span>
+                  <span className="eyebrow text-muted-foreground">
+                    {lang === "fr" ? "Ville" : lang === "es" ? "Ciudad" : "City"}
+                  </span>
                   <input name="city" className={field} placeholder="—" />
                 </label>
                 <label>
-                  <span className="eyebrow text-muted-foreground">{lang === "fr" ? "Pays" : lang === "es" ? "País" : "Country"}</span>
+                  <span className="eyebrow text-muted-foreground">
+                    {lang === "fr" ? "Pays" : lang === "es" ? "País" : "Country"}
+                  </span>
                   <input name="country" className={field} placeholder="—" />
                 </label>
                 <label>
-                  <span className="eyebrow text-muted-foreground">{lang === "fr" ? "Date proposée" : lang === "es" ? "Fecha propuesta" : "Proposed date"}</span>
+                  <span className="eyebrow text-muted-foreground">
+                    {lang === "fr"
+                      ? "Date proposée"
+                      : lang === "es"
+                        ? "Fecha propuesta"
+                        : "Proposed date"}
+                  </span>
                   <input type="date" name="date" className={field} />
                 </label>
                 <label>
-                  <span className="eyebrow text-muted-foreground">{lang === "fr" ? "Salle" : lang === "es" ? "Sala" : "Venue"}</span>
+                  <span className="eyebrow text-muted-foreground">
+                    {lang === "fr" ? "Salle" : lang === "es" ? "Sala" : "Venue"}
+                  </span>
                   <input name="venue" className={field} placeholder="—" />
                 </label>
                 <label>
                   <span className="eyebrow text-muted-foreground">
-                    {lang === "fr" ? "Affluence estimée" : lang === "es" ? "Aforo estimado" : "Estimated attendance"}
+                    {lang === "fr"
+                      ? "Affluence estimée"
+                      : lang === "es"
+                        ? "Aforo estimado"
+                        : "Estimated attendance"}
                   </span>
-                  <input type="number" min={0} name="attendance" className={field} placeholder="—" />
+                  <input
+                    type="number"
+                    min={0}
+                    name="attendance"
+                    className={field}
+                    placeholder="—"
+                  />
                 </label>
               </>
             )}
@@ -165,7 +195,13 @@ function ContactPage() {
 
           <label className="mt-8 block">
             <span className="eyebrow text-muted-foreground">Message *</span>
-            <textarea required name="message" rows={6} className={`${field} resize-none`} placeholder="—" />
+            <textarea
+              required
+              name="message"
+              rows={6}
+              className={`${field} resize-none`}
+              placeholder="—"
+            />
           </label>
           <label className="hidden" aria-hidden="true">
             Website
@@ -221,12 +257,22 @@ function ContactPage() {
           <p className="eyebrow text-muted-foreground">Follow</p>
           <ul className="mt-4 space-y-3">
             <li>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="display text-3xl hover:text-primary">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="display text-3xl hover:text-primary"
+              >
                 Instagram ↗
               </a>
             </li>
             <li>
-              <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="display text-3xl hover:text-primary">
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="display text-3xl hover:text-primary"
+              >
                 YouTube ↗
               </a>
             </li>

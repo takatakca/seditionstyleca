@@ -16,7 +16,15 @@ const copy = {
 } satisfies Record<string, Localized>;
 
 /** YouTube-hosted thumbnail with a graceful fallback — never a broken frame. */
-export function VideoThumb({ videoId, alt, className }: { videoId: string; alt: string; className?: string }) {
+export function VideoThumb({
+  videoId,
+  alt,
+  className,
+}: {
+  videoId: string;
+  alt: string;
+  className?: string;
+}) {
   const [src, setSrc] = useState(youtubeThumb(videoId, "max"));
   return (
     <img
@@ -51,7 +59,11 @@ export function VideoTile({
     <button
       type="button"
       onClick={onOpen}
-      className={cn("group relative block w-full overflow-hidden bg-surface text-left", ratio, className)}
+      className={cn(
+        "group relative block w-full overflow-hidden bg-surface text-left",
+        ratio,
+        className,
+      )}
       aria-label={`${tr(copy.play)} — ${video.title}`}
     >
       <VideoThumb
@@ -59,7 +71,10 @@ export function VideoTile({
         alt={video.title}
         className="absolute inset-0 transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
       />
-      <span aria-hidden className="absolute inset-0 scrim opacity-80 transition-opacity group-hover:opacity-100" />
+      <span
+        aria-hidden
+        className="absolute inset-0 scrim opacity-80 transition-opacity group-hover:opacity-100"
+      />
       <span className="absolute inset-0 flex items-center justify-center">
         <span className="flex size-14 items-center justify-center bg-primary text-primary-foreground opacity-0 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100">
           <Play className="size-5" />
@@ -67,7 +82,9 @@ export function VideoTile({
       </span>
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4">
         <span className="min-w-0">
-          <span className="display block truncate text-[clamp(1rem,2.4vw,1.75rem)] leading-tight">{video.title}</span>
+          <span className="display block truncate text-[clamp(1rem,2.4vw,1.75rem)] leading-tight">
+            {video.title}
+          </span>
           {release && <span className="eyebrow mt-1 block text-primary">{release.title}</span>}
         </span>
         <span className="eyebrow hidden shrink-0 text-foreground/70 transition-colors group-hover:text-primary sm:block">
@@ -160,7 +177,9 @@ export function VideoLightbox({
           <YouTubeStage key={video.id} videoId={video.youtube_id} title={video.title} autoplay />
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <div className="min-w-0">
-              <h2 className="display text-[clamp(1.75rem,6vw,4rem)] leading-[0.9]">{video.title}</h2>
+              <h2 className="display text-[clamp(1.75rem,6vw,4rem)] leading-[0.9]">
+                {video.title}
+              </h2>
               {release && <p className="eyebrow mt-2 text-muted-foreground">{release.title}</p>}
             </div>
             <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
@@ -193,7 +212,12 @@ export function useVideoViewer(list: Video[]) {
   const open = (v: Video) => setIndex(list.findIndex((x) => x.id === v.id));
   const viewer =
     index !== null && index >= 0 ? (
-      <VideoLightbox videos={list} index={index} onClose={() => setIndex(null)} onIndex={setIndex} />
+      <VideoLightbox
+        videos={list}
+        index={index}
+        onClose={() => setIndex(null)}
+        onIndex={setIndex}
+      />
     ) : null;
   return { open, viewer };
 }

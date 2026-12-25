@@ -24,7 +24,10 @@ export const Route = createFileRoute("/shop/$slug")({
   },
   head: ({ loaderData }) => {
     const p = loaderData ? productBySlug(loaderData.slug) : undefined;
-    if (!p) return { meta: [{ title: "Unavailable — Sedition Drop" }, { name: "robots", content: "noindex" }] };
+    if (!p)
+      return {
+        meta: [{ title: "Unavailable — Sedition Drop" }, { name: "robots", content: "noindex" }],
+      };
     const desc = `${p.name} — SEDITION DROP 001, official SEDITION MUSIC goods.`;
     return {
       meta: [
@@ -42,7 +45,8 @@ export const Route = createFileRoute("/shop/$slug")({
   component: ProductPage,
 });
 
-const tr = (lang: Lang, fr: string, en: string, es: string) => (lang === "fr" ? fr : lang === "es" ? es : en);
+const tr = (lang: Lang, fr: string, en: string, es: string) =>
+  lang === "fr" ? fr : lang === "es" ? es : en;
 
 /** Which variant field each selector axis reads. Format, dimension and device live in `style`. */
 const FIELD: Record<VariantAxis, "size" | "color" | "style"> = {
@@ -77,7 +81,10 @@ function ProductNotFound() {
       <p className="display mt-4 text-[clamp(2.5rem,11vw,9rem)] leading-[0.82]">
         Drop<span className="block pl-[6vw] text-primary">Incoming.</span>
       </p>
-      <Link to="/shop" className="eyebrow mt-8 inline-block text-primary underline underline-offset-4">
+      <Link
+        to="/shop"
+        className="eyebrow mt-8 inline-block text-primary underline underline-offset-4"
+      >
         ← Back to the drop
       </Link>
     </div>
@@ -94,7 +101,9 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const axes = product.axes.filter((a, i, arr) => arr.findIndex((b) => FIELD[b] === FIELD[a]) === i);
+  const axes = product.axes.filter(
+    (a, i, arr) => arr.findIndex((b) => FIELD[b] === FIELD[a]) === i,
+  );
   const options = useMemo(() => {
     const out: Partial<Record<VariantAxis, string[]>> = {};
     for (const a of axes) {
@@ -128,7 +137,8 @@ function ProductPage() {
         : undefined;
   const available = (a: VariantAxis, val: string) =>
     product.variants.some(
-      (v) => v[FIELD[a]] === val && realAxes.every((b) => b === a || !sel[b] || v[FIELD[b]] === sel[b]),
+      (v) =>
+        v[FIELD[a]] === val && realAxes.every((b) => b === a || !sel[b] || v[FIELD[b]] === sel[b]),
     );
 
   const category = merchCategories.find((c) => c.id === product.category);
@@ -179,8 +189,15 @@ function ProductPage() {
                   aria-pressed={i === active}
                   className={`relative border ${i === active ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"}`}
                 >
-                  <img src={m.url} alt="" loading="lazy" className="aspect-square w-full object-cover" />
-                  <span className="eyebrow absolute bottom-1 left-1 text-[9px] text-foreground/80">{m.role}</span>
+                  <img
+                    src={m.url}
+                    alt=""
+                    loading="lazy"
+                    className="aspect-square w-full object-cover"
+                  />
+                  <span className="eyebrow absolute bottom-1 left-1 text-[9px] text-foreground/80">
+                    {m.role}
+                  </span>
                 </button>
               ))}
             </div>
@@ -192,20 +209,33 @@ function ProductPage() {
             {category?.label[lang]}
             {cols.length > 0 && ` · ${cols.map((c) => c.name).join(" · ")}`}
           </p>
-          <h1 className="display mt-3 text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.9]">{product.name}</h1>
+          <h1 className="display mt-3 text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.9]">
+            {product.name}
+          </h1>
           {product.is_demo && (
             <p className="eyebrow mt-4 inline-block border border-amber px-3 py-1 text-amber">
-              {tr(lang, "Aperçu — non disponible à l'achat", "Preview — not yet purchasable", "Vista previa — aún no disponible")}
+              {tr(
+                lang,
+                "Aperçu — non disponible à l'achat",
+                "Preview — not yet purchasable",
+                "Vista previa — aún no disponible",
+              )}
             </p>
           )}
-          <p className="eyebrow mt-4 text-muted-foreground">{price !== null ? `${product.currency} ${price}` : "—"}</p>
+          <p className="eyebrow mt-4 text-muted-foreground">
+            {price !== null ? `${product.currency} ${price}` : "—"}
+          </p>
           <p className="mt-6 max-w-md text-sm text-muted-foreground">{product.description[lang]}</p>
           {product.notice && <p className="eyebrow mt-4 text-amber">{product.notice[lang]}</p>}
 
           {realAxes.map((a) => (
             <div key={a} className="mt-8 border-t border-border pt-5">
               <p className="eyebrow text-muted-foreground">{axisLabel(a, product, lang)}</p>
-              <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label={axisLabel(a, product, lang)}>
+              <div
+                className="mt-3 flex flex-wrap gap-2"
+                role="radiogroup"
+                aria-label={axisLabel(a, product, lang)}
+              >
                 {options[a]!.map((val) => {
                   const on = sel[a] === val;
                   const ok = available(a, val);
@@ -228,13 +258,25 @@ function ProductPage() {
           ))}
 
           <div className="mt-8 flex items-center gap-6 border-t border-border pt-5">
-            <p className="eyebrow text-muted-foreground">{tr(lang, "Quantité", "Quantity", "Cantidad")}</p>
+            <p className="eyebrow text-muted-foreground">
+              {tr(lang, "Quantité", "Quantity", "Cantidad")}
+            </p>
             <div className="flex items-center gap-4">
-              <button type="button" aria-label="Decrease" className="display text-2xl" onClick={() => setQty((q) => Math.max(1, q - 1))}>
+              <button
+                type="button"
+                aria-label="Decrease"
+                className="display text-2xl"
+                onClick={() => setQty((q) => Math.max(1, q - 1))}
+              >
                 −
               </button>
               <span className="display w-6 text-center text-2xl">{qty}</span>
-              <button type="button" aria-label="Increase" className="display text-2xl" onClick={() => setQty((q) => Math.min(10, q + 1))}>
+              <button
+                type="button"
+                aria-label="Increase"
+                className="display text-2xl"
+                onClick={() => setQty((q) => Math.min(10, q + 1))}
+              >
                 +
               </button>
             </div>
@@ -256,24 +298,38 @@ function ProductPage() {
           </button>
           {variant && <p className="eyebrow mt-3 text-muted-foreground">{variantLabel(variant)}</p>}
           {added && (
-            <Link to="/cart" className="eyebrow mt-3 block text-primary underline underline-offset-4">
+            <Link
+              to="/cart"
+              className="eyebrow mt-3 block text-primary underline underline-offset-4"
+            >
               {tr(lang, "Voir le sac →", "View bag →", "Ver bolsa →")}
             </Link>
           )}
 
-          <p className="mt-8 border-t border-border pt-5 text-sm text-muted-foreground">{SHIPPING_NOTICE_LONG[lang]}</p>
+          <p className="mt-8 border-t border-border pt-5 text-sm text-muted-foreground">
+            {SHIPPING_NOTICE_LONG[lang]}
+          </p>
         </div>
       </div>
 
       {related.length > 0 && (
         <Reveal className="mt-24 border-t border-border pt-8">
-          <p className="eyebrow text-muted-foreground">{tr(lang, "À voir aussi", "You may also like", "También")}</p>
+          <p className="eyebrow text-muted-foreground">
+            {tr(lang, "À voir aussi", "You may also like", "También")}
+          </p>
           <div className="mt-6 grid gap-8 sm:grid-cols-3">
             {related.map((p) => {
               const m = primaryMedia(p);
               return (
                 <Link key={p.id} to="/shop/$slug" params={{ slug: p.slug }} className="group">
-                  {m && <img src={m.url} alt={m.alt[lang]} loading="lazy" className="aspect-[4/5] w-full object-cover" />}
+                  {m && (
+                    <img
+                      src={m.url}
+                      alt={m.alt[lang]}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full object-cover"
+                    />
+                  )}
                   <p className="display mt-3 text-xl group-hover:text-primary">{p.name}</p>
                 </Link>
               );

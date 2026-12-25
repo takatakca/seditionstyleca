@@ -51,14 +51,7 @@ export function estimatedShipWindow(purchasedAt: Date) {
 /* ------------------------------- Taxonomy -------------------------------- */
 
 export type CategoryId =
-  | "tees"
-  | "hoodies"
-  | "headwear"
-  | "music"
-  | "posters"
-  | "accessories"
-  | "limited"
-  | "tour";
+  "tees" | "hoodies" | "headwear" | "music" | "posters" | "accessories" | "limited" | "tour";
 
 export type MerchCategory = { id: CategoryId; label: Localized };
 
@@ -73,7 +66,8 @@ export const merchCategories: MerchCategory[] = [
   { id: "tour", label: { fr: "Tournée", en: "Tour", es: "Gira" } },
 ];
 
-export type CollectionId = "drop-001" | "muevelo" | "essentials" | "tour" | "music" | "accessories" | "limited";
+export type CollectionId =
+  "drop-001" | "muevelo" | "essentials" | "tour" | "music" | "accessories" | "limited";
 
 export type MerchCollection = { id: CollectionId; name: string; blurb: Localized };
 
@@ -161,9 +155,7 @@ export type MerchProduct = {
 let seq = 0;
 const vid = () => `v${(++seq).toString().padStart(3, "0")}`;
 
-function variants(
-  rows: Array<{ size?: string; color?: string; style?: string }>,
-): MerchVariant[] {
+function variants(rows: Array<{ size?: string; color?: string; style?: string }>): MerchVariant[] {
   return rows.map((r) => ({
     id: vid(),
     sku: null,
@@ -317,7 +309,11 @@ const drafts: Draft[] = [
       en: "Trucker cap, one size adjustable.",
       es: "Gorra trucker, talla única ajustable.",
     },
-    rows: [{ size: "ONE SIZE", color: "BLACK / BLACK" }, { size: "ONE SIZE", color: "BLACK / CUBA BLUE" }, { size: "ONE SIZE", color: "BLACK / RED" }],
+    rows: [
+      { size: "ONE SIZE", color: "BLACK / BLACK" },
+      { size: "ONE SIZE", color: "BLACK / CUBA BLUE" },
+      { size: "ONE SIZE", color: "BLACK / RED" },
+    ],
   },
   {
     slug: "havana-snapback",
@@ -330,7 +326,10 @@ const drafts: Draft[] = [
       en: "Adjustable snapback.",
       es: "Snapback ajustable.",
     },
-    rows: [{ size: "ADJUSTABLE", color: "BLACK" }, { size: "ADJUSTABLE", color: "CREAM" }],
+    rows: [
+      { size: "ADJUSTABLE", color: "BLACK" },
+      { size: "ADJUSTABLE", color: "CREAM" },
+    ],
   },
   {
     slug: "sedition-low-profile-cap",
@@ -383,8 +382,8 @@ const drafts: Draft[] = [
     axes: ["format"],
     description: {
       fr: "Concept 12\" — aperçu uniquement jusqu'à confirmation du pressage.",
-      en: "12\" concept — preview only until pressing is confirmed.",
-      es: "Concepto de 12\" — solo vista previa hasta confirmar el prensado.",
+      en: '12" concept — preview only until pressing is confirmed.',
+      es: 'Concepto de 12" — solo vista previa hasta confirmar el prensado.',
     },
     rows: [{ style: '12" VINYL' }],
   },
@@ -434,7 +433,11 @@ const drafts: Draft[] = [
     category: "accessories",
     collections: ["drop-001", "accessories"],
     axes: ["color"],
-    description: { fr: "Bandana, taille unique.", en: "Bandana, one size.", es: "Bandana, talla única." },
+    description: {
+      fr: "Bandana, taille unique.",
+      en: "Bandana, one size.",
+      es: "Bandana, talla única.",
+    },
     rows: [
       { size: "ONE SIZE", color: "BLACK" },
       { size: "ONE SIZE", color: "RED" },
@@ -552,8 +555,15 @@ const drafts: Draft[] = [
     category: "headwear",
     collections: ["drop-001", "accessories"],
     axes: ["color"],
-    description: { fr: "Bob SEDITION.", en: "SEDITION bucket hat.", es: "Sombrero bucket SEDITION." },
-    rows: [{ size: "ONE SIZE", color: "BLACK" }, { size: "ONE SIZE", color: "CUBA BLUE" }],
+    description: {
+      fr: "Bob SEDITION.",
+      en: "SEDITION bucket hat.",
+      es: "Sombrero bucket SEDITION.",
+    },
+    rows: [
+      { size: "ONE SIZE", color: "BLACK" },
+      { size: "ONE SIZE", color: "CUBA BLUE" },
+    ],
   },
   {
     slug: "quebec-cuba-reversible-scarf",
@@ -584,7 +594,10 @@ const drafts: Draft[] = [
     collections: ["drop-001", "essentials"],
     axes: ["color"],
     description: { fr: "Tuque brodée.", en: "Embroidered beanie.", es: "Gorro bordado." },
-    rows: [{ size: "ONE SIZE", color: "BLACK" }, { size: "ONE SIZE", color: "BONE" }],
+    rows: [
+      { size: "ONE SIZE", color: "BLACK" },
+      { size: "ONE SIZE", color: "BONE" },
+    ],
   },
   {
     slug: "sedition-chrome-keychain",
@@ -592,7 +605,11 @@ const drafts: Draft[] = [
     category: "accessories",
     collections: ["drop-001", "accessories"],
     axes: ["format"],
-    description: { fr: "Porte-clés logo chromé.", en: "Chrome logo keychain.", es: "Llavero con logo cromado." },
+    description: {
+      fr: "Porte-clés logo chromé.",
+      en: "Chrome logo keychain.",
+      es: "Llavero con logo cromado.",
+    },
     rows: [{ style: "CHROME" }],
   },
   {
@@ -663,7 +680,11 @@ const drafts: Draft[] = [
     category: "tour",
     collections: ["drop-001", "tour", "accessories"],
     axes: ["color"],
-    description: { fr: "Sac bandoulière de tournée.", en: "Crossbody tour bag.", es: "Bolso bandolera de gira." },
+    description: {
+      fr: "Sac bandoulière de tournée.",
+      en: "Crossbody tour bag.",
+      es: "Bolso bandolera de gira.",
+    },
     rows: [{ color: "BLACK" }, { color: "OLIVE" }],
   },
 ];
@@ -689,7 +710,10 @@ export function optionsFor(product: MerchProduct, axis: "size" | "color" | "styl
   return seen;
 }
 
-export function findVariant(product: MerchProduct, sel: { size?: string | null; color?: string | null; style?: string | null }) {
+export function findVariant(
+  product: MerchProduct,
+  sel: { size?: string | null; color?: string | null; style?: string | null },
+) {
   return product.variants.find(
     (v) =>
       (sel.size === undefined || v.size === (sel.size ?? null)) &&
@@ -711,7 +735,8 @@ export function productsInCategory(id: CategoryId) {
 }
 
 /** Preview products are visible in the editor/preview build only. */
-export const PREVIEW_MODE = import.meta.env.DEV || import.meta.env['VITE_SHOW_PREVIEW_PRODUCTS'] === "true";
+export const PREVIEW_MODE =
+  import.meta.env.DEV || import.meta.env["VITE_SHOW_PREVIEW_PRODUCTS"] === "true";
 
 export function publicProducts() {
   return merchProducts.filter((p) => p.status === "live" || (p.is_demo && PREVIEW_MODE));

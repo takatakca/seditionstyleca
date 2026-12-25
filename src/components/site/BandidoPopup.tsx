@@ -120,7 +120,7 @@ export function BandidoPopup() {
       document.body.style.overflow = previousOverflow;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open ]);
+  }, [open]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -134,7 +134,9 @@ export function BandidoPopup() {
       if (attempt.current?.email !== normalized || attempt.current?.lang !== lang) {
         attempt.current = { email: normalized, lang, requestId: window.crypto.randomUUID() };
       }
-      await subscribeBandido({ data: { email: normalized, lang, consent: true, requestId: attempt.current.requestId } });
+      await subscribeBandido({
+        data: { email: normalized, lang, consent: true, requestId: attempt.current.requestId },
+      });
     } catch {
       // Server capture failed: keep the popup open and say so — never
       // confirm a signup that was not recorded.
@@ -206,14 +208,20 @@ export function BandidoPopup() {
         <div className="px-5 pt-4 pb-6 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="eyebrow text-foreground/85">FLA × GLD | SÉDITION MUSIC</p>
-            <p className="eyebrow border border-amber/60 px-2 py-1 text-amber">{tr(copy.releaseDate)}</p>
+            <p className="eyebrow border border-amber/60 px-2 py-1 text-amber">
+              {tr(copy.releaseDate)}
+            </p>
           </div>
 
           <p className="display mt-4 text-2xl leading-tight">{tr(copy.tagline)}</p>
           <p className="eyebrow mt-2 text-cuban">{tr(copy.cultures)}</p>
 
           {/* Language switcher — drives the whole site via useLang */}
-          <div className="mt-5 flex items-center gap-1 border-y border-border py-2" role="group" aria-label="Language">
+          <div
+            className="mt-5 flex items-center gap-1 border-y border-border py-2"
+            role="group"
+            aria-label="Language"
+          >
             {LANGS.map((l: Lang) => (
               <button
                 key={l}
@@ -238,7 +246,9 @@ export function BandidoPopup() {
             </p>
           ) : (
             <>
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{tr(copy.follow)}</p>
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                {tr(copy.follow)}
+              </p>
               <form onSubmit={submit} className="mt-3">
                 <div className="flex gap-2">
                   <label className="min-w-0 flex-1">
@@ -261,7 +271,11 @@ export function BandidoPopup() {
                   </button>
                 </div>
                 <label className="mt-3 flex items-start gap-3 text-xs text-muted-foreground">
-                  <input type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-[oklch(0.82_0.145_195)]" />
+                  <input
+                    type="checkbox"
+                    required
+                    className="mt-0.5 size-4 shrink-0 accent-[oklch(0.82_0.145_195)]"
+                  />
                   {t("consent_email")}
                 </label>
                 {failed && (

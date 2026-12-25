@@ -117,7 +117,8 @@ export const submitContactRequest = createServerFn({ method: "POST" })
       masterPersonId,
       brandId: brand.id,
       siteId: await TakatakIdentityService.getSiteId(brand.id),
-      eventType: data.category === "privacy" ? "privacy_request_received" : "contact_request_received",
+      eventType:
+        data.category === "privacy" ? "privacy_request_received" : "contact_request_received",
       source: "sedition_contact_form",
       channel: "web",
       metadata: { category: data.category },

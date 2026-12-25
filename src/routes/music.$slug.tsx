@@ -12,7 +12,12 @@ export const Route = createFileRoute("/music/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Release not found — SEDITION MUSIC" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [
+          { title: "Release not found — SEDITION MUSIC" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     }
     const r = loaderData.release;
     const title = `${r.title}${r.featuring ? ` (feat. ${r.featuring})` : ""} — SEDITION MUSIC`;
@@ -50,7 +55,10 @@ function ReleaseNotFound() {
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="text-center">
         <h1 className="display text-5xl">Release not found</h1>
-        <Link to="/music" className="eyebrow mt-6 inline-block text-primary underline underline-offset-4">
+        <Link
+          to="/music"
+          className="eyebrow mt-6 inline-block text-primary underline underline-offset-4"
+        >
           Back to catalogue
         </Link>
       </div>
@@ -75,7 +83,9 @@ function ReleasePage() {
               ← {t("nav_music")}
             </Link>
             <h1 className="display mt-4 text-[clamp(3rem,12vw,10rem)]">{release.title}</h1>
-            {release.featuring && <p className="mt-3 text-lg text-amber">feat. {release.featuring}</p>}
+            {release.featuring && (
+              <p className="mt-3 text-lg text-amber">feat. {release.featuring}</p>
+            )}
             <p className="mt-6 max-w-xl text-muted-foreground">{tr(release.description)}</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
               {relVideos[0] && (
@@ -127,7 +137,12 @@ function ReleasePage() {
             <ul className="mt-4 space-y-2">
               {links.map((l) => (
                 <li key={l.platform}>
-                  <a href={l.url} className="text-sm hover:text-primary" target="_blank" rel="noreferrer">
+                  <a
+                    href={l.url}
+                    className="text-sm hover:text-primary"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     {l.platform}
                   </a>
                 </li>
