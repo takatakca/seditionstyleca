@@ -32,4 +32,6 @@ jobs:
         run: bun run qa:auth-admin-surface
       - name: Validate read-only live acceptance probe syntax
         run: bash -n scripts/live-acceptance-gates.sh
+      - name: Check redirects and readiness with offline fixtures
+        run: bash tests/live-response.test.sh
       - run: bun run build

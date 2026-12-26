@@ -1,6 +1,14 @@
 # SEDITION MUSIC — Status / handoff
 
-Updated: 2026-12-05 (EST)
+## 26 décembre 2026 — vérification après la PR #13
+
+Le domaine https://seditionstyle.ca/api/readiness indique `ready=false` et `database=not_configured`. Le responsable de l’hébergement doit terminer la configuration privée dans le service de production. Aucun secret ne doit figurer dans ce document.
+
+Le contrôle GitHub 160397165357 sur `36de3b3a` a reçu HTTP 200 sans la directive anti-indexation attendue sur cinq routes. La présence de la règle dans `src/server.ts` ne garantit pas sa publication. Après publication autorisée, vérifier la réponse finale de chaque route et la disponibilité de la base. Le script partagé exige une réponse JSON du bon service et ignore les en-têtes des redirections. Les tests hors réseau sont dans `tests/live-response.test.sh`.
+
+Signé par Codex, relais c8671fb1. Aucune mise en production effectuée.
+
+## Historique du 5 décembre 2026
 Maintainer note: Taktak
 
 ## Verified repository baseline

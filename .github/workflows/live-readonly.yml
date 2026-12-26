@@ -11,10 +11,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
       - name: Read-only production probes
         shell: bash
         run: |
           set -euo pipefail
+          source scripts/live-response.sh
           mkdir -p /tmp/sedition-live
           probe_required() {
             origin="$1"
@@ -46,11 +51,9 @@ jobs:
             headers="/tmp/sedition-live/${tag}.headers"
             meta="$(curl --location --silent --show-error --max-time 25               --dump-header "$headers"               --output "$out"               --write-out '%{http_code}|%{url_effective}|%{size_download}|%{content_type}'               "${origin}${route}")"
             code="${meta%%|*}"
-            robots="$(awk -F': ' 'tolower($1) == "x-robots-tag" {print $2}' "$headers" | tr -d '\r' | tail -n 1)"
             echo "${tag}: ${meta}"
-            echo "${tag} x-robots-tag=${robots}"
             test "$code" = "200"
-            test "$robots" = "noindex, nofollow, noarchive"
+            final_response_noindex "$headers"
           }
 
           # Production authority: custom domain.
@@ -91,17 +94,14 @@ jobs:
 
           readiness_code=""
           for attempt in {1..20}; do
-            readiness_code="$(curl --silent --show-error --max-time 15               --output /tmp/sedition-live/readiness.json               --write-out '%{http_code}'               https://seditionstyle.ca/api/readiness || true)"
-            if [ "$readiness_code" = "200" ] && grep -Fq '"ready":true' /tmp/sedition-live/readiness.json; then
+            readiness_code="$(curl --silent --show-error --max-time 15               --output /tmp/sedition-live/readiness.json               --write-out '%{http_code}'               https://seditionstyle.ca/api/readiness || printf ' transport-error')"
+            if sedition_ready "$readiness_code" /tmp/sedition-live/readiness.json; then
               break
             fi
             sleep 3
           done
           echo "apex-readiness: ${readiness_code}"
-          cat /tmp/sedition-live/readiness.json || true
-          test "$readiness_code" = "200"
-          grep -Fq '"ready":true' /tmp/sedition-live/readiness.json
-          grep -Fq '"database":"ok"' /tmp/sedition-live/readiness.json
+          sedition_ready "$readiness_code" /tmp/sedition-live/readiness.json
 
           # Lovable hostname is diagnostic only; it is not the production acceptance authority.
           probe_optional "https://seditionstyleca.lovable.app" "/" "lovable-home"
