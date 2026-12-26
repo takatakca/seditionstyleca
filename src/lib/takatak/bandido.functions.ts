@@ -51,7 +51,7 @@ export const subscribeBandido = createServerFn({ method: "POST" })
       !result ||
       typeof result !== "object" ||
       Array.isArray(result) ||
-      result.ok !== true
+      result["ok"] !== true
     ) {
       throw new Error("Signup could not be recorded.");
     }
