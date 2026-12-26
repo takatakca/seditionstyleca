@@ -33,3 +33,8 @@ jobs:
       - name: Validate read-only live acceptance probe syntax
         run: bash -n scripts/live-acceptance-gates.sh
       - run: bun run build
+      # Après la construction : elle régénère src/routeTree.gen.ts.
+      - name: Type check
+        run: bunx tsc --noEmit
+      - name: Acceptance tests (Node)
+        run: node --test tests/acceptance/*.mjs
