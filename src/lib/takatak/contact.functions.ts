@@ -6,14 +6,14 @@ const CATEGORIES = new Set(["booking", "press", "collab", "merch", "general", "p
 export type ContactRequestInput = {
   name: string;
   email: string;
-  phone?: string;
+  phone?: string | undefined;
   category: string;
-  eventName?: string;
-  proposedDate?: string;
-  city?: string;
-  country?: string;
-  venue?: string;
-  estimatedAttendance?: number;
+  eventName?: string | undefined;
+  proposedDate?: string | undefined;
+  city?: string | undefined;
+  country?: string | undefined;
+  venue?: string | undefined;
+  estimatedAttendance?: number | undefined;
   message: string;
   website?: string;
 };
@@ -31,23 +31,24 @@ function text(value: unknown, max: number, required = false): string | null {
 
 function validate(raw: unknown): ContactRequestInput {
   const input = (raw ?? {}) as Record<string, unknown>;
-  const website = text(input.website, 200) ?? "";
+  const website = text(input["website"], 200) ?? "";
   if (website) throw new Error("invalid_request");
 
-  const name = text(input.name, 160, true)!;
-  const email = (text(input.email, 254, true) ?? "").toLowerCase();
+  const name = text(input["name"], 160, true)!;
+  const email = (text(input["email"], 254, true) ?? "").toLowerCase();
   if (!EMAIL_RE.test(email)) throw new Error("invalid_request");
 
-  const category = text(input.category, 40, true)!;
+  const category = text(input["category"], 40, true)!;
   if (!CATEGORIES.has(category)) throw new Error("invalid_request");
 
-  const message = text(input.message, 5000, true)!;
-  const date = text(input.proposedDate, 10);
+  const message = text(input["message"], 5000, true)!;
+  const date = text(input["proposedDate"], 10);
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("invalid_request");
 
   const attendance =
-    typeof input.estimatedAttendance === "number" && Number.isSafeInteger(input.estimatedAttendance)
-      ? input.estimatedAttendance
+    typeof input["estimatedAttendance"] === "number" &&
+    Number.isSafeInteger(input["estimatedAttendance"])
+      ? input["estimatedAttendance"]
       : undefined;
   if (attendance !== undefined && (attendance < 0 || attendance > 1_000_000)) {
     throw new Error("invalid_request");
@@ -56,13 +57,13 @@ function validate(raw: unknown): ContactRequestInput {
   return {
     name,
     email,
-    phone: text(input.phone, 40) ?? undefined,
+    phone: text(input["phone"], 40) ?? undefined,
     category,
-    eventName: text(input.eventName, 200) ?? undefined,
+    eventName: text(input["eventName"], 200) ?? undefined,
     proposedDate: date ?? undefined,
-    city: text(input.city, 160) ?? undefined,
-    country: text(input.country, 160) ?? undefined,
-    venue: text(input.venue, 200) ?? undefined,
+    city: text(input["city"], 160) ?? undefined,
+    country: text(input["country"], 160) ?? undefined,
+    venue: text(input["venue"], 200) ?? undefined,
     estimatedAttendance: attendance,
     message,
     website: "",

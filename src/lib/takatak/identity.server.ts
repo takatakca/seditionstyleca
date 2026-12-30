@@ -12,7 +12,7 @@
  */
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
+import type { Database, Json } from "@/integrations/supabase/types";
 
 export const SEDITION_BRAND_SLUG = "sedition-music";
 
@@ -328,7 +328,7 @@ export const TakatakIdentityService = {
       entity_id: params.entityId ?? null,
       source: params.source ?? null,
       channel: params.channel ?? null,
-      metadata: params.metadata ?? {},
+      metadata: (params.metadata ?? {}) as NonNullable<Json>,
     });
     if (params.masterPersonId) {
       await db
@@ -414,7 +414,7 @@ export const TakatakIdentityService = {
         event_type: params.eventType,
         entity_type: params.entityType ?? null,
         entity_id: params.entityId ?? null,
-        payload: params.payload ?? {},
+        payload: (params.payload ?? {}) as NonNullable<Json>,
         idempotency_key: params.idempotencyKey ?? null,
       },
       { onConflict: "idempotency_key", ignoreDuplicates: true },
@@ -438,11 +438,16 @@ export const TakatakIdentityService = {
       event_type: params.eventType,
       entity_type: params.entityType ?? null,
       entity_id: params.entityId ?? null,
-      metadata: params.metadata ?? {},
+      metadata: (params.metadata ?? {}) as NonNullable<Json>,
     });
   },
 
-  async assignRole(userId: string, role: string, scopeType: string, scopeId: string | null) {
+  async assignRole(
+    userId: string,
+    role: Database["public"]["Enums"]["app_role"],
+    scopeType: Database["public"]["Enums"]["scope_type"],
+    scopeId: string | null,
+  ) {
     const db = await admin();
     await db
       .from("role_assignments")
